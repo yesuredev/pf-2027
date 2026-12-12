@@ -43,3 +43,10 @@
 - `src/styles/abstracts/` and `src/styles/base/` hold shared SCSS foundations.
 - `src/hooks/` and `src/utils/` hold reusable behavior and utilities.
 - `src/assets/` contains images, icons, and fonts.
+
+## Image Asset Naming
+
+- Group page-specific images in lowercase kebab-case folders under `src/assets/images/`, such as `hero/`, `showroom/`, and `design-system/`.
+- Use lowercase kebab-case filenames that describe the subject and its role, such as `galaxy-z-fold-7-cover.webp` or `color-ramp-blue.png`.
+- Add a suffix such as `-dark`, `-mobile`, or `-01` only when it identifies a real variant or sequence.
+- Avoid generic names such as `image-01`, `final`, or `new`.

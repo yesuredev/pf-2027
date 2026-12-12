@@ -1,0 +1,108 @@
+:root {
+  /* Background: base */
+  --color-bg-base: var(--primitive-gray-slate-300);
+  --color-bg-base-light: var(--primitive-gray-slate-100);
+  --color-bg-base-light2: var(--primitive-gray-slate-100);
+  --color-bg-base-mid: var(--primitive-gray-slate-200);
+  --color-bg-base-reverse: var(--primitive-gray-slate-900);
+  --color-bg-mono-mid: var(--primitive-gray-slate-500);
+  --color-bg-prmy: var(--primitive-blue-400);
+  --color-bg-prmy-reverse: var(--primitive-blue-prmy);
+  --color-bg-prmy-lime: var(--primitive-green-prmy);
+
+  /* Background: showroom */
+  --color-bg-showroom-base: var(--primitive-gray-slate-200);
+  --color-bg-showroom-card: var(--primitive-gray-slate-100);
+
+  /* Text: base */
+  --color-text-base: var(--primitive-gray-slate-900);
+  --color-text-base-reverse: var(--primitive-gray-slate-100);
+  --color-text-base-middle: var(--primitive-gray-slate-600);
+  --color-text-base-low: var(--primitive-gray-slate-500);
+  --color-text-base-light: var(--primitive-gray-slate-200);
+  --color-text-base-enabled: var(--primitive-gray-slate-500);
+  --color-text-base-blue: var(--primitive-blue-900);
+  --color-text-base-blue-reverse: var(--primitive-gray-slate-100);
+
+  /* Text: showroom */
+  --color-text-showroom-card-title: var(--primitive-gray-slate-900);
+
+  /* Text: primary */
+  --color-text-prmy-lime: var(--primitive-green-prmy);
+  --color-text-prmy: var(--primitive-blue-prmy);
+
+  /* Border: base */
+  --color-border-base-mid: var(--primitive-gray-slate-500);
+  --color-border-base-low: var(--primitive-gray-slate-300);
+  --color-border-base-reverse: var(--primitive-gray-slate-300);
+  --color-border-base-mono: var(--primitive-gray-slate-100);
+
+  /* Spacing */
+  --space-0: 0px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-80: 80px;
+  --space-128: 128px;
+  --space-negative-2: -2px;
+  --space-negative-4: -4px;
+  --space-negative-8: -8px;
+  --space-negative-12: -12px;
+
+  /* Border radius */
+  --border-radius-0: 0px;
+  --border-radius-2: 2px;
+  --border-radius-4: 4px;
+  --border-radius-8: 8px;
+  --border-radius-12: 12px;
+  --border-radius-16: 16px;
+  --border-radius-20: 20px;
+  --border-radius-24: 24px;
+  --border-radius-28: 28px;
+  --border-radius-32: 32px;
+  --border-radius-circle: 100000px;
+  --border-radius-pill: 100px;
+}
+
+[data-theme="dark"] {
+  /* Background: base */
+  --color-bg-base: var(--primitive-gray-slate-900);
+  --color-bg-base-light: var(--primitive-gray-slate-200);
+  --color-bg-base-light2: var(--primitive-gray-slate-800);
+  --color-bg-base-mid: var(--primitive-gray-slate-600);
+  --color-bg-base-reverse: var(--primitive-gray-slate-100);
+  --color-bg-mono-mid: var(--primitive-gray-slate-600);
+  --color-bg-prmy: var(--primitive-blue-prmy);
+  --color-bg-prmy-reverse: var(--primitive-blue-300);
+  --color-bg-prmy-lime: var(--primitive-green-500);
+
+  /* Background: showroom */
+  --color-bg-showroom-base: var(--primitive-gray-slate-900);
+  --color-bg-showroom-card: var(--primitive-gray-slate-200);
+
+  /* Text: base */
+  --color-text-base: var(--primitive-gray-slate-200);
+  --color-text-base-reverse: var(--primitive-gray-slate-bk);
+  --color-text-base-middle: var(--primitive-gray-slate-500);
+  --color-text-base-low: var(--primitive-gray-slate-400);
+  --color-text-base-light: var(--primitive-gray-slate-800);
+  --color-text-base-enabled: var(--primitive-gray-slate-600);
+  --color-text-base-blue: var(--primitive-gray-slate-100);
+  --color-text-base-blue-reverse: var(--primitive-blue-900);
+
+  /* Text: showroom */
+  --color-text-showroom-card-title: var(--primitive-gray-slate-900);
+
+  /* Text: primary */
+  --color-text-prmy-lime: var(--primitive-green-500);
+  --color-text-prmy: var(--primitive-blue-prmy);
+
+  /* Border: base */
+  --color-border-base-mid: var(--primitive-gray-slate-400);
+  --color-border-base-low: var(--primitive-gray-slate-600);
+  --color-border-base-reverse: var(--primitive-gray-slate-500);
+  --color-border-base-mono: var(--primitive-gray-slate-bk);
+}

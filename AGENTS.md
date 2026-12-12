@@ -1,0 +1,45 @@
+# Portfolio 2027 Development Instructions
+
+## Project Stack
+
+- Use Vite, React, and JavaScript. Do not add TypeScript.
+- Use Yarn for package management and scripts. Do not use npm or pnpm.
+- Use SCSS Modules for component styles. Do not use Tailwind CSS or CSS-in-JS.
+- Avoid adding dependencies unless the requested feature needs them and existing browser or project capabilities are insufficient.
+
+## Design System
+
+- Preserve the token hierarchy: Primitive → Semantic → Component.
+- Build the design system with CSS Custom Properties and keep token roles clear across layers.
+- Support Light and Dark modes through the token system.
+- Do not bypass semantic tokens with raw color values in components when a suitable token exists.
+
+## UI and Interaction
+
+- Prefer modern CSS features for interactions when they fit the design and browser support needs.
+- Use JavaScript when the interaction requires behavior CSS cannot provide or when the user requests it.
+- Follow the Figma design and the user's supplied interaction references.
+- Do not add features, animations, or safety behavior that the user did not request.
+
+## Architecture and Changes
+
+- Follow the existing project structure and conventions where they fit these instructions.
+- Discuss major architecture or design-system changes with the user before implementing them.
+- Keep changes scoped to the requested work; do not rewrite unrelated source files.
+- Do not create Git commits or push changes unless the user explicitly asks.
+
+## Current Project Commands
+
+- `yarn dev` starts the Vite development server.
+- `yarn build` creates the production build.
+- `yarn lint` runs ESLint.
+- `yarn preview` serves the production build locally.
+
+## Current Project Layout
+
+- `src/pages/` contains page-level views.
+- `src/components/` contains shared UI and interaction components.
+- `src/styles/tokens/` is reserved for design tokens.
+- `src/styles/abstracts/` and `src/styles/base/` hold shared SCSS foundations.
+- `src/hooks/` and `src/utils/` hold reusable behavior and utilities.
+- `src/assets/` contains images, icons, and fonts.

@@ -1,8 +1,6 @@
 .section {
   --hero-start-background: var(--primitive-gray-slate-bk);
-  --hero-start-color: #a64cf5;
   --hero-end-background: #ceff49;
-  --hero-end-color: var(--primitive-gray-slate-bk);
 
   height: 350vh;
 }
@@ -16,7 +14,7 @@
   place-items: center;
   overflow: hidden;
   background: var(--hero-start-background);
-  color: var(--hero-start-color);
+  color: var(--color-bg-prmy-lime);
 }
 
 .backgroundImage {
@@ -56,7 +54,7 @@
 }
 
 .line {
-  fill: var(--hero-end-color);
+  fill: var(--color-bg-prmy-lime);
   opacity: 0;
   transform: translateY(24px);
 }

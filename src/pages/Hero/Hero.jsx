@@ -54,14 +54,8 @@ export default function Hero() {
     const startBackground = motionColors
       .getPropertyValue("--hero-start-background")
       .trim();
-    const startColor = motionColors
-      .getPropertyValue("--hero-start-color")
-      .trim();
     const endBackground = motionColors
       .getPropertyValue("--hero-end-background")
-      .trim();
-    const endColor = motionColors
-      .getPropertyValue("--hero-end-color")
       .trim();
 
     function clamp(value, min, max) {
@@ -106,10 +100,7 @@ export default function Hero() {
 
     createAnimation(
       sticky,
-      [
-        { backgroundColor: startBackground, color: startColor },
-        { backgroundColor: endBackground, color: endColor },
-      ],
+      [{ backgroundColor: startBackground }, { backgroundColor: endBackground }],
       { duration: 1200, easing: "ease" },
     );
 

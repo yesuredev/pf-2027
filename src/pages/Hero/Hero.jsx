@@ -100,7 +100,10 @@ export default function Hero() {
 
     createAnimation(
       sticky,
-      [{ backgroundColor: startBackground }, { backgroundColor: endBackground }],
+      [
+        { backgroundColor: startBackground },
+        { backgroundColor: endBackground },
+      ],
       { duration: 1200, easing: "ease" },
     );
 
@@ -147,7 +150,8 @@ export default function Hero() {
     function update(now) {
       frameId = null;
 
-      const deltaTime = lastTime === null ? 16.67 : Math.min(now - lastTime, 50);
+      const deltaTime =
+        lastTime === null ? 16.67 : Math.min(now - lastTime, 50);
       lastTime = now;
 
       if (phase === "assemble") {
@@ -238,6 +242,7 @@ export default function Hero() {
 
   return (
     <main>
+      {/* Section 01 */}
       <section className={styles.section} ref={sectionRef}>
         <div className={styles.sticky} ref={stickyRef}>
           <img
@@ -353,6 +358,11 @@ export default function Hero() {
           </svg>
         </div>
       </section>
+      {/* Section 01 */}
+
+      {/* Section 02 */}
+      <section>ddsdfsdf</section>
+      {/* Section 02 */}
     </main>
   );
 }

@@ -1,13 +1,11 @@
 import { useEffect, useId, useRef, useState } from "react";
 import heroBackground from "../../assets/images/hero/hero-sec01-bg.png";
 import styles from "./Hero.module.scss";
-import ptkLogo from "@/assets/images/hero/hero-sec02-corp-ptk.svg";
 import fold from "@/assets/images/hero/hero-sec02-thumb-01.png";
 import galaxyS from "@/assets/images/hero/hero-sec02-thumb-02.png";
 import ring from "@/assets/images/hero/hero-sec02-thumb-03.png";
 import ahnlab from "@/assets/images/hero/hero-sec02-thumb-04.png";
 import security from "@/assets/images/hero/hero-sec02-thumb-05.png";
-import ahnlabLogo from "@/assets/images/hero/hero-sec02-corp-ahnlab.svg";
 
 // 첫 프로젝트 외에는 슬라이드 전환 확인용 임시 문구
 const projects = [
@@ -15,7 +13,7 @@ const projects = [
     src: fold,
     title: "Galaxy Z Fold 7",
     description: ["Samsung Electronics, e-commerce", "Galaxy Unpacked Campaign."],
-    logo: ptkLogo,
+    logo: "ptk",
     company: "PTKOREA",
     team: ["Connected Planning Group", "Product team"],
     scope: ["UX Design", "Interaction Design", "UI Development", "Responsive Development", "Interaction Development", "Web Accessibility"],
@@ -24,7 +22,7 @@ const projects = [
     src: galaxyS,
     title: "Galaxy S25 S25+",
     description: ["Samsung Electronics, e-commerce", "Galaxy AI Launch Campaign."],
-    logo: ptkLogo,
+    logo: "ptk",
     company: "PTKOREA",
     team: ["Digital Experience Group", "Campaign team"],
     scope: ["UX Planning", "UI Design", "Motion Prototyping", "Responsive Development", "Web Accessibility"],
@@ -33,7 +31,7 @@ const projects = [
     src: ring,
     title: "Galaxy Ring",
     description: ["Samsung Electronics, wearables", "Galaxy Ring Product Story."],
-    logo: ptkLogo,
+    logo: "ptk",
     company: "PTKOREA",
     team: ["Connected Experience Group", "Wearables team"],
     scope: ["Product Storytelling", "Interaction Design", "UI Development", "Scroll Animation"],
@@ -42,7 +40,7 @@ const projects = [
     src: ahnlab,
     title: "AhnLab EPP",
     description: ["AhnLab, enterprise security", "Endpoint Management Console."],
-    logo: ahnlabLogo,
+    logo: "ahnlab",
     company: "AhnLab",
     team: ["Endpoint Security Group", "Platform team"],
     scope: ["Information Architecture", "Dashboard UI", "Data Visualization", "Component Development", "Design Tokens"],
@@ -51,7 +49,7 @@ const projects = [
     src: security,
     title: "AhnLab.com",
     description: ["AhnLab, corporate website", "More Security, More Freedom."],
-    logo: ahnlabLogo,
+    logo: "ahnlab",
     company: "AhnLab",
     team: ["Brand Experience Group", "Web team"],
     scope: ["Design System", "Responsive Layout", "UI Development", "Web Accessibility", "Cross-browser QA"],
@@ -499,7 +497,7 @@ export default function Hero() {
         <div className={styles.thumbsWrap}>
           <div className={styles.thumbsCard}>
             <div className={styles.cardCorp}>
-              <img src={project.logo} alt="" />
+              <span className={styles.logo} data-logo={project.logo} aria-hidden="true" />
               <h4>{project.company}</h4>
               <p>
                 {project.team[0]} <br />

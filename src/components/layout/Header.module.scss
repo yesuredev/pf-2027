@@ -1,0 +1,15 @@
+.themeToggle {
+  position: fixed;
+  top: var(--space-16);
+  right: var(--space-16);
+  z-index: 100;
+  width: 60px;
+  height: var(--space-32);
+  border: 1px solid var(--color-border-base-mid);
+  border-radius: var(--border-radius-pill);
+  background: var(--color-bg-base-reverse);
+  color: var(--color-text-base-reverse);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}

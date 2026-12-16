@@ -189,9 +189,21 @@
     background: var(--color-bg-base-reverse);
   }
 
-  img {
-    width: calc(30 * var(--u));
+  .logo {
+    display: block;
+    width: calc(89 * var(--u));
+    height: calc(30 * var(--u));
     margin: calc(5 * var(--u)) 0 calc(25 * var(--u));
+    background-color: currentColor;
+    mask: left center / contain no-repeat;
+
+    &[data-logo="ptk"] {
+      mask-image: url("../../assets/images/hero/hero-sec02-corp-ptk.svg");
+    }
+
+    &[data-logo="ahnlab"] {
+      mask-image: url("../../assets/images/hero/hero-sec02-corp-ahnlab.svg");
+    }
   }
 
   h4 {

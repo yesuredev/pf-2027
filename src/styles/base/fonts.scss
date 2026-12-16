@@ -1,0 +1,34 @@
+@mixin font-face($family, $file, $format, $weight, $style: normal) {
+  @font-face {
+    font-family: $family;
+    src: url("../../assets/fonts/#{$file}") format($format);
+    font-weight: $weight;
+    font-style: $style;
+    font-display: swap;
+  }
+}
+
+@each $name, $weight in (Hairline: 100, Light: 300, Regular: 400, Semibold: 600, Extrabold: 800) {
+  $italic: "#{$name}Italic";
+  @if $name == Regular {
+    $italic: "Italic";
+  }
+
+  @include font-face("PP Neue Montreal", "PPNeueMontreal-#{$name}.otf", "opentype", $weight);
+  @include font-face("PP Neue Montreal", "PPNeueMontreal-#{$italic}.otf", "opentype", $weight, italic);
+}
+
+@include font-face("PP Neue Montreal Text", "PPNeueMontrealText-Book.otf", "opentype", 350);
+@include font-face("PP Neue Montreal Text", "PPNeueMontrealText-BookItalic.otf", "opentype", 350, italic);
+@include font-face("SUIT", "SUIT-Variable.woff2", "woff2", 100 900);
+@include font-face("Bodoni Moda", "BodoniModa-VariableFont_opsz,wght.ttf", "truetype", 400 900);
+@include font-face("Bodoni Moda", "BodoniModa-Italic-VariableFont_opsz,wght.ttf", "truetype", 400 900, italic);
+
+:root {
+  --font-family-base: "PP Neue Montreal", "SUIT", sans-serif;
+  --font-family-serif: "Bodoni Moda", "SUIT", serif;
+}
+
+body {
+  font-family: var(--font-family-base);
+}

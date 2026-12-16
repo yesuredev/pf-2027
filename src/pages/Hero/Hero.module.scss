@@ -35,13 +35,13 @@
 }
 
 .sans {
-  font-family: "Arial Black", Arial, sans-serif;
+  font-family: var(--font-family-base);
   font-size: 138px;
-  font-weight: 900;
+  font-weight: 800;
 }
 
 .serif {
-  font-family: Didot, "Bodoni 72", Georgia, serif;
+  font-family: var(--font-family-serif);
   font-size: 168px;
   font-style: italic;
   font-weight: 700;

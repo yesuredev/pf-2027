@@ -1,60 +1,13 @@
 import { useEffect, useId, useRef, useState } from "react";
 import heroBackground from "../../assets/images/hero/hero-sec01-bg.png";
 import styles from "./Hero.module.scss";
-import fold from "@/assets/images/hero/hero-sec02-thumb-01.png";
-import galaxyS from "@/assets/images/hero/hero-sec02-thumb-02.png";
-import ring from "@/assets/images/hero/hero-sec02-thumb-03.png";
-import ahnlab from "@/assets/images/hero/hero-sec02-thumb-04.png";
-import security from "@/assets/images/hero/hero-sec02-thumb-05.png";
+import featuredWorks from "./featured-works.json";
 
-// 첫 프로젝트 외에는 슬라이드 전환 확인용 임시 문구
-const projects = [
-  {
-    src: fold,
-    title: "Galaxy Z Fold 7",
-    description: ["Samsung Electronics, e-commerce", "Galaxy Unpacked Campaign."],
-    logo: "ptk",
-    company: "PTKOREA",
-    team: ["Connected Planning Group", "Product team"],
-    scope: ["UX Design", "Interaction Design", "UI Development", "Responsive Development", "Interaction Development", "Web Accessibility"],
-  },
-  {
-    src: galaxyS,
-    title: "Galaxy S25 S25+",
-    description: ["Samsung Electronics, e-commerce", "Galaxy AI Launch Campaign."],
-    logo: "ptk",
-    company: "PTKOREA",
-    team: ["Digital Experience Group", "Campaign team"],
-    scope: ["UX Planning", "UI Design", "Motion Prototyping", "Responsive Development", "Web Accessibility"],
-  },
-  {
-    src: ring,
-    title: "Galaxy Ring",
-    description: ["Samsung Electronics, wearables", "Galaxy Ring Product Story."],
-    logo: "ptk",
-    company: "PTKOREA",
-    team: ["Connected Experience Group", "Wearables team"],
-    scope: ["Product Storytelling", "Interaction Design", "UI Development", "Scroll Animation"],
-  },
-  {
-    src: ahnlab,
-    title: "AhnLab EPP",
-    description: ["AhnLab, enterprise security", "Endpoint Management Console."],
-    logo: "ahnlab",
-    company: "AhnLab",
-    team: ["Endpoint Security Group", "Platform team"],
-    scope: ["Information Architecture", "Dashboard UI", "Data Visualization", "Component Development", "Design Tokens"],
-  },
-  {
-    src: security,
-    title: "AhnLab.com",
-    description: ["AhnLab, corporate website", "More Security, More Freedom."],
-    logo: "ahnlab",
-    company: "AhnLab",
-    team: ["Brand Experience Group", "Web team"],
-    scope: ["Design System", "Responsive Layout", "UI Development", "Web Accessibility", "Cross-browser QA"],
-  },
-];
+const { projects, companies } = featuredWorks;
+
+function imageUrl(filename) {
+  return new URL(`../../assets/images/hero/${filename}`, import.meta.url).href;
+}
 
 const slideInertia = 140; // ms, 높을수록 스크롤을 느리게 따라온다.
 const textChangeThreshold = 0.8;
@@ -65,9 +18,11 @@ export default function Hero() {
   const featuredRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const project = projects[activeIndex];
+  const company = companies[project.company];
 
   useEffect(() => {
     const featured = featuredRef.current;
+    featured.style.setProperty("--project-count", projects.length);
     let frame = null;
     let lastTime = 0;
     let currentIndex = -1;
@@ -476,9 +431,9 @@ export default function Hero() {
       {/* Section 02 */}
       <section className={styles.featured} ref={featuredRef}>
         <div className={styles.titleWrap}>
-          <span className={styles.label}>Featured Works</span>
+          <span className={styles.label}>{featuredWorks.label}</span>
           <div className={styles.titleStrip}>
-            {projects.map(({ title, description }, index) => (
+            {projects.map(({ title, description, href }, index) => (
               <div className={styles.titleItem} key={title}>
                 <div className={styles.titleTxt}>
                   <h2>{title}</h2>
@@ -488,7 +443,7 @@ export default function Hero() {
                   </p>
                 </div>
                 <div className={styles.titleBtn}>
-                  <a href="#" tabIndex={index === activeIndex ? 0 : -1}>View more</a>
+                  <a href={href} tabIndex={index === activeIndex ? 0 : -1}>{featuredWorks.cta}</a>
                 </div>
               </div>
             ))}
@@ -497,15 +452,21 @@ export default function Hero() {
         <div className={styles.thumbsWrap}>
           <div className={styles.thumbsCard}>
             <div className={styles.cardCorp}>
-              <span className={styles.logo} data-logo={project.logo} aria-hidden="true" />
-              <h4>{project.company}</h4>
+              <span
+                className={styles.logo}
+                aria-hidden="true"
+                ref={(node) => {
+                  node?.style.setProperty("--logo", `url("${imageUrl(company.logo)}")`);
+                }}
+              />
+              <h4>{company.name}</h4>
               <p>
                 {project.team[0]} <br />
                 {project.team[1]}
               </p>
             </div>
             <div className={styles.cardScope}>
-              <h4>Scope</h4>
+              <h4>{featuredWorks.scopeLabel}</h4>
               <ul>
                 {project.scope.map((item) => (
                   <li key={item}>{item}</li>
@@ -514,9 +475,14 @@ export default function Hero() {
             </div>
           </div>
           <ul className={styles.thumbsSlider}>
-            {projects.map(({ src, title }) => (
-              <li key={src}>
-                <img src={src} alt={title} />
+            {projects.map(({ src, title, alt }, index) => (
+              <li
+                key={src}
+                ref={(node) => {
+                  node?.style.setProperty("--index", index);
+                }}
+              >
+                <img src={imageUrl(src)} alt={alt ?? title} />
               </li>
             ))}
           </ul>

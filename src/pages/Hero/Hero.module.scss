@@ -60,7 +60,7 @@
 }
 
 .featured {
-  height: 500svh;
+  height: calc(var(--project-count, 1) * 100svh);
   // Figma 1600 × 900 프레임의 1px에 대응하는 길이
   --u: min(0.0625vw, 100svh / 900, 1px);
   --panel-height: calc(860 * var(--u));
@@ -195,15 +195,7 @@
     height: calc(30 * var(--u));
     margin: calc(5 * var(--u)) 0 calc(25 * var(--u));
     background-color: currentColor;
-    mask: left center / contain no-repeat;
-
-    &[data-logo="ptk"] {
-      mask-image: url("../../assets/images/hero/hero-sec02-corp-ptk.svg");
-    }
-
-    &[data-logo="ahnlab"] {
-      mask-image: url("../../assets/images/hero/hero-sec02-corp-ahnlab.svg");
-    }
+    mask: var(--logo) left center / contain no-repeat;
   }
 
   h4 {
@@ -259,12 +251,6 @@
     overflow: hidden;
     --offset: clamp(-1, var(--slide-position, 0) - var(--index), 1);
     clip-path: inset(max(0%, calc(-100% * var(--offset))) 0 0);
-  }
-
-  @for $i from 1 through 5 {
-    li:nth-child(#{$i}) {
-      --index: #{$i - 1};
-    }
   }
 
   img {

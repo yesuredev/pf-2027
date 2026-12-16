@@ -1,0 +1,122 @@
+{
+  "label": "Featured Works",
+  "cta": "View more",
+  "scopeLabel": "Scope",
+  "companies": {
+    "ptk": {
+      "name": "PTKOREA",
+      "logo": "hero-sec02-corp-ptk.svg"
+    },
+    "ahnlab": {
+      "name": "AhnLab",
+      "logo": "hero-sec02-corp-ahnlab.svg"
+    }
+  },
+  "projects": [
+    {
+      "src": "hero-sec02-thumb-01.png",
+      "title": "Galaxy Z Fold 7",
+      "description": [
+        "Samsung Electronics, e-commerce",
+        "Galaxy Unpacked Campaign."
+      ],
+      "company": "ptk",
+      "team": [
+        "Connected Planning Group",
+        "Product team"
+      ],
+      "scope": [
+        "UX Design",
+        "Interaction Design",
+        "UI Development",
+        "Responsive Development",
+        "Interaction Development",
+        "Web Accessibility"
+      ],
+      "href": "#"
+    },
+    {
+      "src": "hero-sec02-thumb-02.png",
+      "title": "Galaxy S25 S25+",
+      "description": [
+        "Samsung Electronics, e-commerce",
+        "Galaxy AI Launch Campaign."
+      ],
+      "company": "ptk",
+      "team": [
+        "Digital Experience Group",
+        "Campaign team"
+      ],
+      "scope": [
+        "UX Planning",
+        "UI Design",
+        "Motion Prototyping",
+        "Responsive Development",
+        "Web Accessibility"
+      ],
+      "href": "#"
+    },
+    {
+      "src": "hero-sec02-thumb-03.png",
+      "title": "Galaxy Ring",
+      "description": [
+        "Samsung Electronics, wearables",
+        "Galaxy Ring Product Story."
+      ],
+      "company": "ptk",
+      "team": [
+        "Connected Experience Group",
+        "Wearables team"
+      ],
+      "scope": [
+        "Product Storytelling",
+        "Interaction Design",
+        "UI Development",
+        "Scroll Animation"
+      ],
+      "href": "#"
+    },
+    {
+      "src": "hero-sec02-thumb-04.png",
+      "title": "AhnLab EPP",
+      "description": [
+        "AhnLab, enterprise security",
+        "Endpoint Management Console."
+      ],
+      "company": "ahnlab",
+      "team": [
+        "Endpoint Security Group",
+        "Platform team"
+      ],
+      "scope": [
+        "Information Architecture",
+        "Dashboard UI",
+        "Data Visualization",
+        "Component Development",
+        "Design Tokens"
+      ],
+      "href": "#"
+    },
+    {
+      "src": "hero-sec02-thumb-05.png",
+      "title": "AhnLab.com",
+      "description": [
+        "AhnLab, corporate website",
+        "More Security, More Freedom."
+      ],
+      "company": "ahnlab",
+      "team": [
+        "Brand Experience Group",
+        "Web team"
+      ],
+      "scope": [
+        "Design System",
+        "Responsive Layout",
+        "UI Development",
+        "Web Accessibility",
+        "Cross-browser QA"
+      ],
+      "href": "#"
+    }
+  ]
+}

@@ -1,11 +1,126 @@
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import heroBackground from "../../assets/images/hero/hero-sec01-bg.png";
 import styles from "./Hero.module.scss";
+import ptkLogo from "@/assets/images/hero/hero-sec02-corp-ptk.svg";
+import fold from "@/assets/images/hero/hero-sec02-thumb-01.png";
+import galaxyS from "@/assets/images/hero/hero-sec02-thumb-02.png";
+import ring from "@/assets/images/hero/hero-sec02-thumb-03.png";
+import ahnlab from "@/assets/images/hero/hero-sec02-thumb-04.png";
+import security from "@/assets/images/hero/hero-sec02-thumb-05.png";
+import ahnlabLogo from "@/assets/images/hero/hero-sec02-corp-ahnlab.svg";
 
+// 첫 프로젝트 외에는 슬라이드 전환 확인용 임시 문구
+const projects = [
+  {
+    src: fold,
+    title: "Galaxy Z Fold 7",
+    description: ["Samsung Electronics, e-commerce", "Galaxy Unpacked Campaign."],
+    logo: ptkLogo,
+    company: "PTKOREA",
+    team: ["Connected Planning Group", "Product team"],
+    scope: ["UX Design", "Interaction Design", "UI Development", "Responsive Development", "Interaction Development", "Web Accessibility"],
+  },
+  {
+    src: galaxyS,
+    title: "Galaxy S25 S25+",
+    description: ["Samsung Electronics, e-commerce", "Galaxy AI Launch Campaign."],
+    logo: ptkLogo,
+    company: "PTKOREA",
+    team: ["Digital Experience Group", "Campaign team"],
+    scope: ["UX Planning", "UI Design", "Motion Prototyping", "Responsive Development", "Web Accessibility"],
+  },
+  {
+    src: ring,
+    title: "Galaxy Ring",
+    description: ["Samsung Electronics, wearables", "Galaxy Ring Product Story."],
+    logo: ptkLogo,
+    company: "PTKOREA",
+    team: ["Connected Experience Group", "Wearables team"],
+    scope: ["Product Storytelling", "Interaction Design", "UI Development", "Scroll Animation"],
+  },
+  {
+    src: ahnlab,
+    title: "AhnLab EPP",
+    description: ["AhnLab, enterprise security", "Endpoint Management Console."],
+    logo: ahnlabLogo,
+    company: "AhnLab",
+    team: ["Endpoint Security Group", "Platform team"],
+    scope: ["Information Architecture", "Dashboard UI", "Data Visualization", "Component Development", "Design Tokens"],
+  },
+  {
+    src: security,
+    title: "AhnLab.com",
+    description: ["AhnLab, corporate website", "More Security, More Freedom."],
+    logo: ahnlabLogo,
+    company: "AhnLab",
+    team: ["Brand Experience Group", "Web team"],
+    scope: ["Design System", "Responsive Layout", "UI Development", "Web Accessibility", "Cross-browser QA"],
+  },
+];
+
+const slideInertia = 140; // ms, 높을수록 스크롤을 느리게 따라온다.
+const textChangeThreshold = 0.8;
 const sliceCount = 10;
 const sliceWidth = 100 / sliceCount;
 
 export default function Hero() {
+  const featuredRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const project = projects[activeIndex];
+
+  useEffect(() => {
+    const featured = featuredRef.current;
+    let frame = null;
+    let lastTime = 0;
+    let currentIndex = -1;
+
+    function readPosition() {
+      const { top, height } = featured.getBoundingClientRect();
+      const distance = Math.max(1, height - document.documentElement.clientHeight);
+      return Math.min(1, Math.max(0, -top / distance)) * (projects.length - 1);
+    }
+
+    let target = readPosition();
+    let position = target;
+
+    function render() {
+      featured.style.setProperty("--slide-position", String(position));
+      // 회사와 Scope 카드만 노출 비율에 따라 교체한다.
+      const index = position >= currentIndex
+        ? Math.floor(position + (1 - textChangeThreshold))
+        : Math.ceil(position - (1 - textChangeThreshold));
+      if (index !== currentIndex) {
+        currentIndex = index;
+        setActiveIndex(index);
+      }
+    }
+
+    function animate(now) {
+      const elapsed = Math.max(0, now - lastTime);
+      lastTime = now;
+      position += (target - position) * (1 - Math.exp(-elapsed / slideInertia));
+      if (Math.abs(target - position) < 0.0005) position = target;
+      render();
+      frame = position === target ? null : requestAnimationFrame(animate);
+    }
+
+    function syncProject() {
+      target = readPosition();
+      if (frame !== null || position === target) return;
+      lastTime = performance.now();
+      frame = requestAnimationFrame(animate);
+    }
+
+    render();
+    window.addEventListener("scroll", syncProject, { passive: true });
+    window.addEventListener("resize", syncProject);
+    return () => {
+      window.removeEventListener("scroll", syncProject);
+      window.removeEventListener("resize", syncProject);
+      if (frame !== null) cancelAnimationFrame(frame);
+    };
+  }, []);
+
   const sectionRef = useRef(null);
   const stickyRef = useRef(null);
   const heroRef = useRef(null);
@@ -361,7 +476,54 @@ export default function Hero() {
       {/* Section 01 */}
 
       {/* Section 02 */}
-      <section>ddsdfsdf</section>
+      <section className={styles.featured} ref={featuredRef}>
+        <div className={styles.titleWrap}>
+          <span className={styles.label}>Featured Works</span>
+          <div className={styles.titleStrip}>
+            {projects.map(({ title, description }, index) => (
+              <div className={styles.titleItem} key={title}>
+                <div className={styles.titleTxt}>
+                  <h2>{title}</h2>
+                  <p>
+                    {description[0]} <br />
+                    {description[1]}
+                  </p>
+                </div>
+                <div className={styles.titleBtn}>
+                  <a href="#" tabIndex={index === activeIndex ? 0 : -1}>View more</a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className={styles.thumbsWrap}>
+          <div className={styles.thumbsCard}>
+            <div className={styles.cardCorp}>
+              <img src={project.logo} alt="" />
+              <h4>{project.company}</h4>
+              <p>
+                {project.team[0]} <br />
+                {project.team[1]}
+              </p>
+            </div>
+            <div className={styles.cardScope}>
+              <h4>Scope</h4>
+              <ul>
+                {project.scope.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <ul className={styles.thumbsSlider}>
+            {projects.map(({ src, title }) => (
+              <li key={src}>
+                <img src={src} alt={title} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       {/* Section 02 */}
     </main>
   );

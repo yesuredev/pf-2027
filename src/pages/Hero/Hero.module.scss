@@ -377,3 +377,95 @@
   from { transform: translateY(calc(-1 * var(--shift))); }
   to { transform: translateY(0); }
 }
+
+.process {
+  --u: min(0.0625vw, 100svh / 900, 1px);
+  --inset: calc(202 * var(--u));
+  background: var(--color-bg-showroom-base);
+  color: var(--color-text-base);
+  font-family: "SUIT", sans-serif;
+}
+
+.processStage {
+  width: calc(1600 * var(--u));
+  height: 100svh;
+  margin-inline: auto;
+  padding-top: calc(50svh - 220 * var(--u));
+  overflow: clip;
+
+  h2 {
+    font-size: calc(52 * var(--u));
+    line-height: 1.25;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  ol {
+    display: flex;
+    gap: calc(42 * var(--u));
+    padding: calc(50 * var(--u)) var(--inset);
+    overflow-x: auto;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    flex: none;
+    width: calc(380 * var(--u));
+    min-height: calc(210 * var(--u));
+    padding: calc(46 * var(--u)) calc(52 * var(--u));
+    border-radius: calc(30 * var(--u));
+    background: var(--color-bg-showroom-card);
+    color: var(--color-text-showroom-card-title);
+    box-shadow: calc(3 * var(--u)) calc(4 * var(--u)) calc(30 * var(--u))
+      color-mix(in srgb, currentColor 5%, transparent);
+  }
+
+  h4 {
+    font-size: calc(24 * var(--u));
+    line-height: 1.25;
+    font-weight: 600;
+  }
+
+  span {
+    position: absolute;
+    top: calc(41 * var(--u));
+    right: calc(41 * var(--u));
+    font-size: calc(50 * var(--u));
+    line-height: 1;
+  }
+
+  p {
+    margin-top: calc(15 * var(--u));
+    font: 600 calc(14 * var(--u)) / calc(23 * var(--u)) var(--font-family-base);
+    color: var(--color-text-base-middle);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .process {
+    height: 200svh;
+    view-timeline: --process block;
+  }
+
+  .processStage {
+    position: sticky;
+    top: 0;
+
+    ol {
+      width: max-content;
+      overflow: visible;
+      animation-name: scrollSteps;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --process;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
+@keyframes scrollSteps {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(1600 * var(--u) - 100%)); }
+}

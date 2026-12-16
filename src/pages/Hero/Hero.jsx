@@ -29,7 +29,10 @@ export default function Hero() {
 
     function readPosition() {
       const { top, height } = featured.getBoundingClientRect();
-      const distance = Math.max(1, height - document.documentElement.clientHeight);
+      const distance = Math.max(
+        1,
+        height - document.documentElement.clientHeight,
+      );
       return Math.min(1, Math.max(0, -top / distance)) * (projects.length - 1);
     }
 
@@ -39,9 +42,10 @@ export default function Hero() {
     function render() {
       featured.style.setProperty("--slide-position", String(position));
       // 회사와 Scope 카드만 노출 비율에 따라 교체한다.
-      const index = position >= currentIndex
-        ? Math.floor(position + (1 - textChangeThreshold))
-        : Math.ceil(position - (1 - textChangeThreshold));
+      const index =
+        position >= currentIndex
+          ? Math.floor(position + (1 - textChangeThreshold))
+          : Math.ceil(position - (1 - textChangeThreshold));
       if (index !== currentIndex) {
         currentIndex = index;
         setActiveIndex(index);
@@ -103,7 +107,6 @@ export default function Hero() {
       initialDistortion: 0.38,
       assembleEnd: 0.4,
       triggerPoint: 0.48,
-      reversePoint: 0.4,
       inertia: 180,
       dockDuration: 1600,
       epsilon: 0.0005,
@@ -113,7 +116,6 @@ export default function Hero() {
     let smoothProgress = 0;
     let phase = "assemble";
     let dockTime = 0;
-    let dockDirection = 1;
     let frameId = null;
     let lastTime = null;
 
@@ -239,40 +241,18 @@ export default function Hero() {
         ) {
           assemble(config.assembleEnd);
           phase = "dock";
-          dockDirection = 1;
         }
-      } else if (phase === "dock") {
-        if (targetProgress < config.reversePoint) {
-          dockDirection = -1;
-        } else if (targetProgress >= config.triggerPoint) {
-          dockDirection = 1;
-        }
-
-        dockTime = clamp(
-          dockTime + deltaTime * dockDirection,
-          0,
-          config.dockDuration,
-        );
+      } else {
+        dockTime = Math.min(dockTime + deltaTime, config.dockDuration);
         renderDock(dockTime);
-
-        if (dockTime === 0 && dockDirection === -1) {
-          phase = "assemble";
-          smoothProgress = config.assembleEnd;
-          assemble(smoothProgress);
-        }
       }
 
       const isAssembling =
         phase === "assemble" &&
         Math.abs(targetProgress - smoothProgress) >= config.epsilon;
-      const isPlayingForward =
-        phase === "dock" &&
-        dockDirection === 1 &&
-        dockTime < config.dockDuration;
-      const isPlayingReverse =
-        phase === "dock" && dockDirection === -1 && dockTime > 0;
+      const isDocking = phase === "dock" && dockTime < config.dockDuration;
 
-      if (isAssembling || isPlayingForward || isPlayingReverse) {
+      if (isAssembling || isDocking) {
         frameId = requestAnimationFrame(update);
       } else {
         lastTime = null;
@@ -280,7 +260,8 @@ export default function Hero() {
     }
 
     function requestUpdate() {
-      targetProgress = getProgress();
+      if (phase !== "assemble") return;
+      targetProgress = Math.max(targetProgress, getProgress());
 
       if (frameId === null) {
         frameId = requestAnimationFrame(update);
@@ -443,7 +424,9 @@ export default function Hero() {
                   </p>
                 </div>
                 <div className={styles.titleBtn}>
-                  <a href={href} tabIndex={index === activeIndex ? 0 : -1}>{featuredWorks.cta}</a>
+                  <a href={href} tabIndex={index === activeIndex ? 0 : -1}>
+                    {featuredWorks.cta}
+                  </a>
                 </div>
               </div>
             ))}
@@ -456,7 +439,10 @@ export default function Hero() {
                 className={styles.logo}
                 aria-hidden="true"
                 ref={(node) => {
-                  node?.style.setProperty("--logo", `url("${imageUrl(company.logo)}")`);
+                  node?.style.setProperty(
+                    "--logo",
+                    `url("${imageUrl(company.logo)}")`,
+                  );
                 }}
               />
               <h4>{company.name}</h4>
@@ -489,6 +475,60 @@ export default function Hero() {
         </div>
       </section>
       {/* Section 02 */}
+
+      {/* Section 03 */}
+      <section className={styles.roles}>
+        <div className={styles.rolesStage}>
+          <h2>
+            From ui development to
+            <br />
+            design engineering
+          </h2>
+          <div className={styles.rolesWrap}>
+            <dl>
+              <dt>UI Developer.</dt>
+              <dd>
+                <img src={imageUrl("hero-sec01-thumb-01.png")} alt="" />
+              </dd>
+              <dd className={styles.roleDescription}>
+                <p>
+                  Ahnlab <br />
+                  Cybersecurity
+                </p>
+              </dd>
+            </dl>
+
+            <dl>
+              <dt>UX Engineer.</dt>
+              <dd className={styles.roleDescription}>
+                <p>
+                  Cheil
+                  <br />
+                  Pengtai
+                </p>
+              </dd>
+              <dd>
+                <img src={imageUrl("hero-sec01-thumb-02.png")} alt="" />
+              </dd>
+            </dl>
+
+            <dl>
+              <dt>Design Engineer.</dt>
+              <dd>
+                <img src={imageUrl("hero-sec01-thumb-03.png")} alt="" />
+              </dd>
+              <dd className={styles.roleDescription}>
+                <p>
+                  ildong
+                  <br />
+                  e-commerce
+                </p>
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+      {/* Section 03 */}
     </main>
   );
 }

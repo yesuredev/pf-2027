@@ -21,6 +21,11 @@ let introPlayed = false;
 
 export default function Hero() {
   const featuredRef = useRef(null);
+  const periodRef = useRef(null);
+  const markerRef = useRef(null);
+  const rolesMarkerRef = useRef(null);
+  const processMarkerRef = useRef(null);
+  const movingDotRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const project = projects[activeIndex];
   const company = companies[project.company];
@@ -97,6 +102,7 @@ export default function Hero() {
 
   const id = useId().replace(/:/g, "");
   const letterId = `${id}-letter`;
+  const noiseId = `${id}-noise`;
   const bandId = `${id}-band`;
 
   useLayoutEffect(() => {
@@ -224,6 +230,59 @@ export default function Hero() {
       whole.setAttribute("display", complete ? "inline" : "none");
     }
 
+    const markers = [
+      periodRef.current,
+      markerRef.current,
+      rolesMarkerRef.current,
+      processMarkerRef.current,
+    ];
+    const sections = markers.map((marker) => marker.closest("section"));
+    const dot = movingDotRef.current;
+    let dotFrame;
+    let destination = 0;
+
+    function syncDot() {
+      const threshold = window.innerHeight * (1 - 0.3);
+      const next = sections.findLastIndex(
+        (section) => section.getBoundingClientRect().top <= threshold,
+      );
+      if (next < 0 || next === destination) return;
+
+      // 이동 도중 방향을 바꿔도 현재 보이는 점에서 출발한다.
+      cancelAnimationFrame(dotFrame);
+      const previous = markers[destination];
+      const direction = Math.sign(next - destination);
+      const from = (dot.hidden ? previous : dot).getBoundingClientRect();
+      previous.style.visibility = "hidden";
+      destination = next;
+      const target = markers[next];
+      const startedAt = performance.now();
+      dot.hidden = false;
+
+      function fly(now) {
+        const t = clamp((now - startedAt) / 700, 0, 1);
+        if (t === 1) {
+          dot.hidden = true;
+          target.style.visibility = "visible";
+          return;
+        }
+
+        const progress = t * t * (3 - 2 * t);
+        const to = target.getBoundingClientRect();
+        const size = lerp(from.width, to.width, progress);
+        // 이동축에 수직으로 중간 지점에서만 거리의 4%만큼 휘어진다.
+        const dx = to.left - from.left;
+        const dy = to.top - from.top;
+        const bend = direction * 0.04 * 4 * progress * (1 - progress);
+        const x = lerp(from.left, to.left, progress) - dy * bend;
+        const y = lerp(from.top, to.top, progress) + dx * bend;
+        dot.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${size})`;
+        dotFrame = requestAnimationFrame(fly);
+      }
+
+      fly(startedAt);
+    }
+
     function update(now) {
       frameId = null;
 
@@ -263,6 +322,9 @@ export default function Hero() {
             top: sectionStart + Math.max(0, -top - distance),
             behavior: "instant",
           });
+          window.addEventListener("scroll", syncDot, { passive: true });
+          window.addEventListener("resize", syncDot);
+          syncDot();
         }
       }
 
@@ -278,6 +340,11 @@ export default function Hero() {
       }
     }
 
+    function showS() {
+      letter.textContent = "s";
+      hero.setAttribute("filter", `url(#${noiseId})`);
+    }
+
     function playIntro() {
       const pool = [...introLetters];
       let nextChange = 0;
@@ -289,7 +356,7 @@ export default function Hero() {
       function tick(now) {
         if (splitStart === undefined) {
           if (getProgress() > 0 || (pool.length === introLetters.length - 10 && now >= nextChange)) {
-            letter.textContent = "s";
+            showS();
             splitStart = now + 180;
           } else if (now >= nextChange) {
             const index = Math.floor(Math.random() * pool.length);
@@ -337,7 +404,7 @@ export default function Hero() {
     if (!introPlayed && window.scrollY <= 0) {
       playIntro();
     } else {
-      letter.textContent = "s";
+      showS();
       assemble(smoothProgress);
       requestUpdate();
     }
@@ -351,10 +418,14 @@ export default function Hero() {
       }
 
       sticky.style.removeProperty("--photo-opacity");
+      window.removeEventListener("scroll", syncDot);
+      window.removeEventListener("resize", syncDot);
+      cancelAnimationFrame(dotFrame);
+      hero.removeAttribute("filter");
       delete section.dataset.docked;
       animations.forEach((animation) => animation.cancel());
     };
-  }, []);
+  }, [noiseId]);
 
   return (
     <main>
@@ -375,6 +446,23 @@ export default function Hero() {
             aria-label="Read the culture before it shifts."
           >
             <defs>
+              {/* 1600px 기준 SVG 1단위가 확대된 S에서 6px이므로 1.5px 입자는 주파수 4 */}
+              <filter
+                id={noiseId}
+                filterUnits="userSpaceOnUse"
+                x="0" y="0" width="100" height="160"
+                colorInterpolationFilters="sRGB"
+              >
+                <feTurbulence type="fractalNoise" baseFrequency="4" numOctaves="1" />
+                <feComponentTransfer result="grain">
+                  {/* 알파 분포의 하위 약 30%를 비우고 나머지는 농도에 따라 표시 */}
+                  <feFuncA type="linear" slope="4" intercept="-1.75" />
+                </feComponentTransfer>
+                <feFlood floodColor="black" floodOpacity="0.18" />
+                <feComposite in2="grain" operator="in" />
+                <feComposite in2="SourceGraphic" operator="atop" />
+              </filter>
+
               <text
                 ref={letterRef}
                 id={letterId}
@@ -433,7 +521,7 @@ export default function Hero() {
               >
                 before it shift
               </text>
-              <circle data-hero-dot="" cx="1049" cy="384" r="12" />
+              <circle ref={periodRef} cx="1049" cy="384" r="12" />
             </g>
 
             <g className={styles.heroMark} ref={heroRef}>
@@ -475,10 +563,15 @@ export default function Hero() {
       </section>
       {/* Section 01 */}
 
+      <span ref={movingDotRef} className={styles.movingDot} aria-hidden="true" hidden />
+
       {/* Section 02 */}
       <section className={styles.featured} ref={featuredRef}>
         <div className={styles.titleWrap}>
-          <span className={styles.label}>{featuredWorks.label}</span>
+          <span className={styles.label}>
+            <span ref={markerRef} className={styles.marker} aria-hidden="true" />
+            {featuredWorks.label}
+          </span>
           <div className={styles.titleStrip}>
             {projects.map(({ title, description, href }, index) => (
               <div className={styles.titleItem} key={title}>
@@ -549,6 +642,7 @@ export default function Hero() {
       <section className={styles.roles}>
         <div className={styles.rolesStage}>
           <h2>
+            <span ref={rolesMarkerRef} className={styles.marker} aria-hidden="true" />
             From ui development to
             <br />
             design engineering
@@ -602,7 +696,10 @@ export default function Hero() {
       {/* Section 04 */}
       <section className={styles.process}>
         <div className={styles.processStage}>
-          <h2>How it works</h2>
+          <h2>
+            <span ref={processMarkerRef} className={styles.marker} aria-hidden="true" />
+            How it works
+          </h2>
           <ol>
             <li>
               <h4>Send Brief</h4>

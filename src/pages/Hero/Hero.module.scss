@@ -117,15 +117,41 @@
 .label {
   position: absolute;
   z-index: 1;
-  top: 0;
-  left: 0;
-  width: calc(220 * var(--u));
-  padding-block: calc(8 * var(--u));
-  border-top-left-radius: min(var(--border-radius-24), calc(24 * var(--u)));
+  top: calc(20 * var(--u));
+  left: calc(77 * var(--u));
+  padding: calc(8 * var(--u)) calc(24 * var(--u)) calc(8 * var(--u)) calc(48 * var(--u));
+  border-radius: var(--border-radius-circle);
   background: var(--color-bg-base-reverse);
   color: var(--color-text-base-reverse);
   font-size: calc(24 * var(--u));
-  text-align: center;
+  line-height: calc(29 * var(--u));
+}
+
+.marker,
+.movingDot {
+  border-radius: 50%;
+  background: var(--color-bg-prmy-lime);
+  pointer-events: none;
+}
+
+.marker {
+  position: absolute;
+  visibility: hidden;
+  width: calc(16 * var(--u));
+  aspect-ratio: 1;
+  left: calc(24 * var(--u));
+  top: 50%;
+  translate: -50% -50%;
+}
+
+.movingDot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 1px;
+  height: 1px;
+  transform-origin: top left;
 }
 
 .titleTxt {
@@ -274,8 +300,15 @@
 
 .rolesStage h2,
 .processStage h2 {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
   font: 600 calc(40 * var(--u)) / 1.2 var(--font-family-base);
   text-align: center;
+
+  .marker {
+    left: calc(-20 * var(--u));
+  }
 }
 
 .rolesStage {
@@ -284,6 +317,10 @@
 
   h2 {
     margin-bottom: calc(83 * var(--u));
+
+    .marker {
+      top: 0.6em;
+    }
   }
 }
 
@@ -416,7 +453,7 @@
     font-weight: 600;
   }
 
-  span {
+  li > span {
     position: absolute;
     top: calc(41 * var(--u));
     right: calc(41 * var(--u));

@@ -15,6 +15,7 @@
   "projects": [
     {
       "src": "hero-sec02-thumb-01.png",
+      "cursorText": "test 01",
       "title": "Galaxy Z Fold 7",
       "description": [
         "Samsung Electronics, e-commerce",
@@ -37,6 +38,7 @@
     },
     {
       "src": "hero-sec02-thumb-02.png",
+      "cursorText": "test 02",
       "title": "Galaxy S25 S25+",
       "description": [
         "Samsung Electronics, e-commerce",
@@ -58,6 +60,7 @@
     },
     {
       "src": "hero-sec02-thumb-03.png",
+      "cursorText": "test 03",
       "title": "Galaxy Ring",
       "description": [
         "Samsung Electronics, wearables",
@@ -78,6 +81,7 @@
     },
     {
       "src": "hero-sec02-thumb-04.png",
+      "cursorText": "test 04",
       "title": "AhnLab EPP",
       "description": [
         "AhnLab, enterprise security",
@@ -99,6 +103,7 @@
     },
     {
       "src": "hero-sec02-thumb-05.png",
+      "cursorText": "test 05",
       "title": "AhnLab.com",
       "description": [
         "AhnLab, corporate website",

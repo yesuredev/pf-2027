@@ -1,0 +1,36 @@
+.cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global(html):has(.cursor:not([hidden])) [data-cursor-text] {
+    &, * {
+      cursor: none;
+    }
+  }
+
+  .cursor:not([hidden]) {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    translate: -50% -50%;
+    transform: translate3d(var(--cursor-x), var(--cursor-y), 0);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--cursor-color, var(--color-bg-prmy-lime));
+    color: var(--color-text-showroom-card-title);
+    font: 600 12px/1 var(--font-family-base);
+    white-space: nowrap;
+    transition: transform 0.1s ease-out, width 0.3s ease, height 0.3s ease,
+      background-color 0.3s ease;
+
+    &:not(:empty) {
+      width: 80px;
+      height: 80px;
+    }
+  }
+}

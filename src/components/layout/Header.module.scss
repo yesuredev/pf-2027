@@ -178,6 +178,17 @@
   }
 }
 
+.menuItem {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  transition: color 0.2s;
+
+  > span {
+    display: block;
+  }
+}
+
 .links {
   font: 600 40px/48px var(--font-family-base);
   text-align: center;
@@ -188,19 +199,12 @@
     transition: opacity 0.4s ease, transform 0.4s ease;
   }
 
-  > li > :is(a, span) {
-    transition: color 0.2s;
-
-    &:is(:hover, :focus-visible) {
-      color: var(--color-bg-prmy-lime);
-    }
+  > li > .menuItem:is(:hover, :has(:focus-visible)) {
+    color: var(--color-bg-prmy-lime);
   }
 
-  li > ul > li {
-    justify-self: center;
-    transition: color 0.2s;
-
-    &:hover { color: var(--color-bg-base-reverse); }
+  li > ul .menuItem:is(:hover, :has(:focus-visible)) {
+    color: var(--color-bg-base-reverse);
   }
 
   li > ul {

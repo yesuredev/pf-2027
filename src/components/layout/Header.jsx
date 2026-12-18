@@ -3,6 +3,16 @@ import { NavLink } from "react-router-dom";
 import useMagnetic from "../../hooks/useMagnetic.js";
 import styles from "./Header.module.scss";
 
+function MagneticMenuItem({ children }) {
+  const { targetRef, areaProps } = useMagnetic();
+
+  return (
+    <span className={styles.menuItem} {...areaProps}>
+      <span ref={targetRef}>{children}</span>
+    </span>
+  );
+}
+
 function MenuIcon() {
   return (
     <span className={styles.menuIcon} aria-hidden="true">
@@ -88,15 +98,27 @@ export default function Header() {
         </button>
         <nav aria-label="전체 메뉴">
           <ul className={styles.links}>
-            <li><NavLink to="/" onClick={closeMenu}>Home</NavLink></li>
-            <li><NavLink to="/showroom" onClick={closeMenu}>Showroom</NavLink></li>
-            <li><NavLink to="/designsystem" onClick={closeMenu}>Designsystem</NavLink></li>
             <li>
-              <span>Offscreen</span>
+              <MagneticMenuItem>
+                <NavLink to="/" onClick={closeMenu}>Home</NavLink>
+              </MagneticMenuItem>
+            </li>
+            <li>
+              <MagneticMenuItem>
+                <NavLink to="/showroom" onClick={closeMenu}>Showroom</NavLink>
+              </MagneticMenuItem>
+            </li>
+            <li>
+              <MagneticMenuItem>
+                <NavLink to="/designsystem" onClick={closeMenu}>Designsystem</NavLink>
+              </MagneticMenuItem>
+            </li>
+            <li>
+              <MagneticMenuItem>Offscreen</MagneticMenuItem>
               <ul>
-                <li>Water color</li>
-                <li>Squash</li>
-                <li>Vinyl Record</li>
+                <li><MagneticMenuItem>Water color</MagneticMenuItem></li>
+                <li><MagneticMenuItem>Squash</MagneticMenuItem></li>
+                <li><MagneticMenuItem>Vinyl Record</MagneticMenuItem></li>
               </ul>
             </li>
           </ul>

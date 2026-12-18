@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
+import useMagnetic from "../../hooks/useMagnetic.js";
 import styles from "./Header.module.scss";
 
 function MenuIcon() {
@@ -13,6 +14,16 @@ function MenuIcon() {
 }
 
 export default function Header() {
+  const {
+    targetRef: homeTargetRef,
+    innerRef: homeInnerRef,
+    areaProps: homeAreaProps,
+  } = useMagnetic();
+  const {
+    targetRef: themeTargetRef,
+    innerRef: themeInnerRef,
+    areaProps: themeAreaProps,
+  } = useMagnetic();
   const menuRef = useRef(null);
   const closeMenu = () => menuRef.current.close();
   const [isDark, setIsDark] = useState(
@@ -27,21 +38,28 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.logo}>
-        <NavLink to="/hero" aria-label="Home" />
+        <div className={styles.magneticArea} {...homeAreaProps}>
+          <NavLink ref={homeTargetRef} to="/hero" aria-label="Home">
+            <span ref={homeInnerRef} className={styles.homeIcon} />
+          </NavLink>
+        </div>
         <span>JUHANLEE</span>
       </div>
       <nav aria-label="Main navigation">
         <NavLink to="/showroom">Showroom</NavLink>
         <NavLink to="/designsystem">Designsystem</NavLink>
         <span>Offscreen</span>
-        <button
-          type="button"
-          className={styles.themeToggle}
-          onClick={toggleTheme}
-          aria-label={isDark ? "라이트 모드로 전환" : "다크 모드로 전환"}
-        >
-          {isDark ? "Light" : "Dark"}
-        </button>
+        <div className={styles.magneticArea} {...themeAreaProps}>
+          <button
+            ref={themeTargetRef}
+            type="button"
+            className={styles.themeToggle}
+            onClick={toggleTheme}
+            aria-label={isDark ? "라이트 모드로 전환" : "다크 모드로 전환"}
+          >
+            <span ref={themeInnerRef}>{isDark ? "Light" : "Dark"}</span>
+          </button>
+        </div>
       </nav>
       <div className={styles.hamburger}>
         <span>

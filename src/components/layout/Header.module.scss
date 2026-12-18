@@ -25,35 +25,41 @@
   }
 }
 
+.magneticArea {
+  display: flex;
+  padding: var(--space-8);
+  margin: calc(-1 * var(--space-8));
+}
+
 .logo {
   display: flex;
   gap: var(--space-8);
 
-  a, span {
+  a, > span {
     background: var(--color-bg-base-light2);
     border-radius: var(--border-radius-circle);
   }
 
   a {
     padding: 5px;
-
-    &::before {
-      content: "";
-      display: block;
-      width: 24px;
-      height: 24px;
-      background: currentColor;
-      mask: url("../../assets/icons/home.svg") center / contain no-repeat;
-    }
   }
 
-  span {
+  > span {
     padding: var(--space-8) var(--space-32);
     font-weight: 600;
   }
 }
 
+.homeIcon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  mask: url("../../assets/icons/home.svg") center / contain no-repeat;
+}
+
 .themeToggle {
+  display: grid;
   padding: var(--space-4) var(--space-8);
   border: 0;
   border-radius: var(--border-radius-circle);

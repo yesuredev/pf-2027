@@ -1,8 +1,20 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
 import styles from "./Header.module.scss";
 
+function MenuIcon() {
+  return (
+    <span className={styles.menuIcon} aria-hidden="true">
+      <span />
+      <span />
+      <span />
+    </span>
+  );
+}
+
 export default function Header() {
+  const menuRef = useRef(null);
+  const closeMenu = () => menuRef.current.close();
   const [isDark, setIsDark] = useState(
     () => document.documentElement.dataset.theme === "dark",
   );
@@ -37,8 +49,41 @@ export default function Header() {
           <br />
           Seoul, Korea.
         </span>
-        <button type="button" hidden>open sitemap</button>
+        <button
+          type="button"
+          className={styles.menuButton}
+          aria-label="메뉴 열기"
+          aria-haspopup="dialog"
+          onClick={() => menuRef.current.showModal()}
+        >
+          <MenuIcon />
+        </button>
       </div>
+      <dialog ref={menuRef} className={styles.sitemap} aria-label="전체 메뉴">
+        <button
+          type="button"
+          className={styles.closeButton}
+          aria-label="메뉴 닫기"
+          onClick={closeMenu}
+        >
+          <MenuIcon />
+        </button>
+        <nav aria-label="전체 메뉴">
+          <ul className={styles.links}>
+            <li><NavLink to="/" onClick={closeMenu}>Home</NavLink></li>
+            <li><NavLink to="/showroom" onClick={closeMenu}>Showroom</NavLink></li>
+            <li><NavLink to="/designsystem" onClick={closeMenu}>Designsystem</NavLink></li>
+            <li>
+              <span>Offscreen</span>
+              <ul>
+                <li>Water color</li>
+                <li>Squash</li>
+                <li>Vinyl Record</li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </dialog>
     </header>
   );
 }

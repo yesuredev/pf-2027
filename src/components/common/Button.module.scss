@@ -1,0 +1,44 @@
+.area {
+  --unit: var(--u, 1px);
+  display: inline-flex;
+  justify-self: start;
+  vertical-align: middle;
+  padding: 20px;
+  margin: -20px;
+}
+
+.button {
+  position: relative;
+  display: inline-grid;
+  padding: var(--cta-padding, 15px 27px);
+  border: var(--unit) solid currentColor;
+  border-radius: var(--border-radius-pill);
+  background: transparent;
+  color: var(--cta-color, var(--color-cta-label));
+  font: var(--cta-font, 600 20px/25px "SUIT", sans-serif);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+
+  &:is(:hover, :focus-visible) {
+    border-color: var(--color-cta-border);
+
+    .fill {
+      clip-path: inset(-50% -5% -30% round 999px);
+    }
+  }
+}
+
+// 두 글자 레이어에 같은 이동값을 적용하고 채움 경계는 버튼에 고정한다.
+.fill {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--color-cta-fill);
+  color: var(--color-cta-label);
+  pointer-events: none;
+  clip-path: inset(-180% -5% 100% round 999px);
+  transition: clip-path 0.55s cubic-bezier(0.215, 0.61, 0.355, 1);
+}

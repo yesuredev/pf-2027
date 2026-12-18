@@ -7,6 +7,7 @@ export default function useMagnetic({
 } = {}) {
   const targetRef = useRef(null);
   const innerRef = useRef(null);
+  const overlayRef = useRef(null);
 
   function move(x, y, returning = false) {
     function translate(element, factor, duration) {
@@ -19,6 +20,7 @@ export default function useMagnetic({
 
     translate(targetRef.current, strength, 0.1);
     translate(innerRef.current, innerStrength, 0.2);
+    translate(overlayRef.current, innerStrength, 0.2);
   }
 
   function reset() {
@@ -43,6 +45,7 @@ export default function useMagnetic({
   return {
     targetRef,
     innerRef,
+    overlayRef,
     areaProps: { onPointerMove, onPointerLeave: reset, onPointerCancel: reset },
   };
 }

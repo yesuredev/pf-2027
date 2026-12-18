@@ -140,15 +140,10 @@
   }
 }
 
-.titleBtn a {
-  display: inline-flex;
-  padding: calc(8 * var(--u)) calc(24 * var(--u));
-  border: var(--u) solid;
-  border-radius: var(--border-radius-pill);
-  color: inherit;
-  font-size: calc(18 * var(--u));
-  line-height: calc(28 * var(--u));
-  text-decoration: none;
+.titleBtn {
+  --cta-color: var(--color-text-base-blue);
+  --cta-padding: calc(8 * var(--u)) calc(24 * var(--u));
+  --cta-font: 400 calc(18 * var(--u)) / calc(28 * var(--u)) var(--font-family-base);
 }
 
 .thumbsWrap {

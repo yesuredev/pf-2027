@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import Button from "../../components/common/Button.jsx";
 import heroBackground from "../../assets/images/hero/hero-sec01-bg.png";
 import styles from "./Hero.module.scss";
 import featuredWorks from "./featured-works.json";
@@ -488,11 +489,13 @@ export default function Hero() {
                     {description[1]}
                   </p>
                 </div>
-                <div className={styles.titleBtn}>
-                  <a href={href} tabIndex={index === activeIndex ? 0 : -1}>
-                    {featuredWorks.cta}
-                  </a>
-                </div>
+                <Button
+                  className={styles.titleBtn}
+                  href={href}
+                  tabIndex={index === activeIndex ? 0 : -1}
+                >
+                  {featuredWorks.cta}
+                </Button>
               </div>
             ))}
           </div>

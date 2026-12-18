@@ -4,9 +4,6 @@
   --color-cta-label: var(--primitive-white);
   --color-cta-border: var(--primitive-blue-900);
 
-  --color-contact-surface: var(--primitive-white);
-  --color-contact-ink: var(--primitive-gray-slate-bk);
-
   --color-bg-hero-intro: var(--primitive-gray-slate-900);
   --color-blend-invert: var(--primitive-white);
 
@@ -81,9 +78,6 @@
 
 [data-theme="dark"] {
   --color-bg-menu: var(--primitive-gray-slate-900);
-  --color-contact-surface: var(--primitive-gray-slate-bk);
-  --color-contact-ink: var(--primitive-white);
-
   /* Background: base */
   --color-bg-glass: color-mix(in srgb, var(--primitive-gray-slate-bk) 40%, transparent);
   --color-bg-base: var(--primitive-gray-slate-900);

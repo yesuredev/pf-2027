@@ -1,4 +1,7 @@
 .contact {
+  --color-contact-surface: var(--color-bg-showroom-card);
+  --color-contact-ink: var(--color-text-showroom-card-title);
+
   display: grid;
   place-items: center;
   padding-block: 78px;
@@ -34,8 +37,7 @@
   }
 
   h2 {
-    font: 800 12cqi / 1.25 "SUIT", sans-serif;
-    letter-spacing: -0.03em;
+    font: 600 10cqi / 1.2 var(--font-family-base);
     pointer-events: none;
     transition: color 0.3s ease;
 

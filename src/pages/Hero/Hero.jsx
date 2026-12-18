@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import heroBackground from "../../assets/images/hero/hero-sec01-bg.png";
 import styles from "./Hero.module.scss";
 import featuredWorks from "./featured-works.json";
@@ -13,6 +13,10 @@ const slideInertia = 140; // ms, 높을수록 스크롤을 느리게 따라온�
 const textChangeThreshold = 0.8;
 const sliceCount = 10;
 const sliceWidth = 100 / sliceCount;
+
+// s와 높이가 비슷한 소문자만 사용해 조각의 중심을 유지한다.
+const introLetters = "acemnoruvwxz";
+let introPlayed = false;
 
 export default function Hero() {
   const featuredRef = useRef(null);
@@ -81,6 +85,7 @@ export default function Hero() {
   const sectionRef = useRef(null);
   const stickyRef = useRef(null);
   const heroRef = useRef(null);
+  const letterRef = useRef(null);
   const slicesRef = useRef(null);
   const wholeRef = useRef(null);
   const bandRectRef = useRef(null);
@@ -93,7 +98,8 @@ export default function Hero() {
   const letterId = `${id}-letter`;
   const bandId = `${id}-band`;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const letter = letterRef.current;
     const section = sectionRef.current;
     const sticky = stickyRef.current;
     const hero = heroRef.current;
@@ -101,7 +107,7 @@ export default function Hero() {
     const whole = wholeRef.current;
     const refractions = refractionsRef.current.filter(Boolean);
 
-    if (!section || !sticky || !hero || !slices || !whole) return undefined;
+    if (!letter || !section || !sticky || !hero || !slices || !whole) return undefined;
 
     const config = {
       initialDistortion: 0.38,
@@ -271,6 +277,47 @@ export default function Hero() {
       }
     }
 
+    function playIntro() {
+      const pool = [...introLetters];
+      let nextChange = 0;
+      let splitStart;
+
+      sticky.style.setProperty("--photo-opacity", "0");
+      assemble(config.assembleEnd);
+
+      function tick(now) {
+        if (splitStart === undefined) {
+          if (getProgress() > 0 || (pool.length === introLetters.length - 10 && now >= nextChange)) {
+            letter.textContent = "s";
+            splitStart = now + 180;
+          } else if (now >= nextChange) {
+            const index = Math.floor(Math.random() * pool.length);
+            letter.textContent = pool.splice(index, 1)[0];
+            nextChange = now + 55 + (introLetters.length - pool.length) * 8;
+          }
+        }
+
+        if (now >= splitStart) {
+          const t = Math.min((now - splitStart) / 500, 1);
+          // 스크롤 조립 동작을 반대로 재생해 온전한 s를 분리한다.
+          const split = (1 - Math.cos(Math.PI * t)) / 2;
+          sticky.style.setProperty("--photo-opacity", split);
+          assemble(config.assembleEnd * (1 - split));
+          if (t === 1) {
+            introPlayed = true;
+            phase = "assemble";
+            frameId = null;
+            requestUpdate();
+            return;
+          }
+        }
+        frameId = requestAnimationFrame(tick);
+      }
+
+      phase = "intro";
+      tick(performance.now());
+    }
+
     function requestUpdate() {
       if (phase !== "assemble") return;
       targetProgress = Math.max(targetProgress, getProgress());
@@ -286,8 +333,13 @@ export default function Hero() {
     targetProgress = getProgress();
     smoothProgress = targetProgress;
     renderDock(0);
-    assemble(smoothProgress);
-    requestUpdate();
+    if (!introPlayed && window.scrollY <= 0) {
+      playIntro();
+    } else {
+      letter.textContent = "s";
+      assemble(smoothProgress);
+      requestUpdate();
+    }
 
     return () => {
       window.removeEventListener("scroll", requestUpdate);
@@ -297,6 +349,7 @@ export default function Hero() {
         cancelAnimationFrame(frameId);
       }
 
+      sticky.style.removeProperty("--photo-opacity");
       delete section.dataset.docked;
       animations.forEach((animation) => animation.cancel());
     };
@@ -322,6 +375,7 @@ export default function Hero() {
           >
             <defs>
               <text
+                ref={letterRef}
                 id={letterId}
                 className={styles.sans}
                 x="10"
@@ -378,9 +432,7 @@ export default function Hero() {
               >
                 before it shift
               </text>
-              <text className={styles.sans} x="1034" y="396">
-                .
-              </text>
+              <circle data-hero-dot="" cx="1049" cy="384" r="12" />
             </g>
 
             <g className={styles.heroMark} ref={heroRef}>
@@ -390,7 +442,7 @@ export default function Hero() {
                 viewBox="0 0 100 160"
                 overflow="visible"
               >
-                <g ref={slicesRef}>
+                <g ref={slicesRef} display="none">
                   {Array.from({ length: sliceCount }, (_, index) => {
                     const center = (index + 0.5) * sliceWidth;
 
@@ -412,7 +464,7 @@ export default function Hero() {
                   })}
                 </g>
 
-                <g ref={wholeRef} display="none">
+                <g ref={wholeRef}>
                   <use href={`#${letterId}`} />
                 </g>
               </svg>

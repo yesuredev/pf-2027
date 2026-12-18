@@ -1,5 +1,5 @@
 .section {
-  --hero-start-background: var(--primitive-gray-slate-bk);
+  --hero-start-background: var(--color-bg-hero-intro);
   --hero-end-background: #ceff49;
 
   height: 350vh;
@@ -22,6 +22,7 @@
 }
 
 .backgroundImage {
+  opacity: var(--photo-opacity, 1);
   position: absolute;
   inset: 0;
   width: 100%;
@@ -73,7 +74,9 @@
   grid-template-columns: repeat(2, calc(780 * var(--u)));
   justify-content: center;
   align-items: start;
-  font-family: "SUIT", sans-serif;
+  font-family: var(--font-family-base);
+  font-weight: 400;
+  line-height: normal;
   color: var(--color-text-base-blue);
   background: var(--color-bg-base-light2);
 
@@ -98,7 +101,6 @@
   grid-area: 1 / 1;
   overflow: clip;
   padding-left: calc(80 * var(--u));
-  letter-spacing: -0.03em;
 }
 
 .titleStrip {
@@ -123,35 +125,29 @@
   background: var(--color-bg-base-reverse);
   color: var(--color-text-base-reverse);
   font-size: calc(24 * var(--u));
-  font-weight: 700;
-  letter-spacing: -0.03em;
   text-align: center;
 }
 
 .titleTxt {
   h2 {
     font-size: calc(80 * var(--u));
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-weight: 600;
   }
 
   p {
     margin-top: calc(8 * var(--u));
     font-size: calc(24 * var(--u));
-    font-weight: 700;
-    letter-spacing: -0.03em;
   }
 }
 
 .titleBtn a {
   display: inline-flex;
-  padding: calc(15 * var(--u)) calc(27 * var(--u));
+  padding: calc(8 * var(--u)) calc(24 * var(--u));
   border: var(--u) solid;
   border-radius: var(--border-radius-pill);
   color: inherit;
-  font-size: calc(20 * var(--u));
-  font-weight: 600;
-  letter-spacing: normal;
+  font-size: calc(18 * var(--u));
+  line-height: calc(28 * var(--u));
   text-decoration: none;
 }
 
@@ -168,8 +164,6 @@
   display: grid;
   grid-template-columns: 420fr 260fr;
   gap: calc(20 * var(--u));
-
-  h4 { letter-spacing: -0.03em; }
 }
 
 .cardCorp,
@@ -205,14 +199,12 @@
   h4 {
     height: calc(50 * var(--u));
     font-size: calc(32 * var(--u));
-    font-weight: 700;
+    font-weight: 600;
   }
 
   p {
     font-size: calc(18 * var(--u));
-    font-weight: 600;
-    line-height: calc(30 * var(--u));
-    letter-spacing: -0.02em;
+    line-height: calc(28 * var(--u));
   }
 }
 
@@ -224,7 +216,9 @@
   h4 {
     height: calc(43 * var(--u));
     font-size: calc(24 * var(--u));
-    font-weight: 800;
+    font-family: "SUIT", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
   }
 
   ul {
@@ -232,7 +226,7 @@
     margin: 0;
     padding: 0;
     font-size: calc(16 * var(--u));
-    font-weight: 500;
+    line-height: calc(22 * var(--u));
   }
 }
 

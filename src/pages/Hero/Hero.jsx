@@ -526,9 +526,10 @@ export default function Hero() {
             </div>
           </div>
           <ul className={styles.thumbsSlider}>
-            {projects.map(({ src, title, alt }, index) => (
+            {projects.map(({ src, title, alt, cursorText }, index) => (
               <li
                 key={src}
+                data-cursor-text={cursorText}
                 ref={(node) => {
                   node?.style.setProperty("--index", index);
                 }}

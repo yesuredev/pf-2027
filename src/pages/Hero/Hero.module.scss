@@ -277,15 +277,18 @@
   text-align: center;
 }
 
+.rolesStage h2,
+.processStage h2 {
+  font: 600 calc(40 * var(--u)) / 1.2 var(--font-family-base);
+  text-align: center;
+}
+
 .rolesStage {
   height: 100svh;
-  display: grid;
-  align-content: center;
+  padding-top: calc(50svh - 300 * var(--u));
 
   h2 {
-    font: 700 calc(52 * var(--u)) / 1.25 "SUIT", sans-serif;
-    letter-spacing: -0.03em;
-    margin-bottom: calc(72 * var(--u));
+    margin-bottom: calc(83 * var(--u));
   }
 }
 
@@ -391,17 +394,10 @@
   padding-top: calc(50svh - 220 * var(--u));
   overflow: clip;
 
-  h2 {
-    font-size: calc(52 * var(--u));
-    line-height: 1.25;
-    font-weight: 700;
-    text-align: center;
-  }
-
   ol {
     display: flex;
     gap: calc(42 * var(--u));
-    padding: calc(50 * var(--u)) var(--inset);
+    padding: calc(67 * var(--u)) var(--inset) calc(50 * var(--u));
     overflow-x: auto;
     list-style: none;
   }

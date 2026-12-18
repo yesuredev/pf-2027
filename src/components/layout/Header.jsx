@@ -13,20 +13,32 @@ export default function Header() {
   }
 
   return (
-    <header>
+    <header className={styles.header}>
+      <div className={styles.logo}>
+        <NavLink to="/hero" aria-label="Home" />
+        <span>JUHANLEE</span>
+      </div>
       <nav aria-label="Main navigation">
-        <NavLink to="/hero">Hero</NavLink>{" "}
-        <NavLink to="/showroom">Showroom</NavLink>{" "}
-        <NavLink to="/designsystem">Design System</NavLink>
+        <NavLink to="/showroom">Showroom</NavLink>
+        <NavLink to="/designsystem">Designsystem</NavLink>
+        <span>Offscreen</span>
+        <button
+          type="button"
+          className={styles.themeToggle}
+          onClick={toggleTheme}
+          aria-label={isDark ? "라이트 모드로 전환" : "다크 모드로 전환"}
+        >
+          {isDark ? "Light" : "Dark"}
+        </button>
       </nav>
-      <button
-        type="button"
-        className={styles.themeToggle}
-        onClick={toggleTheme}
-        aria-label={isDark ? "라이트 모드로 전환" : "다크 모드로 전환"}
-      >
-        {isDark ? "Light" : "Dark"}
-      </button>
+      <div className={styles.hamburger}>
+        <span>
+          Design Engineer
+          <br />
+          Seoul, Korea.
+        </span>
+        <button type="button" hidden>open sitemap</button>
+      </div>
     </header>
   );
 }

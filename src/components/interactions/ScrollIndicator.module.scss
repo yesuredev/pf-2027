@@ -1,0 +1,79 @@
+:global(html):has(.indicator) {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.indicator {
+  --thumb: 54px;
+  --travel: calc(175px - var(--thumb));
+  position: fixed;
+  z-index: 90;
+  top: 50%;
+  left: clamp(50px, 3.375vw, 54px);
+  translate: 0 -50%;
+  width: 18px;
+  height: 175px;
+  color: var(--color-blend-invert);
+  mix-blend-mode: difference;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--thumb);
+    border: 1px solid;
+    translate: 0 calc(var(--progress) * var(--travel));
+  }
+
+  span {
+    display: block;
+    height: 1px;
+    margin-bottom: 10px;
+    background: currentColor;
+  }
+
+  // 박스가 지나갈 때 눈금이 반대편으로 이동한다.
+  @for $i from 1 through 11 {
+    span:nth-of-type(#{$i}) {
+      --offset: calc(#{$i} - 0.5 - var(--progress) * 11);
+      translate: 0 clamp(0px, (var(--offset) + 0.25) * 128px, 64px);
+      opacity: clamp(0, (abs(var(--offset)) - 0.25) * 4, 1);
+    }
+  }
+
+  input {
+    position: absolute;
+    inset: 0 auto auto 50%;
+    translate: -50% 0;
+    z-index: 1;
+    width: 34px;
+    height: 100%;
+    margin: 0;
+    writing-mode: vertical-lr;
+    direction: ltr;
+    appearance: none;
+    opacity: 0;
+    cursor: ns-resize;
+    touch-action: none;
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: 100%;
+      height: var(--thumb);
+    }
+
+    &::-moz-range-thumb {
+      width: 100%;
+      height: var(--thumb);
+      border: 0;
+    }
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}

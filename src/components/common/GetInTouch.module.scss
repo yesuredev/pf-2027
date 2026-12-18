@@ -1,0 +1,62 @@
+.contact {
+  display: grid;
+  place-items: center;
+  padding-block: 78px;
+  overflow: clip;
+  background: var(--color-bg-base);
+}
+
+.bubble {
+  --shape: url("../../assets/icons/contact-bubble.svg");
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(400px, 80vw);
+  aspect-ratio: 1;
+  color: var(--color-contact-ink);
+  isolation: isolate;
+  container-type: inline-size;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    mask: var(--shape) center / contain no-repeat;
+    background: var(--color-contact-surface);
+  }
+
+  &::after {
+    background: var(--color-contact-ink);
+    clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
+    transition: clip-path 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  h2 {
+    font: 800 12cqi / 1.25 "SUIT", sans-serif;
+    letter-spacing: -0.03em;
+    pointer-events: none;
+    transition: color 0.3s ease;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 20cqi;
+      aspect-ratio: 1;
+      margin: -5cqi auto 0;
+      background: currentColor;
+      mask: url("../../assets/icons/arrow-forward.svg") center / contain no-repeat;
+    }
+  }
+
+  &:hover {
+    &::after {
+      clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+    }
+
+    h2 {
+      color: var(--color-contact-surface);
+    }
+  }
+}

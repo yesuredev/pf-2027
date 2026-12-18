@@ -245,6 +245,18 @@ export default function Hero() {
       } else {
         dockTime = Math.min(dockTime + deltaTime, config.dockDuration);
         renderDock(dockTime);
+
+        if (dockTime === config.dockDuration) {
+          // 인트로 스크롤 구간을 제거해도 다음 섹션의 화면 위치는 유지한다.
+          const { top, height } = section.getBoundingClientRect();
+          const distance = height - sticky.getBoundingClientRect().height;
+          const sectionStart = window.scrollY + top;
+          section.dataset.docked = "true";
+          window.scrollTo({
+            top: sectionStart + Math.max(0, -top - distance),
+            behavior: "instant",
+          });
+        }
       }
 
       const isAssembling =
@@ -285,6 +297,7 @@ export default function Hero() {
         cancelAnimationFrame(frameId);
       }
 
+      delete section.dataset.docked;
       animations.forEach((animation) => animation.cancel());
     };
   }, []);

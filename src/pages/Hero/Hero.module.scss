@@ -3,6 +3,10 @@
   --hero-end-background: #ceff49;
 
   height: 350vh;
+
+  &[data-docked] {
+    height: 100svh;
+  }
 }
 
 .sticky {

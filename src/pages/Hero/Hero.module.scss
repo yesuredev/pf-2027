@@ -5,7 +5,9 @@
   height: 350vh;
 
   &[data-docked] {
-    height: 100svh;
+    // 다음 섹션이 덮는 한 화면만큼 sticky 구간을 연장하고 진입 위치는 유지한다.
+    height: 200svh;
+    margin-bottom: -100svh;
   }
 }
 
@@ -100,6 +102,7 @@
 }
 
 .featured {
+  position: relative;
   height: calc(var(--project-count, 1) * 100svh);
   // Figma 1600 × 900 프레임의 1px에 대응하는 길이
   --u: min(0.0625vw, 100svh / 900, 1px);
@@ -297,6 +300,7 @@
 }
 
 .roles {
+  height: 250svh;
   --u: min(0.0625vw, 100svh / 900, 1px);
   --slot: calc(130 * var(--u));
   background: var(--color-bg-showroom-base);
@@ -319,6 +323,8 @@
 }
 
 .rolesStage {
+  position: sticky;
+  top: 0;
   height: 100svh;
   padding-top: calc(50svh - 300 * var(--u));
 
@@ -378,44 +384,11 @@
 
   img {
     display: block;
+    transform: translateY(calc((var(--roles-progress, 0) - 1) * var(--shift)));
     width: calc(295 * var(--u));
     height: auto;
     border-radius: calc(47 * var(--u));
   }
-}
-
-@supports not (animation-timeline: view()) {
-  .rolesWrap dl {
-    grid-template-rows: var(--slot) auto var(--slot);
-
-    &:nth-child(n) dd:has(img) { grid-row: 2; }
-  }
-}
-
-@supports (animation-timeline: view()) {
-  .roles {
-    height: 250svh;
-    view-timeline: --roles block;
-  }
-
-  .rolesStage {
-    position: sticky;
-    top: 0;
-  }
-
-  .rolesWrap img {
-    animation-name: crossRoles;
-    animation-duration: auto;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: --roles;
-    animation-range: contain 20% contain 80%;
-  }
-}
-
-@keyframes crossRoles {
-  from { transform: translateY(calc(-1 * var(--shift))); }
-  to { transform: translateY(0); }
 }
 
 .process {

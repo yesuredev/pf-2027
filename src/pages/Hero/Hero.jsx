@@ -11,7 +11,7 @@ function imageUrl(filename) {
   return new URL(`../../assets/images/hero/${filename}`, import.meta.url).href;
 }
 
-const slideInertia = 140; // ms, 높을수록 스크롤을 느리게 따라온다.
+const scrollInertia = 140; // ms, 높을수록 스크롤을 느리게 따라온다.
 const textChangeThreshold = 0.8;
 const sliceCount = 10;
 const sliceWidth = 100 / sliceCount;
@@ -20,8 +20,41 @@ const sliceWidth = 100 / sliceCount;
 const introLetters = "acemnoruvwxz";
 let introPlayed = false;
 
+function followScroll(readPosition, render) {
+  let frame = null;
+  let lastTime = 0;
+  let target = readPosition();
+  let position = target;
+
+  function animate(now) {
+    const elapsed = Math.max(0, now - lastTime);
+    lastTime = now;
+    position += (target - position) * (1 - Math.exp(-elapsed / scrollInertia));
+    if (Math.abs(target - position) < 0.0005) position = target;
+    render(position);
+    frame = position === target ? null : requestAnimationFrame(animate);
+  }
+
+  function syncPosition() {
+    target = readPosition();
+    if (frame !== null || position === target) return;
+    lastTime = performance.now();
+    frame = requestAnimationFrame(animate);
+  }
+
+  render(position);
+  window.addEventListener("scroll", syncPosition, { passive: true });
+  window.addEventListener("resize", syncPosition);
+  return () => {
+    window.removeEventListener("scroll", syncPosition);
+    window.removeEventListener("resize", syncPosition);
+    if (frame !== null) cancelAnimationFrame(frame);
+  };
+}
+
 export default function Hero() {
   const featuredRef = useRef(null);
+  const rolesRef = useRef(null);
   const [isDocked, setIsDocked] = useState(false);
   const { rootRef, dotProps } = useMovingDot({ enabled: isDocked });
   const [activeIndex, setActiveIndex] = useState(0);
@@ -31,8 +64,6 @@ export default function Hero() {
   useEffect(() => {
     const featured = featuredRef.current;
     featured.style.setProperty("--project-count", projects.length);
-    let frame = null;
-    let lastTime = 0;
     let currentIndex = -1;
 
     function readPosition() {
@@ -44,10 +75,7 @@ export default function Hero() {
       return Math.min(1, Math.max(0, -top / distance)) * (projects.length - 1);
     }
 
-    let target = readPosition();
-    let position = target;
-
-    function render() {
+    function render(position) {
       featured.style.setProperty("--slide-position", String(position));
       // 회사와 Scope 카드만 노출 비율에 따라 교체한다.
       const index =
@@ -60,30 +88,22 @@ export default function Hero() {
       }
     }
 
-    function animate(now) {
-      const elapsed = Math.max(0, now - lastTime);
-      lastTime = now;
-      position += (target - position) * (1 - Math.exp(-elapsed / slideInertia));
-      if (Math.abs(target - position) < 0.0005) position = target;
-      render();
-      frame = position === target ? null : requestAnimationFrame(animate);
+    return followScroll(readPosition, render);
+  }, []);
+
+  useEffect(() => {
+    const roles = rolesRef.current;
+
+    function readPosition() {
+      const { top, height } = roles.getBoundingClientRect();
+      const distance = Math.max(1, height - document.documentElement.clientHeight);
+      // 기존 contain 20% ~ 80% 구간에서만 썸네일이 교차한다.
+      return Math.min(1, Math.max(0, (-top / distance - 0.2) / 0.6));
     }
 
-    function syncProject() {
-      target = readPosition();
-      if (frame !== null || position === target) return;
-      lastTime = performance.now();
-      frame = requestAnimationFrame(animate);
-    }
-
-    render();
-    window.addEventListener("scroll", syncProject, { passive: true });
-    window.addEventListener("resize", syncProject);
-    return () => {
-      window.removeEventListener("scroll", syncProject);
-      window.removeEventListener("resize", syncProject);
-      if (frame !== null) cancelAnimationFrame(frame);
-    };
+    return followScroll(readPosition, (position) => {
+      roles.style.setProperty("--roles-progress", String(position));
+    });
   }, []);
 
   const sectionRef = useRef(null);
@@ -579,7 +599,7 @@ export default function Hero() {
       {/* Section 02 */}
 
       {/* Section 03 */}
-      <section className={styles.roles}>
+      <section className={styles.roles} ref={rolesRef}>
         <div className={styles.rolesStage}>
           <h2>
             <span data-dot-target="" className={styles.marker} aria-hidden="true" />

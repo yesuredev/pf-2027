@@ -88,6 +88,8 @@ export default function Hero() {
 
   const sectionRef = useRef(null);
   const stickyRef = useRef(null);
+  const paperRef = useRef(null);
+  const letteringRef = useRef(null);
   const heroRef = useRef(null);
   const letterRef = useRef(null);
   const slicesRef = useRef(null);
@@ -131,13 +133,7 @@ export default function Hero() {
     let lastTime = null;
 
     const animations = [];
-    const motionColors = getComputedStyle(sticky);
-    const startBackground = motionColors
-      .getPropertyValue("--hero-start-background")
-      .trim();
-    const endBackground = motionColors
-      .getPropertyValue("--hero-end-background")
-      .trim();
+    const lettering = letteringRef.current;
 
     function clamp(value, min, max) {
       return Math.min(Math.max(value, min), max);
@@ -170,8 +166,8 @@ export default function Hero() {
     createAnimation(
       hero,
       [
-        { transform: "translate(350px, -125px) scale(4.2)" },
-        { transform: "translate(953px, 271px) scale(1)" },
+        { transform: "translate(500px, -71px) scale(6)" },
+        { transform: "translate(1165px, 475px) scale(1)" },
       ],
       {
         duration: config.dockDuration,
@@ -180,11 +176,8 @@ export default function Hero() {
     );
 
     createAnimation(
-      sticky,
-      [
-        { backgroundColor: startBackground },
-        { backgroundColor: endBackground },
-      ],
+      paperRef.current,
+      [{ opacity: 0 }, { opacity: 1 }],
       { duration: 1200, easing: "ease" },
     );
 
@@ -285,7 +278,7 @@ export default function Hero() {
 
     function showS() {
       letter.textContent = "s";
-      hero.setAttribute("filter", `url(#${noiseId})`);
+      lettering.setAttribute("filter", `url(#${noiseId})`);
     }
 
     function playIntro() {
@@ -361,7 +354,7 @@ export default function Hero() {
       }
 
       sticky.style.removeProperty("--photo-opacity");
-      hero.removeAttribute("filter");
+      lettering.removeAttribute("filter");
       delete section.dataset.docked;
       animations.forEach((animation) => animation.cancel());
     };
@@ -378,22 +371,23 @@ export default function Hero() {
             alt=""
             aria-hidden="true"
           />
+          <div ref={paperRef} className={styles.paper} aria-hidden="true" />
           <svg
             className={styles.artwork}
-            viewBox="0 0 1120 480"
+            viewBox="0 0 1600 900"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
             aria-label="Read the culture before it shifts."
           >
             <defs>
-              {/* 1600px 기준 SVG 1단위가 확대된 S에서 6px이므로 1.5px 입자는 주파수 4 */}
+              {/* 1600px 기준 1.5px 입자를 유지하도록 확대되는 S 바깥에서 적용 */}
               <filter
                 id={noiseId}
                 filterUnits="userSpaceOnUse"
-                x="0" y="0" width="100" height="160"
+                x="0" y="0" width="1600" height="900"
                 colorInterpolationFilters="sRGB"
               >
-                <feTurbulence type="fractalNoise" baseFrequency="4" numOctaves="1" />
+                <feTurbulence type="fractalNoise" baseFrequency="0.667" numOctaves="1" />
                 <feComponentTransfer result="grain">
                   {/* 알파 분포의 하위 약 30%를 비우고 나머지는 농도에 따라 표시 */}
                   <feFuncA type="linear" slope="4" intercept="-1.75" />
@@ -427,76 +421,81 @@ export default function Hero() {
               </clipPath>
             </defs>
 
-            <g className={styles.line} ref={lineOneRef}>
-              <text
-                className={styles.sans}
-                x="60"
-                y="183"
-                textLength="590"
-                lengthAdjust="spacingAndGlyphs"
-              >
-                Read the
-              </text>
-            </g>
+            <g className={styles.lettering} ref={letteringRef}>
+              <g className={styles.line} ref={lineOneRef}>
+                <text
+                  className={styles.sans}
+                  x="348"
+                  y="395"
+                  textLength="560"
+                  lengthAdjust="spacingAndGlyphs"
+                >
+                  Read the
+                </text>
+                <rect className={styles.hoverArea} x="348" y="294" width="560" height="104" />
+              </g>
 
-            <g className={styles.line} ref={lineTwoRef}>
-              <text
-                className={styles.serif}
-                x="198"
-                y="293"
-                textLength="540"
-                lengthAdjust="spacingAndGlyphs"
-              >
-                culture
-              </text>
-            </g>
+              <g className={styles.line} ref={lineTwoRef}>
+                <text
+                  className={styles.serif}
+                  x="482"
+                  y="508"
+                  textLength="520"
+                  lengthAdjust="spacingAndGlyphs"
+                >
+                  culture
+                </text>
+                <rect className={styles.hoverArea} x="482" y="398" width="520" height="109" />
+              </g>
 
-            <g className={styles.line} ref={lineThreeRef}>
-              <text
-                className={styles.sans}
-                x="60"
-                y="396"
-                textLength="902"
-                lengthAdjust="spacingAndGlyphs"
-              >
-                before it shift
-              </text>
-              <circle data-dot-target="" cx="1049" cy="384" r="12" />
-            </g>
+              <g className={styles.line} ref={lineThreeRef}>
+                <text
+                  className={styles.sans}
+                  x="348"
+                  y="600"
+                  textLength="833"
+                  lengthAdjust="spacingAndGlyphs"
+                >
+                  before it shift
+                </text>
+                <rect className={styles.hoverArea} x="348" y="507" width="902" height="97" />
+                <circle data-dot-target="" cx="1265" cy="589" r="12" />
+              </g>
 
-            <g className={styles.heroMark} ref={heroRef}>
-              <svg
-                width="100"
-                height="160"
-                viewBox="0 0 100 160"
-                overflow="visible"
-              >
-                <g ref={slicesRef} display="none">
-                  {Array.from({ length: sliceCount }, (_, index) => {
-                    const center = (index + 0.5) * sliceWidth;
+              <g className={styles.heroMark} ref={heroRef}>
+                <svg
+                  width="100"
+                  height="160"
+                  viewBox="0 0 100 160"
+                  overflow="visible"
+                >
+                  <g ref={slicesRef} display="none">
+                    {Array.from({ length: sliceCount }, (_, index) => {
+                      const center = (index + 0.5) * sliceWidth;
 
-                    return (
-                      <g
-                        key={index}
-                        transform={`translate(${center} 0)`}
-                        clipPath={`url(#${bandId})`}
-                      >
+                      return (
                         <g
-                          ref={(element) => {
-                            refractionsRef.current[index] = element;
-                          }}
+                          key={index}
+                          transform={`translate(${center} 0)`}
+                          clipPath={`url(#${bandId})`}
                         >
-                          <use href={`#${letterId}`} x={-center} />
+                          <g
+                            ref={(element) => {
+                              refractionsRef.current[index] = element;
+                            }}
+                          >
+                            <use href={`#${letterId}`} x={-center} />
+                          </g>
                         </g>
-                      </g>
-                    );
-                  })}
-                </g>
+                      );
+                    })}
+                  </g>
 
-                <g ref={wholeRef}>
-                  <use href={`#${letterId}`} />
-                </g>
-              </svg>
+                  <g ref={wholeRef}>
+                    <use href={`#${letterId}`} />
+                  </g>
+                </svg>
+              </g>
             </g>
           </svg>
         </div>
@@ -562,12 +561,13 @@ export default function Hero() {
             </div>
           </div>
           <ul className={styles.thumbsSlider}>
-            {projects.map(({ src, title, alt, cursorText }, index) => (
+            {projects.map(({ src, title, alt, cursorText, background }, index) => (
               <li
                 key={src}
                 data-cursor-text={cursorText}
                 ref={(node) => {
                   node?.style.setProperty("--index", index);
+                  node?.style.setProperty("--slide-background", background);
                 }}
               >
                 <img src={imageUrl(src)} alt={alt ?? title} />

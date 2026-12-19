@@ -14,7 +14,8 @@
   },
   "projects": [
     {
-      "src": "hero-sec02-thumb-01.png",
+      "src": "hero-sec02-Unpacked-fold7.png",
+      "background": "#f8d1e6",
       "cursorText": "test 01",
       "title": "Galaxy Z Fold 7",
       "description": [
@@ -37,7 +38,8 @@
       "href": "#"
     },
     {
-      "src": "hero-sec02-thumb-02.png",
+      "src": "hero-sec02-Unpacked-s25.png",
+      "background": "#cdd1ff",
       "cursorText": "test 02",
       "title": "Galaxy S25 S25+",
       "description": [
@@ -59,7 +61,8 @@
       "href": "#"
     },
     {
-      "src": "hero-sec02-thumb-03.png",
+      "src": "hero-sec02-Unpacked-ring.png",
+      "background": "#ffe4d3",
       "cursorText": "test 03",
       "title": "Galaxy Ring",
       "description": [
@@ -80,7 +83,8 @@
       "href": "#"
     },
     {
-      "src": "hero-sec02-thumb-04.png",
+      "src": "hero-sec02-epp.png",
+      "background": "#cdd1ff",
       "cursorText": "test 04",
       "title": "AhnLab EPP",
       "description": [
@@ -102,7 +106,8 @@
       "href": "#"
     },
     {
-      "src": "hero-sec02-thumb-05.png",
+      "src": "hero-sec02-dotcom.png",
+      "background": "#ffb399",
       "cursorText": "test 05",
       "title": "AhnLab.com",
       "description": [

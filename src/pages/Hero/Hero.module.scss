@@ -1,6 +1,6 @@
 .section {
   --hero-start-background: var(--color-bg-hero-intro);
-  --hero-end-background: #ceff49;
+  --hero-end-background: var(--color-bg-hero-second);
 
   height: 350vh;
 
@@ -31,6 +31,14 @@
   object-position: center;
 }
 
+.paper {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: var(--hero-end-background) url("../../assets/images/hero/hero-paper.jpg") center / cover;
+  background-blend-mode: multiply;
+}
+
 .artwork {
   position: relative;
   z-index: 1;
@@ -47,13 +55,13 @@
 
 .serif {
   font-family: var(--font-family-serif);
-  font-size: 168px;
+  font-size: 160px;
   font-style: italic;
-  font-weight: 700;
+  font-weight: 900;
 }
 
 .heroMark {
-  transform: translate(350px, -125px) scale(4.2);
+  transform: translate(500px, -71px) scale(6);
   transform-box: view-box;
   transform-origin: 0 0;
 }
@@ -62,6 +70,33 @@
   fill: var(--color-bg-prmy-lime);
   opacity: 0;
   transform: translateY(24px);
+}
+
+// 줄 사이의 겹침과 글자 사이 공백에서도 한 줄만 선택한다.
+.hoverArea {
+  fill: transparent;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .section[data-docked] .lettering {
+    pointer-events: none;
+
+    .hoverArea {
+      pointer-events: all;
+    }
+
+    .line text,
+    .heroMark {
+      transition: filter 300ms ease, opacity 300ms ease;
+    }
+
+    &:has(.hoverArea:hover) .line:not(:hover) text,
+    &:has(.hoverArea:hover) .line:not(:hover) + .heroMark {
+      filter: blur(12px);
+      opacity: 0.8;
+    }
+  }
 }
 
 .featured {
@@ -80,20 +115,12 @@
   color: var(--color-text-base-blue);
   background: var(--color-bg-base-light2);
 
-  &::before,
   .titleWrap,
   .thumbsWrap {
     position: sticky;
     top: var(--panel-top);
     height: var(--panel-height);
     margin-block: var(--panel-top);
-  }
-
-  &::before {
-    content: "";
-    grid-area: 1 / 1 / 2 / -1;
-    border-radius: min(var(--border-radius-24), calc(24 * var(--u)));
-    background: var(--color-bg-base);
   }
 }
 
@@ -216,8 +243,8 @@
 
 .cardScope {
   padding: calc(35 * var(--u)) calc(30 * var(--u));
-  background: var(--color-bg-prmy-lime);
-  color: var(--primitive-blue-900);
+  box-shadow: inset 0 0 0 calc(4 * var(--u)) var(--color-border-prmy-lime);
+  color: var(--color-text-base);
 
   h4 {
     height: calc(43 * var(--u));
@@ -244,7 +271,6 @@
   padding: 0;
   list-style: none;
   border-radius: min(var(--border-radius-8), calc(8 * var(--u)));
-  background: white;
   box-shadow: 0 calc(21 * var(--u)) calc(42 * var(--u)) #00000014;
 
   li {
@@ -253,22 +279,18 @@
     min-height: 0;
     min-width: 0;
     overflow: hidden;
-    background: inherit;
+    background: var(--slide-background);
     --offset: clamp(-1, var(--slide-position, 0) - var(--index), 1);
     clip-path: inset(max(0%, calc(-100% * var(--offset))) 0 0);
   }
 
   img {
-    // 784px PNG에서 양쪽 그림자 42px씩을 제외한 700px을 프레임에 맞춘다.
     position: absolute;
     top: 50%;
-    left: -6%;
-    width: 112%;
-    max-width: none;
+    left: 0;
+    width: 100%;
     height: auto;
-    // 그림자 때문에 이미지 본문 중심이 원본 중심보다 21px 위에 있다.
-    transform: translateY(calc(-50% + 21 * var(--u)));
-    clip-path: inset(3.596% 0 10.788%);
+    transform: translateY(-50%);
     // 다음 장은 아래에서 8%, 이전 장은 위로 6% 이동한다.
     translate: 0 max(calc(-8% * var(--offset)), calc(-6% * var(--offset)));
   }

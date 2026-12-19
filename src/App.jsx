@@ -1,3 +1,4 @@
+import useSmoothScroll from "./hooks/useSmoothScroll.js";
 import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom";
 import DesignSystem from "./pages/DesignSystem/DesignSystem.jsx";
 import Hero from "./pages/Hero/Hero.jsx";
@@ -8,6 +9,7 @@ import ScrollIndicator from "./components/interactions/ScrollIndicator.jsx";
 import Header from "./components/layout/Header.jsx";
 
 function Layout() {
+  useSmoothScroll();
   return (
     <>
       <Header />

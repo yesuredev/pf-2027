@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import useMovingDot from "../../hooks/useMovingDot.js";
 import Button from "../../components/common/Button.jsx";
+import filmDust from "../../assets/videos/hero/hero-film-dust.mp4";
 import heroBackground from "../../assets/images/hero/hero-sec01-bg.png";
 import styles from "./Hero.module.scss";
 import featuredWorks from "./featured-works.json";
@@ -11,7 +12,6 @@ function imageUrl(filename) {
   return new URL(`../../assets/images/hero/${filename}`, import.meta.url).href;
 }
 
-const scrollInertia = 140; // ms, 높을수록 스크롤을 느리게 따라온다.
 const textChangeThreshold = 0.8;
 const sliceCount = 10;
 const sliceWidth = 100 / sliceCount;
@@ -20,41 +20,21 @@ const sliceWidth = 100 / sliceCount;
 const introLetters = "acemnoruvwxz";
 let introPlayed = false;
 
-function followScroll(readPosition, render) {
-  let frame = null;
-  let lastTime = 0;
-  let target = readPosition();
-  let position = target;
-
-  function animate(now) {
-    const elapsed = Math.max(0, now - lastTime);
-    lastTime = now;
-    position += (target - position) * (1 - Math.exp(-elapsed / scrollInertia));
-    if (Math.abs(target - position) < 0.0005) position = target;
-    render(position);
-    frame = position === target ? null : requestAnimationFrame(animate);
-  }
-
-  function syncPosition() {
-    target = readPosition();
-    if (frame !== null || position === target) return;
-    lastTime = performance.now();
-    frame = requestAnimationFrame(animate);
-  }
-
-  render(position);
+function observeScroll(readPosition, render) {
+  const syncPosition = () => render(readPosition());
+  syncPosition();
   window.addEventListener("scroll", syncPosition, { passive: true });
   window.addEventListener("resize", syncPosition);
   return () => {
     window.removeEventListener("scroll", syncPosition);
     window.removeEventListener("resize", syncPosition);
-    if (frame !== null) cancelAnimationFrame(frame);
   };
 }
 
 export default function Hero() {
   const featuredRef = useRef(null);
   const rolesRef = useRef(null);
+  const projectColumnsRef = useRef(null);
   const [isDocked, setIsDocked] = useState(false);
   const { rootRef, dotProps } = useMovingDot({ enabled: isDocked });
   const [activeIndex, setActiveIndex] = useState(0);
@@ -88,7 +68,7 @@ export default function Hero() {
       }
     }
 
-    return followScroll(readPosition, render);
+    return observeScroll(readPosition, render);
   }, []);
 
   useEffect(() => {
@@ -101,8 +81,25 @@ export default function Hero() {
       return Math.min(1, Math.max(0, (-top / distance - 0.2) / 0.6));
     }
 
-    return followScroll(readPosition, (position) => {
+    return observeScroll(readPosition, (position) => {
       roles.style.setProperty("--roles-progress", String(position));
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    const columns = projectColumnsRef.current;
+
+    function readPosition() {
+      const { top, height } = columns.getBoundingClientRect();
+      const viewport = document.documentElement.clientHeight;
+      // CSS 패럴랙스와 같은 cover 25% ~ exit 15% 구간
+      const start = viewport - (viewport + height) * 0.25;
+      const end = Math.min(viewport, height) * 0.85 - height;
+      return Math.min(1, Math.max(0, (start - top) / (start - end)));
+    }
+
+    return observeScroll(readPosition, (position) => {
+      columns.style.setProperty("--project-progress", String(position));
     });
   }, []);
 
@@ -391,7 +388,20 @@ export default function Hero() {
             alt=""
             aria-hidden="true"
           />
-          <div ref={paperRef} className={styles.paper} aria-hidden="true" />
+          <div ref={paperRef} className={styles.paper} aria-hidden="true">
+            <video
+              className={styles.filmDust}
+              src={filmDust}
+              onLoadedMetadata={({ currentTarget }) => {
+                currentTarget.playbackRate = 0.7;
+              }}
+              autoPlay
+              muted
+              loop
+              playsInline
+              disablePictureInPicture
+            />
+          </div>
           <svg
             className={styles.artwork}
             viewBox="0 0 1600 900"
@@ -694,6 +704,39 @@ export default function Hero() {
         </div>
       </section>
       {/* Section 04 */}
+
+      {/* Section 05 */}
+      <section className={styles.projects}>
+        <h2>
+          <span className={styles.projectHeadingLine}>
+            <span data-dot-target="" className={styles.marker} aria-hidden="true" />
+            Take a look at
+          </span>{" "}
+          some of my projects
+        </h2>
+        <div className={styles.projectColumns} ref={projectColumnsRef}>
+          <ul>
+            <li>
+              <img src={imageUrl("hero-sec05-ring.png")} alt="Galaxy Ring" />
+            </li>
+            <li>
+              <img src={imageUrl("hero-sec05-fold7.png")} alt="Galaxy Z Fold 7" />
+            </li>
+            <li>
+              <img src={imageUrl("hero-sec05-dotcom.png")} alt="AhnLab.com" />
+            </li>
+          </ul>
+          <ul>
+            <li>
+              <img src={imageUrl("hero-sec05-s25.png")} alt="Galaxy S25" />
+            </li>
+            <li>
+              <img src={imageUrl("hero-sec05-epp.png")} alt="AhnLab EPP" />
+            </li>
+          </ul>
+        </div>
+      </section>
+      {/* Section 05 */}
     </main>
   );
 }

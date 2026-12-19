@@ -1,0 +1,12 @@
+.movingDot {
+  border-radius: 50%;
+  background: var(--color-bg-prmy-lime);
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 1px;
+  height: 1px;
+  transform-origin: top left;
+}

@@ -127,31 +127,16 @@
   line-height: calc(29 * var(--u));
 }
 
-.marker,
-.movingDot {
+.marker {
   border-radius: 50%;
   background: var(--color-bg-prmy-lime);
   pointer-events: none;
-}
-
-.marker {
   position: absolute;
-  visibility: hidden;
   width: calc(16 * var(--u));
   aspect-ratio: 1;
   left: calc(24 * var(--u));
   top: 50%;
   translate: -50% -50%;
-}
-
-.movingDot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  width: 1px;
-  height: 1px;
-  transform-origin: top left;
 }
 
 .titleTxt {

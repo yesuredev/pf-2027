@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import useMovingDot from "../../hooks/useMovingDot.js";
 import Button from "../../components/common/Button.jsx";
 import heroBackground from "../../assets/images/hero/hero-sec01-bg.png";
 import styles from "./Hero.module.scss";
@@ -21,11 +22,8 @@ let introPlayed = false;
 
 export default function Hero() {
   const featuredRef = useRef(null);
-  const periodRef = useRef(null);
-  const markerRef = useRef(null);
-  const rolesMarkerRef = useRef(null);
-  const processMarkerRef = useRef(null);
-  const movingDotRef = useRef(null);
+  const [isDocked, setIsDocked] = useState(false);
+  const { rootRef, dotProps } = useMovingDot({ enabled: isDocked });
   const [activeIndex, setActiveIndex] = useState(0);
   const project = projects[activeIndex];
   const company = companies[project.company];
@@ -230,59 +228,6 @@ export default function Hero() {
       whole.setAttribute("display", complete ? "inline" : "none");
     }
 
-    const markers = [
-      periodRef.current,
-      markerRef.current,
-      rolesMarkerRef.current,
-      processMarkerRef.current,
-    ];
-    const sections = markers.map((marker) => marker.closest("section"));
-    const dot = movingDotRef.current;
-    let dotFrame;
-    let destination = 0;
-
-    function syncDot() {
-      const threshold = window.innerHeight * (1 - 0.3);
-      const next = sections.findLastIndex(
-        (section) => section.getBoundingClientRect().top <= threshold,
-      );
-      if (next < 0 || next === destination) return;
-
-      // 이동 도중 방향을 바꿔도 현재 보이는 점에서 출발한다.
-      cancelAnimationFrame(dotFrame);
-      const previous = markers[destination];
-      const direction = Math.sign(next - destination);
-      const from = (dot.hidden ? previous : dot).getBoundingClientRect();
-      previous.style.visibility = "hidden";
-      destination = next;
-      const target = markers[next];
-      const startedAt = performance.now();
-      dot.hidden = false;
-
-      function fly(now) {
-        const t = clamp((now - startedAt) / 700, 0, 1);
-        if (t === 1) {
-          dot.hidden = true;
-          target.style.visibility = "visible";
-          return;
-        }
-
-        const progress = t * t * (3 - 2 * t);
-        const to = target.getBoundingClientRect();
-        const size = lerp(from.width, to.width, progress);
-        // 이동축에 수직으로 중간 지점에서만 거리의 4%만큼 휘어진다.
-        const dx = to.left - from.left;
-        const dy = to.top - from.top;
-        const bend = direction * 0.04 * 4 * progress * (1 - progress);
-        const x = lerp(from.left, to.left, progress) - dy * bend;
-        const y = lerp(from.top, to.top, progress) + dx * bend;
-        dot.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${size})`;
-        dotFrame = requestAnimationFrame(fly);
-      }
-
-      fly(startedAt);
-    }
-
     function update(now) {
       frameId = null;
 
@@ -322,9 +267,7 @@ export default function Hero() {
             top: sectionStart + Math.max(0, -top - distance),
             behavior: "instant",
           });
-          window.addEventListener("scroll", syncDot, { passive: true });
-          window.addEventListener("resize", syncDot);
-          syncDot();
+          setIsDocked(true);
         }
       }
 
@@ -418,9 +361,6 @@ export default function Hero() {
       }
 
       sticky.style.removeProperty("--photo-opacity");
-      window.removeEventListener("scroll", syncDot);
-      window.removeEventListener("resize", syncDot);
-      cancelAnimationFrame(dotFrame);
       hero.removeAttribute("filter");
       delete section.dataset.docked;
       animations.forEach((animation) => animation.cancel());
@@ -428,7 +368,7 @@ export default function Hero() {
   }, [noiseId]);
 
   return (
-    <main>
+    <main ref={rootRef}>
       {/* Section 01 */}
       <section className={styles.section} ref={sectionRef}>
         <div className={styles.sticky} ref={stickyRef}>
@@ -521,7 +461,7 @@ export default function Hero() {
               >
                 before it shift
               </text>
-              <circle ref={periodRef} cx="1049" cy="384" r="12" />
+              <circle data-dot-target="" cx="1049" cy="384" r="12" />
             </g>
 
             <g className={styles.heroMark} ref={heroRef}>
@@ -563,13 +503,13 @@ export default function Hero() {
       </section>
       {/* Section 01 */}
 
-      <span ref={movingDotRef} className={styles.movingDot} aria-hidden="true" hidden />
+      <span {...dotProps} />
 
       {/* Section 02 */}
       <section className={styles.featured} ref={featuredRef}>
         <div className={styles.titleWrap}>
           <span className={styles.label}>
-            <span ref={markerRef} className={styles.marker} aria-hidden="true" />
+            <span data-dot-target="" className={styles.marker} aria-hidden="true" />
             {featuredWorks.label}
           </span>
           <div className={styles.titleStrip}>
@@ -642,7 +582,7 @@ export default function Hero() {
       <section className={styles.roles}>
         <div className={styles.rolesStage}>
           <h2>
-            <span ref={rolesMarkerRef} className={styles.marker} aria-hidden="true" />
+            <span data-dot-target="" className={styles.marker} aria-hidden="true" />
             From ui development to
             <br />
             design engineering
@@ -697,7 +637,7 @@ export default function Hero() {
       <section className={styles.process}>
         <div className={styles.processStage}>
           <h2>
-            <span ref={processMarkerRef} className={styles.marker} aria-hidden="true" />
+            <span data-dot-target="" className={styles.marker} aria-hidden="true" />
             How it works
           </h2>
           <ol>

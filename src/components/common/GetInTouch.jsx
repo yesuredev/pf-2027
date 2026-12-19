@@ -13,14 +13,15 @@ export default function GetInTouch() {
 
   return (
     <section className={styles.contact} {...areaProps}>
-      <div
+      <a
+        href="mailto:sheer@kakao.com"
         className={styles.bubble}
         ref={targetRef}
         onPointerEnter={setFillOrigin}
         onPointerLeave={setFillOrigin}
       >
         <h2 ref={innerRef}>Get in touch</h2>
-      </div>
+      </a>
     </section>
   );
 }

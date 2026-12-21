@@ -1,4 +1,4 @@
-.game {
+.layout {
   --court-height: calc(100svh - var(--squash-offset, 0px));
   --ink: var(--squash-ink, #10182d);
   background: var(--squash-surface, #f6f4e9);
@@ -9,6 +9,14 @@
   font:
     16px Arial,
     sans-serif;
+  --court-blue: #2857ed;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 20px;
+  > aside { width: min(100% - 32px, 395px); }
+}
+
+.game {
   min-height: var(--court-height);
   display: grid;
   grid-template-columns: min(37vw, 395px) min(46vw, 60svh, 510px);
@@ -39,7 +47,7 @@
     margin: 0 0 30px;
     transform: scaleY(1.25);
     span {
-      color: #2857ed;
+      color: var(--court-blue);
     }
   }
   .score,
@@ -507,5 +515,24 @@
       grid-area: 3/3;
       justify-self: center;
     }
+  }
+}
+
+@media (width >= 1100px) and (height > 600px) {
+  .layout {
+    --side: min(27vw, 395px);
+    --court: min(33vw, 60svh, 510px);
+    --gap: min(4vw, 80px);
+    grid-template-columns: auto var(--side);
+    justify-content: center;
+    column-gap: var(--gap);
+    padding-bottom: 0;
+
+    > aside { width: 100%; }
+  }
+  .game {
+    grid-template-columns: var(--side) var(--court);
+    column-gap: var(--gap);
+    h2 { font-size: min(5.8vw, 85px); }
   }
 }

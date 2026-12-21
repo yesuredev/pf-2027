@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
+import HallOfFame from "./HallOfFame.jsx";
+import { levels, saveBest, subscribeScores } from "./rankings.js";
 import { game } from "./game";
 import { draw } from "./draw";
 import s from "./Squash.module.scss";
@@ -10,6 +12,42 @@ function scoreboard({ phase, paused, level, rally, turn, server, score, ball }) 
 export default function Squash() {
   const [initialGame] = useState(() => game());
   const [g, setScoreboard] = useState(() => scoreboard(initialGame));
+  const [name, setName] = useState(() => {
+    try {
+      return localStorage.getItem("squash.nickname") || "Player";
+    } catch {
+      return "Player";
+    }
+  });
+  const [records, setRecords] = useState([]);
+  const [status, setStatus] = useState("순위 불러오는 중…");
+  useEffect(() => subscribeScores(rows => {
+    setRecords(rows);
+    setStatus("");
+  }, error => {
+    console.error("Squash leaderboard", error);
+    setStatus("공용 순위에 연결할 수 없어요.");
+  }), []);
+
+  function saveError(error) {
+    console.error("Squash score", error);
+    setStatus("기록을 저장하지 못했어요.");
+  }
+
+  const finish = useEffectEvent(match => {
+    saveBest(name, match).catch(saveError);
+  });
+
+  function rename(next) {
+    if (next === name) return;
+    setName(next);
+    try {
+      localStorage.setItem("squash.nickname", next);
+    } catch {
+      // 브라우저 저장소가 차단돼도 현재 세션의 이름은 유지한다.
+    }
+    saveBest(next).catch(saveError);
+  }
   const root = useRef(null);
   const canvas = useRef(),
     ref = useRef(initialGame),
@@ -83,7 +121,11 @@ export default function Squash() {
         ...a.score,
       ].join("/");
       if (prev !== next) {
-        setScoreboard(scoreboard(a));
+        const snapshot = scoreboard(a);
+        setScoreboard(snapshot);
+        if (snapshot.phase === "over") {
+          finish(snapshot);
+        }
         prev = next;
       }
       frame = requestAnimationFrame(loop);
@@ -158,154 +200,161 @@ export default function Squash() {
   }
   const live = g.phase === "play";
   return (
-    <div
-      className={s.game}
-      ref={root}
-      tabIndex={0}
-      role="region"
-      aria-label="스쿼시 게임"
-      onClick={(e) => {
-        if (e.target.closest("button"))
-          root.current.focus({ preventScroll: true });
-      }}
-    >
-      <div className={s.head}>
-        <h2>
-          SQUASH<span>.</span>
-        </h2>
-        <div className={s.score}>
-          <b>YOU</b>
-          <strong>{g.score[0]}</strong>
-          <small>
-            11점제
-            <br />
-            2점 차
-          </small>
-          <strong>{g.score[1]}</strong>
-          <b>CPU</b>
-        </div>
-      </div>
-      <div className={s.panel}>
-        <div role="group" aria-label="난이도" className={s.levels}>
-          {["Easy", "Normal", "Hard", "HELL"].map((v, i) => (
-            <button
-              type="button"
-              className={i === 3 ? s.hell : undefined}
-              key={v}
-              disabled={g.phase !== "ready" || g.score.some(Boolean)}
-              aria-pressed={g.level === i}
-              onClick={() => (ref.current = game(i))}
-            >
-              {i === 3 && <span aria-hidden="true">🔥</span>}
-              {v}
-            </button>
-          ))}
-        </div>
-        <div className={s.status}>
-          <b>
-            {g.paused
-              ? "일시 정지"
-              : live
-                ? g.turn
-                  ? "CPU 차례"
-                  : "내 차례"
-                : g.phase === "over"
-                  ? "경기 종료"
-                  : g.phase === "point"
-                    ? "득점"
-                    : g.server
-                      ? "CPU 서브"
-                      : "내 서브"}
-          </b>
-          <span>
-            {live && g.kind + "\u3000"}RALLY&emsp;{g.rally}
-          </span>
-        </div>
-        <div className={s.actions}>
-          <button
-            type="button"
-            disabled={["serve", "point"].includes(g.phase)}
-            onClick={act}
-          >
-            {g.paused
-              ? "계속하기 ▶"
-              : live
-                ? "일시 정지 Ⅱ"
-                : g.phase === "over"
-                  ? "새 경기"
-                  : g.phase === "ready"
-                    ? "서브하기\u3000↗"
-                    : "준비 중"}
-          </button>
-          <button
-            type="button"
-            aria-label="경기 초기화"
-            onClick={() => (ref.current = game(g.level))}
-          >
-            ↻
-          </button>
-        </div>
-        <div className={s.touch}>
-          <div
-            className={s.stick}
-            role="group"
-            aria-label="이동 및 조준 패드"
-            onPointerDown={(e) => {
-              if (stick.current.id !== null) return;
-              ref.current.moveDown("Pad", e.timeStamp);
-              stick.current.id = e.pointerId;
-              e.currentTarget.setPointerCapture(e.pointerId);
-              steer(e);
-            }}
-            onPointerMove={steer}
-            onPointerUp={center}
-            onPointerCancel={(e) => {
-              ref.current.lastMove = null;
-              center(e);
-            }}
-            onLostPointerCapture={center}
-          >
-            <div ref={knob} />
-          </div>
-          <div className={s.shots}>
-            <button
-              type="button"
-              disabled={g.paused || (!live && g.phase !== "ready")}
-              onPointerDown={(e) => {
-                e.preventDefault();
-                if (shotId.current !== null) return;
-                shotId.current = e.pointerId;
-                e.currentTarget.setPointerCapture(e.pointerId);
-                ref.current.spaceDown(stick.current.x);
-              }}
-              onPointerUp={(e) => endShot(e)}
-              onLostPointerCapture={(e) => endShot(e, true)}
-              onPointerCancel={(e) => endShot(e, true)}
-            >
-              타격
-            </button>
-          </div>
-        </div>
-        <p className={s.hint}>
-          왼쪽 두 번 · 질주&emsp;오른쪽 두 번 · 드롭샷&emsp;길게 · 충전
-        </p>
-        <p>
-          <kbd>WASD</kbd> 이동&emsp;<kbd>Space</kbd> 타격&emsp;<kbd>Esc</kbd> 정지
-        </p>
-        <p>Space 두 번으로 드롭샷 · WASD 더블탭으로 3초 질주</p>
-        <p>랠리 중 A / D로 좌우 조준 · 떼면 정면</p>
-        <p>길게 눌러 충전 · RELEASE!가 뜨면 떼서 슈퍼샷</p>
-      </div>
-      <canvas
-        width="944"
-        height="1384"
-        ref={canvas}
-        onPointerDown={(e) => {
-          root.current.focus({ preventScroll: true });
-          e.currentTarget.setPointerCapture(e.pointerId);
-          aim(e);
+    <div className={s.layout}>
+      <div
+        className={s.game}
+        ref={root}
+        tabIndex={0}
+        role="region"
+        aria-label="스쿼시 게임"
+        onClick={(e) => {
+          if (e.target.closest("button"))
+            root.current.focus({ preventScroll: true });
         }}
-        onPointerMove={aim}
+      >
+        <div className={s.head}>
+          <h2>
+            SQUASH<span>.</span>
+          </h2>
+          <div className={s.score}>
+            <b>YOU</b>
+            <strong>{g.score[0]}</strong>
+            <small>
+              11점제
+              <br />
+              2점 차
+            </small>
+            <strong>{g.score[1]}</strong>
+            <b>CPU</b>
+          </div>
+        </div>
+        <div className={s.panel}>
+          <div role="group" aria-label="난이도" className={s.levels}>
+            {levels.map((v, i) => (
+              <button
+                type="button"
+                className={i === 3 ? s.hell : undefined}
+                key={v}
+                disabled={g.phase !== "ready" || g.score.some(Boolean)}
+                aria-pressed={g.level === i}
+                onClick={() => (ref.current = game(i))}
+              >
+                {i === 3 && <span aria-hidden="true">🔥</span>}
+                {v}
+              </button>
+            ))}
+          </div>
+          <div className={s.status}>
+            <b>
+              {g.paused
+                ? "일시 정지"
+                : live
+                  ? g.turn
+                    ? "CPU 차례"
+                    : "내 차례"
+                  : g.phase === "over"
+                    ? "경기 종료"
+                    : g.phase === "point"
+                      ? "득점"
+                      : g.server
+                        ? "CPU 서브"
+                        : "내 서브"}
+            </b>
+            <span>
+              {live && g.kind + "\u3000"}RALLY&emsp;{g.rally}
+            </span>
+          </div>
+          <div className={s.actions}>
+            <button
+              type="button"
+              disabled={["serve", "point"].includes(g.phase)}
+              onClick={act}
+            >
+              {g.paused
+                ? "계속하기 ▶"
+                : live
+                  ? "일시 정지 Ⅱ"
+                  : g.phase === "over"
+                    ? "새 경기"
+                    : g.phase === "ready"
+                      ? "서브하기\u3000↗"
+                      : "준비 중"}
+            </button>
+            <button
+              type="button"
+              aria-label="경기 초기화"
+              onClick={() => (ref.current = game(g.level))}
+            >
+              ↻
+            </button>
+          </div>
+          <div className={s.touch}>
+            <div
+              className={s.stick}
+              role="group"
+              aria-label="이동 및 조준 패드"
+              onPointerDown={(e) => {
+                if (stick.current.id !== null) return;
+                ref.current.moveDown("Pad", e.timeStamp);
+                stick.current.id = e.pointerId;
+                e.currentTarget.setPointerCapture(e.pointerId);
+                steer(e);
+              }}
+              onPointerMove={steer}
+              onPointerUp={center}
+              onPointerCancel={(e) => {
+                ref.current.lastMove = null;
+                center(e);
+              }}
+              onLostPointerCapture={center}
+            >
+              <div ref={knob} />
+            </div>
+            <div className={s.shots}>
+              <button
+                type="button"
+                disabled={g.paused || (!live && g.phase !== "ready")}
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  if (shotId.current !== null) return;
+                  shotId.current = e.pointerId;
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  ref.current.spaceDown(stick.current.x);
+                }}
+                onPointerUp={(e) => endShot(e)}
+                onLostPointerCapture={(e) => endShot(e, true)}
+                onPointerCancel={(e) => endShot(e, true)}
+              >
+                타격
+              </button>
+            </div>
+          </div>
+          <p className={s.hint}>
+            왼쪽 두 번 · 질주&emsp;오른쪽 두 번 · 드롭샷&emsp;길게 · 충전
+          </p>
+          <p>
+            <kbd>WASD</kbd> 이동&emsp;<kbd>Space</kbd> 타격&emsp;<kbd>Esc</kbd> 정지
+          </p>
+          <p>Space 두 번으로 드롭샷 · WASD 더블탭으로 3초 질주</p>
+          <p>랠리 중 A / D로 좌우 조준 · 떼면 정면</p>
+          <p>길게 눌러 충전 · RELEASE!가 뜨면 떼서 슈퍼샷</p>
+        </div>
+        <canvas
+          width="944"
+          height="1384"
+          ref={canvas}
+          onPointerDown={(e) => {
+            root.current.focus({ preventScroll: true });
+            e.currentTarget.setPointerCapture(e.pointerId);
+            aim(e);
+          }}
+          onPointerMove={aim}
+        />
+      </div>
+      <HallOfFame
+        board={{ name, records, status }}
+        match={g}
+        onRename={rename}
       />
     </div>
   );

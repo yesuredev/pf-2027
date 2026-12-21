@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useMatch } from "react-router-dom";
 import useMagnetic from "../../hooks/useMagnetic.js";
 import styles from "./Header.module.scss";
 
@@ -24,6 +24,7 @@ function MenuIcon() {
 }
 
 export default function Header() {
+  const isSquash = useMatch("/offscreen/squash");
   const {
     targetRef: homeTargetRef,
     innerRef: homeInnerRef,
@@ -46,7 +47,7 @@ export default function Header() {
   }
 
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-squash={isSquash ? "" : undefined}>
       <div className={styles.logo}>
         <div className={styles.magneticArea} {...homeAreaProps}>
           <NavLink ref={homeTargetRef} to="/hero" aria-label="Home">
@@ -117,7 +118,13 @@ export default function Header() {
               <MagneticMenuItem>Offscreen</MagneticMenuItem>
               <ul>
                 <li><MagneticMenuItem>Water color</MagneticMenuItem></li>
-                <li><MagneticMenuItem>Squash</MagneticMenuItem></li>
+                <li>
+                  <MagneticMenuItem>
+                    <NavLink to="/offscreen/squash" onClick={closeMenu}>
+                      Squash
+                    </NavLink>
+                  </MagneticMenuItem>
+                </li>
                 <li><MagneticMenuItem>Vinyl Record</MagneticMenuItem></li>
               </ul>
             </li>

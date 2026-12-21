@@ -15,6 +15,7 @@ export default function GetInTouch() {
     <section className={styles.contact} {...areaProps}>
       <a
         href="mailto:sheer@kakao.com"
+        data-cursor-text="Email Me"
         className={styles.bubble}
         ref={targetRef}
         onPointerEnter={setFillOrigin}

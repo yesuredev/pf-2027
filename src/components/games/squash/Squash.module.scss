@@ -1,14 +1,12 @@
 .layout {
   --court-height: calc(100svh - var(--squash-offset, 0px));
   --ink: var(--squash-ink, #10182d);
-  background: var(--squash-surface, #f6f4e9);
+  background: transparent;
   isolation: isolate;
   box-sizing: border-box;
   --lime: var(--squash-accent, #d6ff45);
-  color: var(--ink);
-  font:
-    16px Arial,
-    sans-serif;
+  color: var(--off-ink);
+  font: 16px var(--font-family-base);
   --court-blue: #2857ed;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -35,17 +33,17 @@
     grid-area: 1/2/3/3;
     touch-action: none;
     cursor: crosshair;
-    border-radius: 9px;
-    box-shadow: 0 5px 0 var(--ink);
+    border-radius: 6px;
+    box-shadow: 0 12px 32px #0002;
   }
   .head {
     align-self: end;
   }
   h2 {
-    font: italic 1000 min(8vw, 85px)/1 Arial;
-    letter-spacing: -0.088em;
+    font: italic 800 min(7vw, 72px)/1 var(--font-family-base);
+    letter-spacing: -0.045em;
     margin: 0 0 30px;
-    transform: scaleY(1.25);
+    transform: scaleY(1.08);
     span {
       color: var(--court-blue);
     }
@@ -70,7 +68,7 @@
       }
     }
     strong {
-      font: bold 52px Arial;
+      font: 600 52px/1 var(--font-family-base);
     }
     small {
       text-align: center;
@@ -80,7 +78,7 @@
   }
   button {
     cursor: pointer;
-    font: bold 15px Arial;
+    font: 600 15px/1.3 var(--font-family-base);
     color: inherit;
     border: none;
     background: transparent;
@@ -100,7 +98,8 @@
     }
   }
   .levels {
-    background: #e5e4da;
+    color: var(--ink);
+    background: var(--primitive-gray-slate-300);
     padding: 4px;
     border-radius: 9px;
   }
@@ -113,13 +112,15 @@
   .actions {
     gap: 10px;
     button {
+      color: var(--ink);
       background: var(--lime);
       border: 2px solid;
-      box-shadow: 0 3px var(--ink);
+      border-radius: 99px;
       font-size: 18px;
       height: 55px;
       &:last-child {
         flex: 0 0 55px;
+        color: var(--off-ink);
         background: none;
         font-size: 26px;
       }
@@ -520,9 +521,9 @@
 
 @media (width >= 1100px) and (height > 600px) {
   .layout {
-    --side: min(27vw, 395px);
+    --side: min(24vw, 395px);
     --court: min(33vw, 60svh, 510px);
-    --gap: min(4vw, 80px);
+    --gap: min(3vw, 70px);
     grid-template-columns: auto var(--side);
     justify-content: center;
     column-gap: var(--gap);
@@ -533,6 +534,6 @@
   .game {
     grid-template-columns: var(--side) var(--court);
     column-gap: var(--gap);
-    h2 { font-size: min(5.8vw, 85px); }
+    h2 { font-size: min(5vw, 72px); }
   }
 }

@@ -90,7 +90,6 @@ export default function Squash() {
   }
   useEffect(() => {
     const host = root.current;
-    host.focus({ preventScroll: true });
     const c = canvas.current,
       ctx = c.getContext("2d"),
       k = keys.current;

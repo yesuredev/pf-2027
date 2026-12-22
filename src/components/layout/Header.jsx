@@ -24,7 +24,9 @@ function MenuIcon() {
 }
 
 export default function Header() {
-  const isSquash = useMatch("/offscreen/squash");
+  const isShowroom = useMatch("/showroom");
+  const isDesignSystem = useMatch("/designsystem");
+  const isOffscreen = useMatch("/offscreen/*");
   const {
     targetRef: homeTargetRef,
     innerRef: homeInnerRef,
@@ -47,7 +49,7 @@ export default function Header() {
   }
 
   return (
-    <header className={styles.header} data-squash={isSquash ? "" : undefined}>
+    <header className={styles.header} data-compact={isOffscreen || isShowroom || isDesignSystem ? "" : undefined}>
       <div className={styles.logo}>
         <div className={styles.magneticArea} {...homeAreaProps}>
           <NavLink ref={homeTargetRef} to="/hero" aria-label="Home">
@@ -59,7 +61,7 @@ export default function Header() {
       <nav aria-label="Main navigation">
         <NavLink to="/showroom">Showroom</NavLink>
         <NavLink to="/designsystem">Designsystem</NavLink>
-        <span>Offscreen</span>
+        <NavLink to="/offscreen/squash">Offscreen</NavLink>
         <div className={styles.magneticArea} {...themeAreaProps}>
           <button
             ref={themeTargetRef}
@@ -117,7 +119,7 @@ export default function Header() {
             <li>
               <MagneticMenuItem>Offscreen</MagneticMenuItem>
               <ul>
-                <li><MagneticMenuItem>Water color</MagneticMenuItem></li>
+                <li><MagneticMenuItem><NavLink to="/offscreen/watercolor" onClick={closeMenu}>Watercolor</NavLink></MagneticMenuItem></li>
                 <li>
                   <MagneticMenuItem>
                     <NavLink to="/offscreen/squash" onClick={closeMenu}>
@@ -125,7 +127,7 @@ export default function Header() {
                     </NavLink>
                   </MagneticMenuItem>
                 </li>
-                <li><MagneticMenuItem>Vinyl Record</MagneticMenuItem></li>
+                <li><MagneticMenuItem><NavLink to="/offscreen/vinyl" onClick={closeMenu}>Vinyl Record</NavLink></MagneticMenuItem></li>
               </ul>
             </li>
           </ul>

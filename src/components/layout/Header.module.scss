@@ -246,7 +246,7 @@
 }
 
 @media (width <= 768px) {
-  .header[data-squash] {
+  .header[data-compact] {
     --header-inset: var(--space-16);
     grid-template-columns: 1fr auto auto;
     gap: var(--space-16);

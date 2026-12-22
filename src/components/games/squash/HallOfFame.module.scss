@@ -5,8 +5,8 @@
   padding-block: 28px;
 
   h3 {
-    font: italic 1000 clamp(29px, 2.65vw, 41px)/1 Arial, sans-serif;
-    letter-spacing: -0.075em;
+    font: italic 800 clamp(29px, 2.8vw, 46px)/1 var(--font-family-base);
+    letter-spacing: -0.035em;
     margin-bottom: 23px;
     span { color: var(--court-blue); }
   }
@@ -33,6 +33,7 @@
   }
 
   .first {
+    color: var(--ink);
     border-color: transparent;
     background: var(--lime);
     border-radius: 6px;
@@ -59,8 +60,8 @@
     background: transparent;
     border: 0;
     border-bottom: 1px solid currentColor;
-    color: var(--squash-surface, #f6f4e9);
-    font: bold 19px/1.5 Arial, sans-serif;
+    color: var(--primitive-paper);
+    font: 600 19px/1.5 var(--font-family-base);
     padding: 0;
     &:focus { outline: none; border-color: var(--lime); }
   }

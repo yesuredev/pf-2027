@@ -1,4 +1,10 @@
 :root {
+  --off-paper: var(--primitive-paper);
+  --off-ink: var(--primitive-charcoal);
+  --off-court: var(--primitive-citron);
+  --off-paint: var(--primitive-cobalt);
+  --off-record: var(--primitive-vermilion);
+  --color-bg-component-preview: color-mix(in srgb, var(--primitive-violet-600) 48%, transparent);
   --color-bg-menu: var(--primitive-white);
   --color-cta-fill: var(--primitive-gray-slate-bk);
   --color-cta-label: var(--primitive-white);
@@ -119,4 +125,12 @@
   --color-border-base-low: var(--primitive-gray-slate-600);
   --color-border-base-reverse: var(--primitive-gray-slate-500);
   --color-border-base-mono: var(--primitive-gray-slate-bk);
+}
+
+[data-theme="dark"] {
+  --off-paper: var(--primitive-gray-slate-900);
+  --off-ink: var(--primitive-paper);
+  --off-court: var(--primitive-citron);
+  --off-paint: var(--primitive-blue-300);
+  --off-record: var(--primitive-green-prmy);
 }

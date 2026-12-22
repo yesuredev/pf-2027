@@ -1,7 +1,76 @@
-export default function Showroom() {
+import useShowroomRail from "./useShowroomRail";
+import ScrollIndicator from "../../components/interactions/ScrollIndicator";
+import figma from "../../assets/images/showroom/figma.svg";
+import arrow from "../../assets/images/showroom/arrow.svg";
+import projects from "./projects";
+import styles from "./Showroom.module.scss";
+
+function Project({ project, onFocus }) {
+  const {
+    slug, title, subtitle, caption, node, date = "2025", year = date,
+    contribution = "50%", platform = "Web",
+    role = "UI Structure · Responsive · Publishing · Front-end",
+  } = project;
+
   return (
-    <main>
-      <h1>Showroom</h1>
+    <li className={styles.project} id={slug} onFocus={onFocus}>
+      <div className={styles.card}>
+        <div className={styles.content}>
+          <h2>{title}<br />{subtitle}</h2>
+          <img src={new URL(`../../assets/images/showroom/${slug}.gif`, import.meta.url).href}
+            loading="lazy" alt="" />
+        </div>
+        <div className={styles.thumbs}>
+          <h4>{caption} · {year}</h4>
+          <div className={styles.image}>
+            <img src={new URL(`../../assets/images/showroom/${slug}.png`, import.meta.url).href}
+              loading="lazy" alt={project.label || title} />
+            <a href={`https://www.figma.com/design/MhdjKP05wgVmWAHIaJA4hU/SEXY-YAMA?node-id=${node}`}
+              target="_blank" rel="noopener noreferrer" aria-label={`${project.label || title} – Open in Figma`}>
+              Open in <img src={figma} alt="Figma" /><img src={arrow} alt="" />
+            </a>
+          </div>
+        </div>
+      </div>
+      <div className={styles.overview}>
+        <h3>Overview</h3>
+        <dl><dt>Date</dt><dd>{date}</dd></dl>
+        <dl><dt>Contribution</dt><dd>{contribution}</dd></dl>
+        <dl><dt>Platform</dt><dd>{platform}</dd></dl>
+        <dl><dt>Team</dt><dd>CPG T5</dd></dl>
+        <dl className={styles.role}><dt>Role</dt><dd>{role}</dd></dl>
+      </div>
+    </li>
+  );
+}
+
+export default function Showroom() {
+  const { track, stage, rail, active, select } = useShowroomRail(projects.length);
+
+  return (
+    <main className={styles.showroom} ref={track}>
+      <div className={styles.stage} ref={stage}>
+        <ScrollIndicator trackRef={track} className={styles.slider} />
+        <div className={styles.frame}>
+          <div className={styles.viewport}>
+            <ul className={styles.cards} ref={rail}>
+              {projects.map((project, index) => (
+                <Project key={project.slug} project={project} onFocus={() => { if (index !== active && stage.current.offsetHeight < track.current.offsetHeight) select(index); }} />
+              ))}
+            </ul>
+          </div>
+          <ul className={styles.nav}>
+            {projects.map((project, index) => (
+              <li key={project.slug}>
+                <button type="button" aria-current={active === index ? "true" : undefined}
+                  onClick={() => select(index)}>
+                  {project.label || project.title}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </main>
   );
 }

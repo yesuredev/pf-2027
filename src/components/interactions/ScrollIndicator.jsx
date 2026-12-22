@@ -3,7 +3,7 @@ import styles from "./ScrollIndicator.module.scss";
 
 const tickCount = 11;
 
-export default function ScrollIndicator() {
+export default function ScrollIndicator({ trackRef, className = "" }) {
   const widgetRef = useRef(null);
   const sliderRef = useRef(null);
 
@@ -13,7 +13,7 @@ export default function ScrollIndicator() {
     const root = document.documentElement;
 
     function sync() {
-      const distance = root.scrollHeight - root.clientHeight;
+      const distance = trackRef ? trackRef.current.offsetHeight - widget.parentElement.offsetHeight : root.scrollHeight - root.clientHeight;
       widget.hidden = distance <= 0;
       if (widget.hidden) return;
 
@@ -34,18 +34,18 @@ export default function ScrollIndicator() {
       window.removeEventListener("resize", sync);
       window.removeEventListener("scroll", sync);
     };
-  }, []);
+  }, [trackRef]);
 
   function seek(event) {
     const root = document.documentElement;
     window.scrollTo({
-      top: (root.scrollHeight - root.clientHeight) * event.currentTarget.valueAsNumber / 100,
+      top: (trackRef ? trackRef.current.offsetHeight - widgetRef.current.parentElement.offsetHeight : root.scrollHeight - root.clientHeight) * event.currentTarget.valueAsNumber / 100,
       behavior: "instant",
     });
   }
 
   return (
-    <div className={styles.indicator} ref={widgetRef} hidden>
+    <div className={`${styles.indicator} ${className}`} ref={widgetRef} hidden>
       <input
         ref={sliderRef}
         type="range"

@@ -1,0 +1,189 @@
+.guide {
+  background: var(--color-bg-base);
+  color: var(--color-text-base);
+  font-family: "SUIT", sans-serif;
+  line-height: 1.6;
+
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+  a { color: inherit; text-decoration: none; }
+}
+
+.cover {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr auto;
+  gap: 2vw 0;
+  min-height: min(100svh, 65vw);
+  padding: max(76px, 5vw) max(16px, 1.5vw) 2vw;
+  background: var(--color-bg-hero-second) url("../../assets/images/design-system/texture.jpg") center / cover;
+  background-blend-mode: multiply;
+  font-family: "PP Neue Montreal", sans-serif;
+  line-height: 0.94;
+  color: var(--primitive-white);
+
+  h1 { font-size: clamp(36px, 4.5vw, 90px); font-weight: 600; }
+  a { width: 10vw; }
+  p, div {
+    grid-column: 1 / -1;
+    padding-top: 1vw;
+    border-top: 1px solid;
+    color: var(--primitive-gray-slate-bk);
+  }
+  p { font-size: clamp(16px, 1.3vw, 28px); line-height: 1.2; }
+  div { display: flex; justify-content: space-between; align-items: start; }
+  div img:first-child { width: 62%; }
+  div img:last-child { width: 30%; }
+}
+
+.layout {
+  max-width: 1600px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 20.25% 59.5% 1fr;
+  align-items: start;
+  padding-block: clamp(80px, 10vw, 180px);
+
+  nav {
+    position: sticky;
+    top: calc(50vh - 100px);
+    justify-self: end;
+    margin-right: 15%;
+    font-size: 15px;
+    font-weight: 600;
+    a { display: flex; gap: 8px; align-items: center; padding-block: 6px; }
+    a:hover { text-decoration: underline; }
+    img { width: 16px; }
+    :global([data-theme="dark"]) & img { filter: invert(1); }
+  }
+}
+
+.body {
+  min-width: 0;
+  font-size: clamp(16px, 1.125vw, 18px);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  section { scroll-margin-top: 96px; }
+  section + section { margin-top: clamp(120px, 18vw, 320px); }
+  h2 { font-size: clamp(30px, 2.5vw, 40px); margin-bottom: 2em; line-height: 1.2; }
+  h3 { font-size: clamp(24px, 2vw, 32px); margin: 4em 0 1.5em; }
+  p + p, dl + p { margin-top: 2em; }
+  section > img { margin-block: 64px; border-radius: 24px; }
+  .steps {
+    display: flex;
+    gap: 4%;
+    margin-bottom: 64px;
+    font-size: 14px;
+    li { flex: 1; }
+    img { width: 100%; margin-bottom: 12px; }
+    span { margin-right: 6px; }
+  }
+  .principles {
+    margin-top: 64px;
+    li { display: flex; gap: 16px; margin-bottom: 24px; }
+    li::before {
+      content: "✓";
+      flex: none;
+      width: 1.6em;
+      height: 1.6em;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--color-bg-prmy-lime);
+      color: var(--primitive-gray-slate-900);
+    }
+  }
+}
+
+.ramps, .mapping {
+  background: var(--color-bg-base-light2);
+  padding: 5%;
+  font-size: 14px;
+}
+
+.ramps {
+  > div + div { margin-top: 40px; }
+  dl { display: grid; grid-template-columns: repeat(9, 1fr); gap: 12px; margin-top: 12px; font-size: clamp(10px, 0.83vw, 13px); }
+  dt::before { content: ""; display: block; aspect-ratio: 1; margin-bottom: 6px; }
+  @each $ramp in "blue", "green", "gray-slate" {
+    @each $step in 100, 200, 300, 400, 500, 600, 700, 800, 900, prmy {
+      [data-ramp="#{$ramp}"] [data-step="#{$step}" i] dt::before {
+        background: var(--primitive-#{$ramp}-#{$step});
+      }
+    }
+  }
+}
+
+.type, .spacing {
+  font-size: 14px;
+  > div { display: grid; align-items: baseline; grid-template-columns: 16% 1fr; padding: 8px 0; }
+}
+
+.type {
+  > div + div { border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+  dd { font-weight: 800; letter-spacing: -0.03em; }
+  @each $i, $size in (1: 80, 2: 40, 3: 32, 4: 24, 5: 14, 6: 20, 7: 18, 8: 16) {
+    > div:nth-child(#{$i}) dd { font-size: min(#{$size}px, 4.9vw); }
+  }
+  > div:nth-child(n+6) dd { font-weight: 400; }
+}
+
+.spacing {
+  dd { display: flex; align-items: center; }
+  dd::after { content: ""; height: 14px; margin-left: 6%; background: var(--color-text-base-blue); }
+  @each $i, $size in (1: 4, 2: 8, 3: 16, 4: 24, 5: 32, 6: 48, 7: 80, 8: 128) {
+    > div:nth-child(#{$i}) dd::after { width: calc(60% * #{$size} / 128); }
+  }
+}
+
+.body .contrast {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+  font-size: 14px;
+  li { padding: 5%; border-radius: 16px; border: 1px solid var(--color-text-base-low); }
+  h3 { margin: 0 0 24px; font-size: inherit; }
+  dl > div, dt { display: flex; align-items: center; gap: 10px; margin-block: 6px; }
+  dt { width: 100px; text-transform: uppercase; }
+  span { padding: 12px; text-transform: none; background: var(--primitive-white); color: var(--primitive-blue-prmy); }
+  dl > div + div span { color: var(--primitive-white); background: var(--primitive-blue-prmy); }
+  li:nth-child(3) span { color: var(--primitive-green-700); }
+  li:nth-child(3) div + div span { color: var(--primitive-green-prmy); }
+  li:last-child span, dd + dd { background: var(--color-bg-prmy-lime); color: var(--primitive-gray-slate-900); }
+  dd + dd { padding: 1px 6px; border-radius: 6px; }
+  dd[data-pass="false"] { background: transparent; color: inherit; text-decoration: line-through; }
+}
+
+.mapping {
+  width: 100%;
+  border-radius: 24px;
+  text-align: left;
+  border-collapse: separate;
+  border-spacing: 8px 16px;
+}
+
+@media (width < 1100px) {
+  .layout {
+    display: block;
+    padding: 60px 8vw;
+    nav { position: static; margin: 0 0 60px; justify-self: auto; }
+    nav ul, .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  }
+  .cover { min-height: 70svh; gap: 32px; }
+  .ramps dl { grid-template-columns: repeat(3, 1fr); font-size: 12px; }
+  .body .contrast { grid-template-columns: 1fr; }
+  .type > div, .spacing > div { grid-template-columns: 32% 1fr; font-size: 12px; }
+  .mapping { padding: 0; font-size: 12px; }
+}
+
+@media (width <= 768px) {
+  .layout { padding-inline: 16px; }
+}
+
+.guide .indicator {
+  left: auto;
+  right: max(5vw, calc(50vw - 720px));
+
+  @media (width < 1100px) {
+    display: none;
+  }
+}

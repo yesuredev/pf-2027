@@ -1,0 +1,108 @@
+.gallery {
+  columns: 2;
+  column-gap: 2%;
+
+  li {
+    break-inside: avoid;
+    margin-bottom: 20px;
+  }
+
+  @media (width <= 768px) {
+    columns: 1;
+  }
+}
+
+.preview {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+
+  img { width: 100%; height: auto; }
+
+  span {
+    // The browser chrome occupies the top 87px of a 466px-wide thumbnail.
+    position: absolute;
+    inset: 18.67cqw 1px 1px;
+    display: grid;
+    place-items: center;
+    border-radius: 0 0 4cqw 4cqw;
+    background: var(--color-bg-component-preview);
+    color: var(--primitive-white);
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  svg {
+    width: clamp(40px, 10cqw, 56px);
+    scale: 0.8;
+    transition: scale 260ms ease-out;
+  }
+
+  &:focus-visible span,
+  &:hover span {
+    opacity: 1;
+    svg { scale: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    span, svg { transition: none; }
+  }
+}
+
+:global(html):has(.modal[open]) {
+  overflow: hidden;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  width: min(1044px, 94vw);
+  max-width: none;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+  background: var(--color-bg-base-light2);
+  color: var(--color-text-base);
+
+  &::backdrop {
+    background: color-mix(in srgb, var(--primitive-gray-slate-bk) 70%, transparent);
+    backdrop-filter: blur(6px);
+  }
+}
+
+.panel {
+  header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px 8px 24px;
+    background: var(--color-bg-base-light2);
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+
+    &:hover { background: var(--color-bg-base); }
+  }
+
+  img { width: 100%; height: auto; }
+}

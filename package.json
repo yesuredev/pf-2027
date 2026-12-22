@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:squash": "vite build play --config vite.config.js --base ./",
+    "preview:squash": "vite preview play --config vite.config.js --base / --port 4174",
     "lint": "eslint .",
     "preview": "vite preview"
   },

@@ -1,0 +1,24 @@
+@use "../src/styles/base/reset";
+@use "../src/styles/base/fonts";
+@use "../src/styles/tokens";
+
+body {
+  --squash-accent: var(--off-court);
+  --squash-ink: var(--primitive-charcoal);
+  background: var(--off-paper);
+  color: var(--off-ink);
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}

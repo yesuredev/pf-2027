@@ -56,11 +56,65 @@
   display: flex;
   gap: 3.5%;
   transform: translateX(calc(-103.5% * var(--position, 0)));
-  transition: scale 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-  &[data-moving] {
-    scale: 0.61;
-    transition-duration: 360ms;
+@media (width >= 1100px) and (height >= 620px) {
+  .viewport {
+    // Both Figma states share the same bottom-left anchor.
+    transform-origin: left bottom;
+    scale: calc(1196 / 952);
+    transition: scale 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .stage .slider, .nav {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 140ms;
+  }
+
+  @mixin compact {
+    .viewport {
+      scale: 1;
+      transition-duration: 360ms;
+    }
+
+    .slider, .nav {
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 180ms 100ms;
+    }
+  }
+
+  .stage[data-moving],
+  .stage:has(.slider:active, .slider input:focus-visible, .nav button:focus-visible, .nav button:active) {
+    @include compact;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    // Keep the expanded card's hit area stable while the viewport shrinks.
+    .frame {
+      pointer-events: none;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 12.625%;
+        bottom: 10.0338%;
+        width: 74.75%;
+        aspect-ratio: 952 / 521.696;
+        pointer-events: auto;
+      }
+    }
+
+    .viewport { pointer-events: auto; }
+
+    .stage:has(.frame:hover, .slider:hover) {
+      @include compact;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage .viewport, .stage .slider, .stage .nav { transition: none; }
   }
 }
 

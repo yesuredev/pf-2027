@@ -8,6 +8,7 @@ export default function useShowroomRail(count) {
 
   useEffect(() => {
     const list = rail.current;
+    const container = stage.current;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer;
     let frame;
@@ -37,27 +38,43 @@ export default function useShowroomRail(count) {
       }
     }
 
+    function readPosition(distance) {
+      const progress = distance ? Math.max(0, Math.min(1, window.scrollY / distance)) : 0;
+      return progress * (count - 1);
+    }
+
     function sync(event) {
       const distance = track.current.offsetHeight - stage.current.offsetHeight;
-      const progress = distance ? Math.max(0, Math.min(1, window.scrollY / distance)) : 0;
-      const value = progress * (count - 1);
+      const value = readPosition(distance);
       const index = Math.round(value);
       setActive(index);
 
-      if (event?.type !== "scroll" || !distance || reduced.matches) {
+      if (event?.type !== "scroll" || !distance) {
         clearTimeout(timer);
         cancelAnimationFrame(frame);
         frame = null;
-        list.removeAttribute("data-moving");
+        container.removeAttribute("data-moving");
         position = index;
         render();
       } else if (value !== previous) {
-        list.setAttribute("data-moving", "");
-        moveTo(value);
+        container.setAttribute("data-moving", "");
         clearTimeout(timer);
+        if (reduced.matches) {
+          position = index;
+          render();
+        } else {
+          moveTo(value);
+        }
         timer = setTimeout(() => {
-          list.removeAttribute("data-moving");
-          moveTo(index);
+          if (!reduced.matches) {
+            moveTo(index);
+            if (window.scrollY > 0 && window.scrollY < distance && count > 1) {
+              window.scrollTo({ top: distance * index / (count - 1), behavior: "instant" });
+              // 브라우저가 픽셀 단위로 보정한 위치를 기준으로 다음 스크롤을 시작한다.
+              previous = readPosition(distance);
+            }
+          }
+          timer = setTimeout(() => container.removeAttribute("data-moving"), 300);
         }, 145);
       }
       previous = value;

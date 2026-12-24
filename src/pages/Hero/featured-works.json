@@ -1,8 +1,8 @@
 [
-  { "title": "Galaxy Z Fold7", "src": "hero-sec02-Unpacked-fold7", "cell": [2, 110] },
-  { "title": "Galaxy S25 edge", "src": "hero-sec02-Unpacked-s25", "cell": [3, 110] },
+  { "title": "Galaxy Z Fold7", "src": "hero-sec02-Unpacked-fold7", "cell": "fold" },
+  { "title": "Galaxy S25 edge", "src": "hero-sec02-Unpacked-s25", "cell": "s25" },
   { "title": "Galaxy Ring", "src": "hero-sec02-Unpacked-ring" },
-  { "title": "Ahnlab EDR", "src": "hero-sec02-edr", "cell": [0, 602] },
-  { "title": "Ahnlab EPP", "src": "hero-sec02-epp", "cell": [1, 602] },
-  { "title": "Ahnlab.com", "src": "hero-sec02-dotcom", "cell": [3, 410] }
+  { "title": "Ahnlab EDR", "src": "hero-sec02-edr", "cell": "edr" },
+  { "title": "Ahnlab EPP", "src": "hero-sec02-epp", "cell": "epp" },
+  { "title": "Ahnlab.com", "src": "hero-sec02-dotcom", "cell": "ahnlab" }
 ]

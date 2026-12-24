@@ -14,6 +14,19 @@
 - Support Light and Dark modes through the token system.
 - Do not bypass semantic tokens with raw color values in components when a suitable token exists.
 
+## Responsive Breakpoints
+
+Use these viewport widths for Portfolio 2027 responsive layouts.
+
+| Layout | CSS viewport width |
+| --- | --- |
+| Wide Desktop | `width >= 1600px` |
+| Desktop | `1280px <= width < 1600px` |
+| Laptop | `1024px <= width < 1280px` |
+| Tablet | `768px <= width < 1024px` |
+| Mobile | `480px <= width < 768px` |
+| Small Mobile | `width < 480px` |
+
 ## UI and Interaction
 
 - Prefer modern CSS features for interactions when they fit the design and browser support needs.

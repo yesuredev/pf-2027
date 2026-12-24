@@ -13,7 +13,10 @@ export default function useMovingDot({
 
   useLayoutEffect(() => {
     const markers = [...rootRef.current.querySelectorAll("[data-dot-target]")];
-    const sections = markers.map((marker) => marker.closest("section"));
+    const targets = markers.map((marker) => ({
+      section: marker.closest("section"),
+      threshold: Number(marker.dataset.dotThreshold ?? threshold),
+    }));
     const dot = dotRef.current;
     const visibility = markers.map((marker) => marker.style.visibility);
     markers.forEach((marker, index) => {
@@ -24,9 +27,9 @@ export default function useMovingDot({
     let destination = 0;
 
     function syncDot() {
-      const boundary = window.innerHeight * (1 - threshold);
-      const next = sections.findLastIndex(
-        (section) => section.getBoundingClientRect().top <= boundary,
+      const height = window.innerHeight;
+      const next = targets.findLastIndex(
+        (target) => target.section.getBoundingClientRect().top <= height - height * target.threshold,
       );
       if (next < 0 || next === destination) return;
 

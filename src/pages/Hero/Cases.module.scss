@@ -6,7 +6,14 @@
   font-family: var(--font-family-base);
   overflow-anchor: none;
 
-  &[data-grid] { height: 100svh; }
+  &[data-grid] {
+    height: 100svh;
+    // 가로로 긴 화면에서도 2400px까지 양쪽 여백과 카드 비율을 유지한다.
+    @media (width >= 1280px) {
+      min-height: min(56.25vw, 1350px);
+      .stage { min-height: inherit; }
+    }
+  }
   button {
     padding: 0;
     background: none;
@@ -43,9 +50,27 @@
     z-index: 1;
     top: 12.222%;
     right: 10.3125%;
-    font: 600 max(16px, 1.125cqw)/1.556 var(--font-family-base);
-    padding: 8px;
-    margin: -8px;
+    display: flex;
+    padding: 20px;
+    margin: -28px;
+
+    button {
+      position: relative;
+      font: 600 max(16px, 1.125cqw)/1.556 var(--font-family-base);
+      padding: 8px;
+    }
+
+    .toggleMarker {
+      border-radius: 50%;
+      background: var(--color-bg-prmy-lime);
+      position: absolute;
+      right: 100%;
+      top: 50%;
+      translate: 0 -50%;
+      width: 0.6em;
+      aspect-ratio: 1;
+      pointer-events: none;
+    }
   }
 }
 
@@ -86,33 +111,76 @@
   pointer-events: none;
 
   li {
-    position: absolute;
-    transform-origin: top left;
-    top: var(--y);
-    left: 40%;
-    width: var(--width);
-    height: var(--height);
-    overflow: clip;
+    position: relative;
+    transform-origin: left center;
   }
-  img { width: 100%; height: 100%; object-fit: cover; }
+  li[data-case] {
+    clip-path: inset(0);
+  }
+  img {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform-origin: top left;
+    transform: translateY(-50%);
+    width: 100%;
+    height: auto;
+  }
+}
+
+.cards:not(.grid) {
+  inset-inline: 40% auto;
+  width: min(38.75%, 74svh);
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 2%;
+
+  li[data-case] {
+    aspect-ratio: 940 / var(--frame-height);
+    top: calc(var(--bottom) - var(--preceding) * 100cqw);
+    flex: none;
+    width: var(--width);
+  }
 }
 
 .grid {
-  li {
-    left: calc((20 + var(--col) * 266) / 16 * 1%);
-    top: calc(var(--row) / 9 * 1%);
-    width: 15.875%;
-    height: 20%;
-  }
+  // 1600px 기준 30 + 295 × 5 + 16 × 4 + 31
+  inset: calc(110 / 900 * 100%) 1.9375% calc(116 / 900 * 100%) 1.875%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 1cqw;
+  grid-template-rows: auto 1fr auto 1cqw auto;
+  grid-template-areas:
+    "wide wide fold s25    ."
+    "wide wide .    .      ."
+    "wide wide .    ahnlab middle"
+    ".    .    .    .      ."
+    "edr  epp  .    .      endSlot";
 
-  .empty {
+  li {
+    grid-area: var(--area);
+    width: 100%;
+    align-self: start;
+    aspect-ratio: 295 / 200;
     background: #f6f6f6;
+  }
+  .wide { aspect-ratio: 606 / 345; }
+  .empty {
     :global([data-theme="dark"]) & { background: var(--color-bg-base-light2); }
   }
-  .wide { width: 32.5%; height: 33.333%; }
+
+  // 295 × 200 프레임 안에서 원본 JPG의 배율과 기준점을 맞춘다.
+  img { top: 0; transform: none; max-width: none; }
+  [data-area="fold"] img, [data-area="s25"] img, [data-area="ahnlab"] img {
+    width: calc(256.364 / 295 * 100%);
+  }
+  [data-area="ahnlab"] img { left: calc(19 / 295 * 100%); top: 5%; }
+  [data-area="edr"] img { width: calc(354.636 / 295 * 100%); top: -4.5%; }
+  [data-area="epp"] img { width: calc(378.848 / 295 * 100%); }
 }
 
-@media (max-aspect-ratio: 4/3) and (width < 1600px), (orientation: portrait) {
+@media (width < 1280px) {
   .frame {
     h2 { left: 6%; bottom: 5%; font-size: 9cqw; }
     .toggle { top: max(74px, 12%); right: 6%; }
@@ -125,20 +193,20 @@
   .cards:not(.grid) {
     inset: 20% 6% auto;
     height: min(51svh, 127cqw);
-    max-width: 36svh;
+    width: min(88%, 36svh);
     margin-inline: auto;
     overflow: clip;
-    li { left: 0; width: calc(var(--width) * 2.56); }
   }
   .grid {
     inset: 20% 6% 17%;
-    display: grid;
+    grid-template-areas: none;
+    grid-template-rows: none;
     grid-template-columns: repeat(3, 1fr);
     gap: min(2cqw, 1svh);
     max-width: 61svh;
     margin-inline: auto;
     align-content: center;
-    li, .wide { position: static; width: 100%; height: auto; aspect-ratio: 254 / 180; }
+    li { grid-area: auto; }
     .wide { grid-column: span 2; grid-row: span 2; }
   }
 }

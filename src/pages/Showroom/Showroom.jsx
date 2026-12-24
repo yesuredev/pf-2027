@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import useShowroomRail from "./useShowroomRail";
 import ScrollIndicator from "../../components/interactions/ScrollIndicator";
 import figma from "../../assets/images/showroom/figma.svg";
@@ -17,8 +18,17 @@ function Project({ project, onFocus }) {
       <div className={styles.card}>
         <div className={styles.content}>
           <h2>{title}<br />{subtitle}</h2>
-          <img src={new URL(`../../assets/images/showroom/${slug}.gif`, import.meta.url).href}
-            loading="lazy" alt="" />
+          <div className={styles.preview}>
+            <video
+              src={new URL(`../../assets/videos/showroom/${slug}.mp4`, import.meta.url).href}
+              preload="none"
+              muted
+              loop
+              playsInline
+              disablePictureInPicture
+              aria-hidden="true"
+            />
+          </div>
         </div>
         <div className={styles.thumbs}>
           <h4>{caption} · {year}</h4>
@@ -46,6 +56,22 @@ function Project({ project, onFocus }) {
 
 export default function Showroom() {
   const { track, stage, rail, active, select } = useShowroomRail(projects.length);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) {
+          target.play().catch((error) => {
+            if (error.name !== "AbortError") console.warn(error);
+          });
+        } else {
+          target.pause();
+        }
+      }
+    });
+    rail.current.querySelectorAll("video").forEach(video => observer.observe(video));
+    return () => observer.disconnect();
+  }, [rail]);
 
   return (
     <main className={styles.showroom} ref={track}>

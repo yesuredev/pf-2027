@@ -183,10 +183,10 @@
 .image {
   position: relative;
   aspect-ratio: 514 / 251;
-  overflow: hidden;
   border-radius: 3em 3em 0 3em;
 
   > img {
+    border-radius: inherit;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -203,28 +203,43 @@
     mask: url("../../assets/images/showroom/notch.svg") center / 100% 100% no-repeat;
   }
 
-  a {
+  .figmaButton {
     position: absolute;
+    box-sizing: content-box;
     z-index: 1;
     bottom: 5%;
     right: 1.6%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.3em;
     width: 21%;
     height: 12.2%;
-    border-radius: 99px;
+    font-size: 0.65em;
+  }
+
+  .figmaButton a {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
     border: 1px solid var(--color-text-base-middle);
     background: white;
     color: black;
-    font-size: 0.65em;
-    text-decoration: none;
+    font: inherit;
 
-    img { width: 1.3em; }
-    img:last-child { width: 1.65em; margin-left: 0.5em; }
-    &:hover { border-color: currentColor; }
+    [aria-hidden] img:last-child { filter: invert(1); }
+
+    @media (prefers-reduced-motion: reduce) {
+      [aria-hidden] { transition: none; }
+    }
   }
+}
+
+.figmaLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+
+  img { width: 1.3em; }
+  img:last-child { width: 1.65em; margin-left: 0.5em; }
 }
 
 .overview {
@@ -247,13 +262,15 @@
   bottom: 9.5%;
   text-align: right;
   font-size: max(1.125cqw, 15px);
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 
   button {
     padding: 0;
     border: 0;
     background: none;
-    color: var(--color-text-base-low);
+    letter-spacing: inherit;
+    color: var(--color-text-base-enabled);
     cursor: pointer;
 
     &:hover, &[aria-current] { color: var(--color-text-base); }
@@ -285,6 +302,8 @@
     grid-template-columns: repeat(2, 1fr);
     text-align: center;
     font-size: 14px;
+    font-weight: 600;
+    letter-spacing: normal;
     button { color: inherit; min-height: 42px; }
   }
 
@@ -325,7 +344,7 @@
   .image {
     border-radius: 1.2em;
     &::after { display: none; }
-    a { width: 106px; height: 34px; font-size: 11px; right: 8px; bottom: 8px; }
+    .figmaButton { width: 106px; height: 34px; font-size: 11px; right: 8px; bottom: 8px; }
   }
   .overview { position: static; margin: 1em; gap: 0.6em 1.2em; }
 }

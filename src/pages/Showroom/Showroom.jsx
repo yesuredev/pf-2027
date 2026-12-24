@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import useShowroomRail from "./useShowroomRail";
+import Button from "../../components/common/Button";
 import ScrollIndicator from "../../components/interactions/ScrollIndicator";
 import figma from "../../assets/images/showroom/figma.svg";
 import arrow from "../../assets/images/showroom/arrow.svg";
@@ -35,10 +36,12 @@ function Project({ project, onFocus }) {
           <div className={styles.image}>
             <img src={new URL(`../../assets/images/showroom/${slug}.png`, import.meta.url).href}
               loading="lazy" alt={project.label || title} />
-            <a href={`https://www.figma.com/design/MhdjKP05wgVmWAHIaJA4hU/SEXY-YAMA?node-id=${node}`}
+            <Button className={styles.figmaButton} href={`https://www.figma.com/design/MhdjKP05wgVmWAHIaJA4hU/SEXY-YAMA?node-id=${node}`}
               target="_blank" rel="noopener noreferrer" aria-label={`${project.label || title} – Open in Figma`}>
-              Open in <img src={figma} alt="Figma" /><img src={arrow} alt="" />
-            </a>
+              <span className={styles.figmaLabel}>
+                Open in <img src={figma} alt="Figma" /><img src={arrow} alt="" />
+              </span>
+            </Button>
           </div>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import asset from "./asset";
 import { useRef, useState } from "react";
 import styles from "./ComponentGallery.module.scss";
 
@@ -11,8 +12,8 @@ const components = [
 ].map(([file, label, height]) => ({
   height,
   label,
-  thumbnail: new URL(`../../assets/images/design-system/${file}.png`, import.meta.url).href,
-  detail: new URL(`../../assets/images/design-system/${file}-detail.png`, import.meta.url).href,
+  thumbnail: asset(`${file}.png`),
+  detail: asset(`${file}-detail.png`),
 }));
 
 export default function ComponentGallery() {

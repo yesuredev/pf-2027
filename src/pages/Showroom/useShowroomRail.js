@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 export default function useShowroomRail(count) {
+  const { key } = useLocation();
   const track = useRef(null);
   const stage = useRef(null);
   const rail = useRef(null);
@@ -91,7 +93,7 @@ export default function useShowroomRail(count) {
       window.removeEventListener("resize", sync);
       reduced.removeEventListener("change", sync);
     };
-  }, [count]);
+  }, [count, key]);
 
   function select(index) {
     const distance = track.current.offsetHeight - stage.current.offsetHeight;

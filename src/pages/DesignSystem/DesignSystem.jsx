@@ -1,16 +1,11 @@
+import asset from "./asset";
+import { useRef } from "react";
+import visual from "../../assets/videos/designsystem/fluted-glass-flow-v3.mp4";
+import useActiveSection from "./useActiveSection";
 import ComponentGallery from "./ComponentGallery";
 import ScrollIndicator from "../../components/interactions/ScrollIndicator";
 import * as content from "./content";
 import styles from "./DesignSystem.module.scss";
-
-const images = import.meta.glob("../../assets/images/design-system/*", {
-  eager: true,
-  import: "default",
-});
-
-function asset(file) {
-  return images[`../../assets/images/design-system/${file}`];
-}
 
 function Paragraphs({ items }) {
   return items.map((text) => <p key={text}>{text}</p>);
@@ -21,7 +16,7 @@ function Steps({ items }) {
     <ol className={styles.steps}>
       {items.map(([image, label], index) => (
         <li key={image}>
-          <img src={asset(`${image}.png`)} alt="" loading="lazy" />
+          <img src={asset(`${image}.svg`)} alt="" loading="lazy" />
           <span>0{index + 1}</span> {label}
         </li>
       ))}
@@ -75,7 +70,7 @@ function Foundations() {
         {content.spacing.map(([name, size]) => (
           <div key={name}>
             <dt>{name}</dt>
-            <dd>{size}px</dd>
+            <dd style={{ "--size": size }}>{size}px</dd>
           </div>
         ))}
       </dl>
@@ -129,6 +124,9 @@ function Theming() {
 }
 
 export default function DesignSystem() {
+  const body = useRef(null);
+  const active = useActiveSection(body);
+
   return (
     <main className={styles.guide}>
       <ScrollIndicator className={styles.indicator} />
@@ -140,7 +138,22 @@ export default function DesignSystem() {
         <p>One visual language.<br />From Figma to the browser.</p>
         <div>
           <img src={asset("design-engineer.svg")} alt="Design Engineer" />
-          <img src={asset("highway.png")} alt="" />
+          <span className={styles.film}>
+            <video
+              src={visual}
+              autoPlay
+              muted
+              loop
+              playsInline
+              disablePictureInPicture
+              disableRemotePlayback
+              aria-hidden="true"
+              onLoadedMetadata={({ currentTarget }) => {
+                currentTarget.defaultPlaybackRate = 1.85;
+                currentTarget.playbackRate = currentTarget.defaultPlaybackRate;
+              }}
+            />
+          </span>
         </div>
       </header>
 
@@ -149,7 +162,10 @@ export default function DesignSystem() {
           <ul>
             {content.sections.map((label) => (
               <li key={label}>
-                <a href={`#${label.toLowerCase()}`}>
+                <a
+                  href={`#${label.toLowerCase()}`}
+                  aria-current={active === label.toLowerCase() ? "location" : undefined}
+                >
                   <img src={asset(`${label.toLowerCase()}.svg`)} alt="" />
                   {label}
                 </a>
@@ -158,7 +174,7 @@ export default function DesignSystem() {
           </ul>
         </nav>
 
-        <div className={styles.body}>
+        <div ref={body} className={styles.body}>
           <section id="background">
             <h2>Background &amp; Goal</h2>
             <Paragraphs items={content.background} />

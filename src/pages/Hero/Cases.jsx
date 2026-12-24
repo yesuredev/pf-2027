@@ -30,7 +30,7 @@ export default function Cases({ projects }) {
           </div>
           <h2>
             Cases
-            <span data-dot-target="" data-dot-threshold="0.85" className={styles.marker} aria-hidden="true" />
+            <span data-dot-target="" data-dot-threshold="0.95" className={styles.marker} aria-hidden="true" />
           </h2>
           <ul ref={list} className={grid ? `${styles.cards} ${styles.grid}` : styles.cards}>
             {grid && <Slot area="wide" />}

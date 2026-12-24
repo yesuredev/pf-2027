@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import useMovingDot from "../../hooks/useMovingDot.js";
 import Button from "../../components/common/Button.jsx";
 import filmDust from "../../assets/videos/hero/hero-film-dust.mp4";
@@ -35,8 +36,9 @@ export default function Hero() {
   const featuredRef = useRef(null);
   const rolesRef = useRef(null);
   const projectColumnsRef = useRef(null);
+  const skipIntro = useLocation().state?.skipIntro === true;
   const [isDocked, setIsDocked] = useState(false);
-  const { rootRef, dotProps } = useMovingDot({ enabled: isDocked });
+  const { rootRef, dotProps } = useMovingDot({ enabled: skipIntro || isDocked });
   const [activeIndex, setActiveIndex] = useState(0);
   const project = projects[activeIndex];
   const company = companies[project.company];
@@ -348,18 +350,25 @@ export default function Hero() {
       }
     }
 
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
-
-    targetProgress = getProgress();
-    smoothProgress = targetProgress;
-    renderDock(0);
-    if (!introPlayed && window.scrollY <= 0) {
-      playIntro();
-    } else {
+    if (skipIntro) {
       showS();
-      assemble(smoothProgress);
-      requestUpdate();
+      assemble(config.assembleEnd);
+      renderDock(config.dockDuration);
+      section.dataset.docked = "true";
+    } else {
+      window.addEventListener("scroll", requestUpdate, { passive: true });
+      window.addEventListener("resize", requestUpdate);
+
+      targetProgress = getProgress();
+      smoothProgress = targetProgress;
+      renderDock(0);
+      if (!introPlayed && window.scrollY <= 0) {
+        playIntro();
+      } else {
+        showS();
+        assemble(smoothProgress);
+        requestUpdate();
+      }
     }
 
     return () => {
@@ -375,7 +384,7 @@ export default function Hero() {
       delete section.dataset.docked;
       animations.forEach((animation) => animation.cancel());
     };
-  }, [noiseId]);
+  }, [noiseId, skipIntro]);
 
   return (
     <main ref={rootRef}>

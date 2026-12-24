@@ -52,7 +52,7 @@ export default function Header() {
     <header className={styles.header} data-compact={isOffscreen || isShowroom || isDesignSystem ? "" : undefined}>
       <div className={styles.logo}>
         <div className={styles.magneticArea} {...homeAreaProps}>
-          <NavLink ref={homeTargetRef} to="/hero" aria-label="Home">
+          <NavLink ref={homeTargetRef} to="/hero" state={{ skipIntro: true }} aria-label="Home">
             <span ref={homeInnerRef} className={styles.homeIcon} />
           </NavLink>
         </div>
@@ -103,7 +103,7 @@ export default function Header() {
           <ul className={styles.links}>
             <li>
               <MagneticMenuItem>
-                <NavLink to="/" onClick={closeMenu}>Home</NavLink>
+                <NavLink to="/" state={{ skipIntro: true }} onClick={closeMenu}>Home</NavLink>
               </MagneticMenuItem>
             </li>
             <li>

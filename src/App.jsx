@@ -1,5 +1,6 @@
+import { useLayoutEffect } from "react";
 import useSmoothScroll from "./hooks/useSmoothScroll.js";
-import { BrowserRouter, Outlet, Route, Routes, useMatch } from "react-router-dom";
+import { BrowserRouter, Outlet, Route, Routes, useLocation, useMatch, useNavigationType } from "react-router-dom";
 import DesignSystem from "./pages/DesignSystem/DesignSystem.jsx";
 import Hero from "./pages/Hero/Hero.jsx";
 import { Vinyl, Watercolor } from "./pages/Offscreen/Offscreen.jsx";
@@ -12,6 +13,15 @@ import Header from "./components/layout/Header.jsx";
 
 function Layout() {
   useSmoothScroll();
+  const { key, hash } = useLocation();
+  const navigationType = useNavigationType();
+
+  useLayoutEffect(() => {
+    if (navigationType !== "POP" && !hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, [key, hash, navigationType]);
+
   const designSystem = useMatch("/designsystem");
   const showroom = useMatch("/showroom");
   return (

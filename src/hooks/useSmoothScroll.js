@@ -52,7 +52,19 @@ export default function useSmoothScroll({ inertia = 140 } = {}) {
         lastTime = performance.now();
       }
       if ((target - position) * delta < 0) target = position;
-      target = Math.max(0, Math.min(max, target + delta));
+      let next = target + delta;
+      const section = event.target.closest?.("[data-scroll-accelerate]");
+      if (section) {
+        // 같은 방향으로 쌓인 이동량에 따라 가속하고, 추가 이동은 sticky 구간 안에서만 적용한다.
+        const bounds = section.getBoundingClientRect();
+        const start = window.scrollY + bounds.top;
+        const end = start + bounds.height - root.clientHeight;
+        if (position >= start && position <= end && next > start && next < end) {
+          const boost = Math.min(0.8, Math.abs(target - position) / (root.clientHeight * 0.4));
+          next = Math.max(start, Math.min(end, next + delta * boost));
+        }
+      }
+      target = Math.max(0, Math.min(max, next));
       if (frame === null) frame = requestAnimationFrame(animate);
     }
 

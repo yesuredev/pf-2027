@@ -68,15 +68,25 @@ export default function useSmoothScroll({ inertia = 140 } = {}) {
       if (frame === null) frame = requestAnimationFrame(animate);
     }
 
+    function onKeyDown(event) {
+      stop();
+      // End로 푸터에 도달한 뒤에도 브라우저의 스크롤 애니메이션이 이어지지 않게 한다.
+      if (event.key !== "End" || event.defaultPrevented || event.shiftKey ||
+          event.altKey || event.metaKey || event.ctrlKey ||
+          !event.target.matches("body, a") || !document.querySelector("footer nav")) return;
+      event.preventDefault();
+      window.scrollTo({ top: root.scrollHeight, behavior: "instant" });
+    }
+
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("touchstart", stop, { passive: true });
-    window.addEventListener("keydown", stop);
+    window.addEventListener("keydown", onKeyDown);
     reducedMotion.addEventListener("change", stop);
     return () => {
       stop();
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", stop);
-      window.removeEventListener("keydown", stop);
+      window.removeEventListener("keydown", onKeyDown);
       reducedMotion.removeEventListener("change", stop);
     };
   }, [inertia, key]);

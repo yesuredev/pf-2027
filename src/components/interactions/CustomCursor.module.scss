@@ -23,14 +23,19 @@
     border-radius: 50%;
     background: var(--cursor-color, var(--color-bg-prmy-lime));
     color: var(--color-text-showroom-card-title);
-    font: 600 12px/1 var(--font-family-base);
-    white-space: nowrap;
+    font: 600 12px/1.15 var(--font-family-base);
+    grid-template-columns: 66px;
+    justify-content: center;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
     transition: transform 0.1s ease-out, width 0.3s ease, height 0.3s ease,
       background-color 0.3s ease;
 
     &:not(:empty) {
       width: 80px;
       height: 80px;
+      background-color: color-mix(in srgb, var(--cursor-color, var(--color-bg-prmy-lime)) 50%, transparent);
     }
   }
 }

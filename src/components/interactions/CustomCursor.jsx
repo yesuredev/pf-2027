@@ -40,12 +40,14 @@ export default function CustomCursor() {
     // 슬라이드가 포인터 아래로 이동하는 경우에도 대상을 갱신한다.
     document.addEventListener("pointerover", move);
     document.addEventListener("pointermove", move);
+    document.addEventListener("click", schedule);
     document.addEventListener("scroll", schedule, true);
     document.documentElement.addEventListener("pointerleave", hide);
     window.addEventListener("blur", hide);
     return () => {
       document.removeEventListener("pointerover", move);
       document.removeEventListener("pointermove", move);
+      document.removeEventListener("click", schedule);
       document.removeEventListener("scroll", schedule, true);
       document.documentElement.removeEventListener("pointerleave", hide);
       window.removeEventListener("blur", hide);

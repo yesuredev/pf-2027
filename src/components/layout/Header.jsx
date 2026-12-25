@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
-import { NavLink, useMatch } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import useMagnetic from "../../hooks/useMagnetic.js";
+import GitActivity from "./GitActivity.jsx";
 import styles from "./Header.module.scss";
 
 function MagneticMenuItem({ children }) {
@@ -24,9 +25,6 @@ function MenuIcon() {
 }
 
 export default function Header() {
-  const isShowroom = useMatch("/showroom");
-  const isDesignSystem = useMatch("/designsystem");
-  const isOffscreen = useMatch("/offscreen/*");
   const {
     targetRef: homeTargetRef,
     innerRef: homeInnerRef,
@@ -49,14 +47,14 @@ export default function Header() {
   }
 
   return (
-    <header className={styles.header} data-compact={isOffscreen || isShowroom || isDesignSystem ? "" : undefined}>
+    <header className={styles.header}>
       <div className={styles.logo}>
         <div className={styles.magneticArea} {...homeAreaProps}>
           <NavLink ref={homeTargetRef} to="/hero" state={{ skipIntro: true }} aria-label="Home">
             <span ref={homeInnerRef} className={styles.homeIcon} />
           </NavLink>
         </div>
-        <span>JUHANLEE</span>
+        <GitActivity />
       </div>
       <nav aria-label="Main navigation">
         <NavLink to="/showroom">Showroom</NavLink>

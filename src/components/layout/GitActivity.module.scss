@@ -1,0 +1,174 @@
+.activity {
+  --git-red: #ff3b30;
+  --button-offset: 42px;
+  padding-right: var(--button-offset);
+  justify-self: start;
+}
+
+.trigger {
+  position: relative;
+  display: flex;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.name,
+.icon {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  background: var(--color-bg-base-light2);
+  border-radius: var(--border-radius-circle);
+}
+
+.name {
+  position: relative;
+  z-index: 1;
+  padding-inline: var(--space-32);
+
+  &:not([data-seen])::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--git-red);
+    transition: opacity 120ms;
+  }
+}
+
+.icon {
+  position: absolute;
+  right: 0;
+  width: 34px;
+  color: var(--git-red);
+  opacity: 0;
+  transition: translate 260ms ease-in, opacity 160ms;
+
+  svg {
+    scale: 0;
+    transition: scale 140ms;
+  }
+
+  // 두 원 사이에 남는 물방울의 목
+  &::after {
+    content: "";
+    position: absolute;
+    left: -17px;
+    width: 26px;
+    height: 26px;
+    background: inherit;
+    clip-path: path("M0 0 Q13 14 26 0 V26 Q13 12 0 26Z");
+    scale: 1 0;
+    pointer-events: none;
+  }
+}
+
+.trigger:is(:hover, :focus-visible),
+.activity:has(:popover-open) .trigger {
+  .name::after { opacity: 0; }
+
+  // 이동 중에도 이름과 버튼 사이의 호버 영역을 유지한다.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(-1 * var(--button-offset)) 0 100%;
+  }
+
+  .icon {
+    opacity: 1;
+    translate: var(--button-offset) 0;
+    transition: translate 460ms cubic-bezier(.42, 0, .18, 1.16), opacity 100ms;
+    animation: drop 460ms ease-in-out;
+
+    &::after { animation: neck 460ms ease-in-out; }
+    svg {
+      scale: 1;
+      transition: scale 240ms 170ms cubic-bezier(.2, .9, .32, 1.2);
+    }
+  }
+}
+
+@keyframes drop {
+  0% { scale: .65; }
+  44% { scale: 1.16 .78; }
+  72% { scale: .91 1.07; }
+  100% { scale: 1; }
+}
+
+@keyframes neck {
+  0%, 40% { scale: 1 1; }
+  56% { scale: 1 .6; }
+  68%, 100% { scale: 1 0; }
+}
+
+.panel {
+  position: fixed;
+  inset: 42px auto auto min(calc(var(--header-inset) + 212px), 100% - 336px);
+  width: min(320px, 100% - 32px);
+  height: min(160px, 100dvh - 56px);
+  margin: 0;
+  padding: 10px;
+  border: 0;
+  background: var(--color-bg-base);
+  color: var(--color-text-base);
+  font: 400 12px/16px var(--font-family-base);
+}
+
+.feed {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-bg-base-mid) transparent;
+  background: var(--color-bg-base-light2);
+  padding-inline: 10px;
+
+  a:is(:hover, :focus-visible) { text-decoration: underline; }
+  p { padding-block: 12px; }
+}
+
+.heading,
+.commit {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 9px;
+}
+
+.heading {
+  position: sticky;
+  top: 0;
+  background: inherit;
+  strong { font-weight: 600; }
+}
+
+.commit {
+  border-top: 1px solid var(--color-bg-base-mid);
+  overflow-wrap: anywhere;
+  time { white-space: nowrap; font-size: 11px; }
+}
+
+@media (width < 1024px) {
+  .name { padding-inline: var(--space-16); }
+  .panel { left: clamp(16px, var(--header-inset) + 180px, 100% - 336px); }
+}
+
+@media (width < 480px) {
+  .name { padding-inline: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity .trigger {
+    .name::after, .icon, .icon::after, .icon svg {
+      transition: none;
+      animation: none;
+    }
+  }
+}

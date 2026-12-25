@@ -35,18 +35,10 @@
   display: flex;
   gap: var(--space-8);
 
-  a, > span {
+  a {
     background: var(--color-bg-base-light2);
     border-radius: var(--border-radius-circle);
-  }
-
-  a {
     padding: 5px;
-  }
-
-  > span {
-    padding: var(--space-8) var(--space-32);
-    font-weight: 600;
   }
 }
 
@@ -245,8 +237,12 @@
   }
 }
 
+@media (width < 1024px) {
+  .header > nav { gap: var(--space-16); }
+}
+
 @media (width <= 768px) {
-  .header[data-compact] {
+  .header {
     --header-inset: var(--space-16);
     grid-template-columns: 1fr auto auto;
     gap: var(--space-16);
@@ -255,10 +251,6 @@
     > nav > span,
     .hamburger > span {
       display: none;
-    }
-
-    .logo > span {
-      padding-inline: var(--space-16);
     }
   }
 }

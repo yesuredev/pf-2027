@@ -2,6 +2,8 @@
   --color-contact-surface: var(--color-bg-showroom-card);
   --color-contact-ink: var(--color-text-showroom-card-title);
 
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   padding-block: 78px;

@@ -40,8 +40,10 @@ function Layout() {
       <CustomCursor />
       {!showroom && !designSystem && <ScrollIndicator />}
       <Outlet />
-      <GetInTouch />
-      <Footer />
+      <div>
+        <GetInTouch />
+        <Footer />
+      </div>
     </>
   );
 }

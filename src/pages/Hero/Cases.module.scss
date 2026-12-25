@@ -115,16 +115,21 @@
     transform-origin: left center;
   }
   li[data-case] {
+    pointer-events: auto;
     clip-path: inset(0);
   }
-  img {
+  img, video {
+    // 소수점 픽셀 반올림으로 생기는 가장자리 틈을 가린다.
+    --bleed: 1px;
     position: absolute;
     top: 50%;
-    left: 0;
-    transform-origin: top left;
+    left: calc(-1 * var(--bleed));
     transform: translateY(-50%);
-    width: 100%;
-    height: auto;
+    max-width: none;
+    width: calc(100% + 2 * var(--bleed));
+    height: calc(100% + 2 * var(--bleed));
+    object-fit: cover;
+    object-position: center;
   }
 }
 
@@ -152,32 +157,19 @@
   column-gap: 1cqw;
   grid-template-rows: auto 1fr auto 1cqw auto;
   grid-template-areas:
-    "wide wide fold s25    ."
-    "wide wide .    .      ."
-    "wide wide .    ahnlab middle"
-    ".    .    .    .      ."
-    "edr  epp  .    .      endSlot";
+    "slot1 slot1 slot2 slot3 ."
+    "slot1 slot1 .     .     ."
+    "slot1 slot1 .     slot6 slot7"
+    ".     .     .     .     ."
+    "slot4 slot5 .     .     slot8";
 
   li {
     grid-area: var(--area);
     width: 100%;
     align-self: start;
     aspect-ratio: 295 / 200;
-    background: #f6f6f6;
   }
-  .wide { aspect-ratio: 606 / 345; }
-  .empty {
-    :global([data-theme="dark"]) & { background: var(--color-bg-base-light2); }
-  }
-
-  // 295 × 200 프레임 안에서 원본 JPG의 배율과 기준점을 맞춘다.
-  img { top: 0; transform: none; max-width: none; }
-  [data-area="fold"] img, [data-area="s25"] img, [data-area="ahnlab"] img {
-    width: calc(256.364 / 295 * 100%);
-  }
-  [data-area="ahnlab"] img { left: calc(19 / 295 * 100%); top: 5%; }
-  [data-area="edr"] img { width: calc(354.636 / 295 * 100%); top: -4.5%; }
-  [data-area="epp"] img { width: calc(378.848 / 295 * 100%); }
+  li:first-child { aspect-ratio: 606 / 345; }
 }
 
 @media (width < 1280px) {
@@ -207,6 +199,6 @@
     margin-inline: auto;
     align-content: center;
     li { grid-area: auto; }
-    .wide { grid-column: span 2; grid-row: span 2; }
+    li:first-child { grid-column: span 2; grid-row: span 2; }
   }
 }

@@ -54,9 +54,7 @@ export default function useCases(count) {
   function toggle() {
     previousRects.current = new Map(
       [...list.current.children].filter(card => card.dataset.case && !card.hidden)
-        .map(card => [card.dataset.case, {
-          frame: card.getBoundingClientRect(), image: card.firstElementChild.getBoundingClientRect(),
-        }])
+        .map(card => [card.dataset.case, card.getBoundingClientRect()])
     );
     for (const card of list.current.children) {
       card.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
@@ -101,27 +99,21 @@ export default function useCases(count) {
 
     if (before && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const timing = { duration: grid ? 1100 : 550, easing: "cubic-bezier(.22, 1, .36, 1)" };
-      const bounds = cards.map(card => ({
-        frame: card.getBoundingClientRect(), image: card.firstElementChild?.getBoundingClientRect(),
-      }));
+      const bounds = cards.map(card => card.getBoundingClientRect());
       cards.forEach((card, i) => {
         if (card.hidden) return;
-        const previousCard = before.get(card.dataset.case);
-        const first = previousCard?.frame;
-        const { frame: last, image } = bounds[i];
+        const first = before.get(card.dataset.case);
+        const last = bounds[i];
         let start = { opacity: 0 };
         if (first && first.bottom > 0 && first.top < window.innerHeight) {
           // 이미지 배율은 유지하고 프레임 상하의 잘림만 보간한다.
           const scale = first.width / last.width;
           const dy = first.y - last.y + (first.height - last.height) / 2;
           const inset = (last.height - first.height / scale) / 2;
-          const initial = previousCard.image;
-          const dxImage = (initial.x - first.x) / scale - (image.x - last.x);
-          const dyImage = (initial.y - first.y - first.height / 2) / scale
-            - (grid ? image.y - last.y - last.height / 2 : 0);
+          // 전환 중에도 미디어가 중앙에서 클립 영역 전체를 채운다.
           card.firstElementChild.animate([
-            { transform: `translate(${dxImage}px, ${dyImage}px) scale(${initial.width / (scale * image.width)})` },
-            { transform: grid ? "none" : "translateY(-50%)" },
+            { height: `calc(${first.height / scale}px + 2 * var(--bleed))` },
+            { height: "calc(100% + 2 * var(--bleed))" },
           ], timing);
           start = {
             transform: `translate(${first.x - last.x}px, ${dy}px) scale(${scale})`,

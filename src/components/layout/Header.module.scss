@@ -35,7 +35,7 @@
   display: flex;
   gap: var(--space-8);
 
-  a {
+  > .magneticArea > a {
     background: var(--color-bg-base-light2);
     border-radius: var(--border-radius-circle);
     padding: 5px;
@@ -48,6 +48,16 @@
   height: 24px;
   background: currentColor;
   mask: url("../../assets/icons/home.svg") center / contain no-repeat;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .homeIcon, .menuIcon {
+    transition: opacity 180ms ease;
+  }
+
+  [data-cursor-text]:hover > :is(.homeIcon, .menuIcon) {
+    opacity: .15;
+  }
 }
 
 .themeToggle {

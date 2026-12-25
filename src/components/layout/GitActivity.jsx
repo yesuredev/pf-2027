@@ -6,6 +6,20 @@ const github = `https://github.com/${repo}`;
 const seenKey = "pf-2027:git-activity-seen";
 const dateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
 
+function GitIcon() {
+  return (
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="1.8" transform="rotate(45 12 12)" />
+      <path d="M8.5 3.5 17 12M12 7v10" fill="none" stroke="white" strokeWidth="1.6" />
+      <g fill="white">
+        <circle cx="12" cy="7" r="1.85" />
+        <circle cx="17" cy="12" r="1.85" />
+        <circle cx="12" cy="17" r="1.85" />
+      </g>
+    </svg>
+  );
+}
+
 export default function GitActivity() {
   const [seen, setSeen] = useState(() => {
     try {
@@ -16,10 +30,30 @@ export default function GitActivity() {
   });
   const [commits, setCommits] = useState(null);
   const [failed, setFailed] = useState(false);
+  const panelRef = useRef(null);
+  const closeTimer = useRef(null);
   const feedRef = useRef(null);
   const refreshAt = useRef(0);
 
+  function cancelClose() {
+    clearTimeout(closeTimer.current);
+  }
+
+  function handleLeave(event) {
+    const panel = panelRef.current;
+    if (event.pointerType !== "mouse" || !panel.matches(":popover-open")) return;
+
+    if (event.currentTarget === panel) {
+      panel.hidePopover();
+      return;
+    }
+
+    // 버튼에서 팝오버까지 대각선으로 이동할 시간을 준다.
+    closeTimer.current = setTimeout(() => panelRef.current?.hidePopover(), 200);
+  }
+
   async function loadCommits(event) {
+    cancelClose();
     if (event.newState !== "open") return;
     if (!seen) {
       setSeen(true);
@@ -53,29 +87,25 @@ export default function GitActivity() {
   }
 
   return (
-    <div className={styles.activity}>
+    <div className={styles.activity} onPointerEnter={cancelClose} onPointerLeave={handleLeave}>
       <button type="button" className={styles.trigger} popoverTarget="recent-commits"
         aria-label="JUHANLEE 최근 Git 커밋">
         <span className={styles.name} data-seen={seen || undefined}>JUHANLEE</span>
         <span className={styles.icon} data-cursor-text="View commits" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-            <rect x="3.5" y="3.5" width="17" height="17" rx="1.8" transform="rotate(45 12 12)" />
-            <path d="M8.5 3.5 17 12M12 7v10" fill="none" stroke="white" strokeWidth="1.6" />
-            <g fill="white">
-              <circle cx="12" cy="7" r="1.85" />
-              <circle cx="17" cy="12" r="1.85" />
-              <circle cx="12" cy="17" r="1.85" />
-            </g>
-          </svg>
+          <GitIcon />
         </span>
       </button>
-      <section id="recent-commits" popover="auto" onToggle={loadCommits}
+      <section ref={panelRef} id="recent-commits" popover="auto" onToggle={loadCommits}
+        onPointerLeave={handleLeave}
         className={styles.panel} aria-label="Recent commits">
+        <GitIcon />
+        <div className={styles.heading}>
+          <strong>Recent Commits</strong>
+          <a href={`${github}/commits/main/`} target="_blank" rel="noreferrer">
+            View on GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
         <div ref={feedRef} className={styles.feed}>
-          <div className={styles.heading}>
-            <strong>Recent commits</strong>
-            <a href={`${github}/commits/main/`} target="_blank" rel="noreferrer">View on GitHub ↗</a>
-          </div>
           {failed && <p role="status">최근 커밋을 불러오지 못했어요.</p>}
           {!failed && !commits && <p role="status">Loading…</p>}
           {commits?.length === 0 && <p>아직 커밋이 없어요.</p>}

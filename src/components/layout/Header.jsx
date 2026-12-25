@@ -50,7 +50,7 @@ export default function Header() {
     <header className={styles.header}>
       <div className={styles.logo}>
         <div className={styles.magneticArea} {...homeAreaProps}>
-          <NavLink ref={homeTargetRef} to="/hero" state={{ skipIntro: true }} aria-label="Home">
+          <NavLink ref={homeTargetRef} to="/hero" state={{ skipIntro: true }} aria-label="Home" data-cursor-text="Home">
             <span ref={homeInnerRef} className={styles.homeIcon} />
           </NavLink>
         </div>
@@ -82,6 +82,7 @@ export default function Header() {
           type="button"
           className={styles.menuButton}
           aria-label="메뉴 열기"
+          data-cursor-text="Open menu"
           aria-haspopup="dialog"
           onClick={() => menuRef.current.showModal()}
         >
@@ -93,6 +94,7 @@ export default function Header() {
           type="button"
           className={styles.closeButton}
           aria-label="메뉴 닫기"
+          data-cursor-text="Close menu"
           onClick={closeMenu}
         >
           <MenuIcon />

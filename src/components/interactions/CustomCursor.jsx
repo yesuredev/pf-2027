@@ -11,7 +11,17 @@ export default function CustomCursor() {
 
     function update() {
       frame = null;
-      const target = document.elementFromPoint(x, y)?.closest("[data-cursor-text]");
+      const element = document.elementFromPoint(x, y);
+      // 모달 위에서도 커서가 보이도록 같은 최상위 레이어로 올린다.
+      if (element?.closest("dialog:modal")) {
+        if (!cursor.matches(":popover-open")) {
+          cursor.popover = "manual";
+          cursor.showPopover();
+        }
+      } else if (cursor.hasAttribute("popover")) {
+        cursor.removeAttribute("popover");
+      }
+      const target = element?.closest("[data-cursor-text]");
       const text = target?.dataset.cursorText ?? "";
       if (cursor.textContent !== text) cursor.textContent = text;
       cursor.style.setProperty("--cursor-color", target?.dataset.cursorColor ?? "");
@@ -33,6 +43,7 @@ export default function CustomCursor() {
 
     function hide() {
       cursor.hidden = true;
+      cursor.removeAttribute("popover");
       cancelAnimationFrame(frame);
       frame = null;
     }
@@ -41,6 +52,7 @@ export default function CustomCursor() {
     document.addEventListener("pointerover", move);
     document.addEventListener("pointermove", move);
     document.addEventListener("click", schedule);
+    document.addEventListener("close", schedule, true);
     document.addEventListener("scroll", schedule, true);
     document.documentElement.addEventListener("pointerleave", hide);
     window.addEventListener("blur", hide);
@@ -48,6 +60,7 @@ export default function CustomCursor() {
       document.removeEventListener("pointerover", move);
       document.removeEventListener("pointermove", move);
       document.removeEventListener("click", schedule);
+      document.removeEventListener("close", schedule, true);
       document.removeEventListener("scroll", schedule, true);
       document.documentElement.removeEventListener("pointerleave", hide);
       window.removeEventListener("blur", hide);

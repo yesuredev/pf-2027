@@ -1,6 +1,8 @@
 .activity {
   --git-red: #ff3b30;
   --button-offset: 42px;
+  --name-padding: var(--space-32);
+  --icon-left: calc(var(--header-inset) + 42px + 73px + 2 * var(--name-padding) + 8px);
   padding-right: var(--button-offset);
   justify-self: start;
 }
@@ -28,7 +30,7 @@
 .name {
   position: relative;
   z-index: 1;
-  padding-inline: var(--space-32);
+  padding-inline: var(--name-padding);
 
   &:not([data-seen])::after {
     content: "";
@@ -94,6 +96,10 @@
   }
 }
 
+.activity:has(:popover-open) .trigger .icon {
+  opacity: 0;
+}
+
 @keyframes drop {
   0% { scale: .65; }
   44% { scale: 1.16 .78; }
@@ -108,24 +114,99 @@
 }
 
 .panel {
+  --panel-left: clamp(16px, var(--icon-left), 100vw - 336px);
+  --origin-x: calc(var(--icon-left) - var(--panel-left));
+  --duration: 280ms;
   position: fixed;
-  inset: 42px auto auto min(calc(var(--header-inset) + 212px), 100% - 336px);
+  inset: 8px auto auto var(--panel-left);
   width: min(320px, 100% - 32px);
-  height: min(160px, 100dvh - 56px);
+  height: min(190px, 100dvh - 24px);
   margin: 0;
-  padding: 10px;
+  padding: 18px 10px 10px;
+  border-radius: var(--border-radius-16);
   border: 0;
-  background: var(--color-bg-base);
+  background: transparent;
   color: var(--color-text-base);
   font: 400 12px/16px var(--font-family-base);
+  transition: display var(--duration) allow-discrete, overlay var(--duration) allow-discrete;
+
+  // 배경만 확장해 포인터가 애니메이션보다 빠르게 움직여도 창이 닫히지 않게 한다.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-bg-base-mid);
+    clip-path: inset(0 round 16px);
+    transition: clip-path var(--duration) cubic-bezier(.4, 0, .2, 1), background-color var(--duration);
+  }
+
+  > svg {
+    position: absolute;
+    top: 5px;
+    left: calc(var(--origin-x) + 5px);
+    color: var(--git-red);
+    pointer-events: none;
+    opacity: 0;
+    scale: .6;
+    transition: opacity 110ms, scale 110ms;
+  }
+
+  .heading, .feed {
+    transition: opacity 160ms 160ms;
+  }
+
+  &:popover-open { --duration: 380ms; }
+}
+
+@mixin collapsedPanel {
+  &::before {
+    clip-path: inset(0 calc(100% - var(--origin-x) - 34px) calc(100% - 34px) var(--origin-x) round 17px);
+    background: var(--color-bg-base-light2);
+  }
+
+  .heading, .feed { opacity: 0; }
+}
+
+.panel:not(:popover-open) {
+  @include collapsedPanel;
+  pointer-events: none;
+  > svg { transition: none; }
+  &::before {
+    opacity: 0;
+    transition: clip-path var(--duration) cubic-bezier(.4, 0, .2, 1), opacity 100ms 180ms;
+  }
+  .heading, .feed { transition: opacity 90ms; }
+}
+
+@starting-style {
+  .panel:popover-open {
+    @include collapsedPanel;
+    > svg {
+      opacity: 1;
+      scale: 1;
+    }
+  }
 }
 
 .feed {
-  height: 100%;
+  height: calc(100% - 22px);
+  border-radius: var(--border-radius-16);
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-bg-base-mid) transparent;
+  &::-webkit-scrollbar { width: 9px; }
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-bg-base);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    border-radius: var(--border-radius-circle);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-bg-base) transparent;
+  }
+
   background: var(--color-bg-base-light2);
   padding-inline: 10px;
 
@@ -139,32 +220,41 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  padding-block: 9px;
 }
 
 .heading {
-  position: sticky;
-  top: 0;
-  background: inherit;
-  strong { font-weight: 600; }
+  margin-bottom: var(--space-8);
+  color: var(--color-text-base-middle);
+  font: 500 12px/14px "Fira Mono", monospace;
+
+  strong { font-weight: inherit; }
+  a {
+    display: flex;
+    gap: var(--space-4);
+    &:is(:hover, :focus-visible) { text-decoration: underline; }
+  }
 }
 
 .commit {
-  border-top: 1px solid var(--color-bg-base-mid);
+  padding-block: 9px;
+  & + & { border-top: 1px solid var(--color-bg-base-mid); }
   overflow-wrap: anywhere;
   time { white-space: nowrap; font-size: 11px; }
 }
 
 @media (width < 1024px) {
-  .name { padding-inline: var(--space-16); }
-  .panel { left: clamp(16px, var(--header-inset) + 180px, 100% - 336px); }
+  .activity { --name-padding: var(--space-16); }
 }
 
 @media (width < 480px) {
-  .name { padding-inline: 12px; }
+  .activity { --name-padding: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .activity .panel {
+    &, &::before, > svg, .heading, .feed { transition: none; }
+  }
+
   .activity .trigger {
     .name::after, .icon, .icon::after, .icon svg {
       transition: none;

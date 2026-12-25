@@ -10,34 +10,45 @@ import GetInTouch from "./components/common/GetInTouch.jsx";
 import CustomCursor from "./components/interactions/CustomCursor.jsx";
 import ScrollIndicator from "./components/interactions/ScrollIndicator.jsx";
 import Header from "./components/layout/Header.jsx";
+import Footer from "./components/layout/Footer.jsx";
 
-function Layout() {
-  useSmoothScroll();
+// 다음 페이지가 레이아웃을 측정하기 전에 스크롤 위치부터 맞춘다.
+function RouteScrollReset() {
   const { key, hash } = useLocation();
   const navigationType = useNavigationType();
 
   useLayoutEffect(() => {
     if (navigationType !== "POP" && !hash) {
+      if (document.activeElement?.closest("footer")) {
+        document.querySelector("header a")?.focus({ preventScroll: true });
+      }
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
   }, [key, hash, navigationType]);
 
+  return null;
+}
+
+function Layout() {
+  useSmoothScroll();
   const designSystem = useMatch("/designsystem");
   const showroom = useMatch("/showroom");
   return (
     <>
+      <RouteScrollReset />
       <Header />
       <CustomCursor />
       {!showroom && !designSystem && <ScrollIndicator />}
       <Outlet />
       <GetInTouch />
+      <Footer />
     </>
   );
 }
 
 function App() {
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <BrowserRouter basename={import.meta.env.BASE_URL} useTransitions={false}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Hero />} />

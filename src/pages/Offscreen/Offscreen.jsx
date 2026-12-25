@@ -52,11 +52,11 @@ export function Offscreen({ page, children }) {
         </nav>
       </div>
       {children}
-      <footer className={s.next}>
+      <nav className={s.next} aria-label="Next up">
         <Link to={`/offscreen/${next.toLowerCase()}`}>
           <small>Next up</small> {next} <span aria-hidden="true">↗</span>
         </Link>
-      </footer>
+      </nav>
     </main>
   );
 }

@@ -13,6 +13,16 @@
   color: var(--color-bg-base-reverse);
   font: 400 14px/18px var(--font-family-base);
 
+  transition: translate 280ms cubic-bezier(.22, 1, .36, 1);
+
+  &[data-hidden]:not(:has(dialog[open], :popover-open)) {
+    translate: 0 -100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
   a {
     color: inherit;
     text-decoration: none;

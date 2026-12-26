@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
+import useHeaderVisibility from "../../hooks/useHeaderVisibility.js";
 import useMagnetic from "../../hooks/useMagnetic.js";
 import GitActivity from "./GitActivity.jsx";
 import styles from "./Header.module.scss";
@@ -25,6 +26,7 @@ function MenuIcon() {
 }
 
 export default function Header() {
+  const headerRef = useHeaderVisibility();
   const {
     targetRef: homeTargetRef,
     innerRef: homeInnerRef,
@@ -47,7 +49,7 @@ export default function Header() {
   }
 
   return (
-    <header className={styles.header}>
+    <header ref={headerRef} className={styles.header}>
       <div className={styles.logo}>
         <div className={styles.magneticArea} {...homeAreaProps}>
           <NavLink ref={homeTargetRef} to="/hero" state={{ skipIntro: true }} aria-label="Home" data-cursor-text="Home">

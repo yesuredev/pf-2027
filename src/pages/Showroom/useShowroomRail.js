@@ -74,6 +74,7 @@ export default function useShowroomRail(count) {
               window.scrollTo({ top: distance * index / (count - 1), behavior: "instant" });
               // 브라우저가 픽셀 단위로 보정한 위치를 기준으로 다음 스크롤을 시작한다.
               previous = readPosition(distance);
+              window.dispatchEvent(new Event("showroom:snap"));
             }
           }
           timer = setTimeout(() => container.removeAttribute("data-moving"), 300);

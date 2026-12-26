@@ -26,7 +26,7 @@ export default function Footer() {
           <MagneticLink to="/hero" state={{ skipIntro: true }}>Home</MagneticLink>
           <MagneticLink to="/showroom">Showroom</MagneticLink>
           <MagneticLink to="/designsystem">Designsystem</MagneticLink>
-          <MagneticLink to="/offscreen/squash">Offscreen</MagneticLink>
+          <MagneticLink to="/offscreen/vinyl">Offscreen</MagneticLink>
         </nav>
         <div className={styles.contact}>
           seoul, korea.

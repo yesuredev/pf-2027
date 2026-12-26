@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import s from "./Offscreen.module.scss";
 
-const pages = ["Squash", "Vinyl", "Watercolor"];
+const pages = ["Vinyl", "Squash", "Watercolor"];
 const records = [
   {
     title: "The Volunteers",

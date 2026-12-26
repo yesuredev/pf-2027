@@ -61,7 +61,7 @@ export default function Header() {
       <nav aria-label="Main navigation">
         <NavLink to="/showroom">Showroom</NavLink>
         <NavLink to="/designsystem">Designsystem</NavLink>
-        <NavLink to="/offscreen/squash">Offscreen</NavLink>
+        <NavLink to="/offscreen/vinyl">Offscreen</NavLink>
         <div className={styles.magneticArea} {...themeAreaProps}>
           <button
             ref={themeTargetRef}
@@ -121,7 +121,7 @@ export default function Header() {
             <li>
               <MagneticMenuItem>Offscreen</MagneticMenuItem>
               <ul>
-                <li><MagneticMenuItem><NavLink to="/offscreen/watercolor" onClick={closeMenu}>Watercolor</NavLink></MagneticMenuItem></li>
+                <li><MagneticMenuItem><NavLink to="/offscreen/vinyl" onClick={closeMenu}>Vinyl Record</NavLink></MagneticMenuItem></li>
                 <li>
                   <MagneticMenuItem>
                     <NavLink to="/offscreen/squash" onClick={closeMenu}>
@@ -129,7 +129,7 @@ export default function Header() {
                     </NavLink>
                   </MagneticMenuItem>
                 </li>
-                <li><MagneticMenuItem><NavLink to="/offscreen/vinyl" onClick={closeMenu}>Vinyl Record</NavLink></MagneticMenuItem></li>
+                <li><MagneticMenuItem><NavLink to="/offscreen/watercolor" onClick={closeMenu}>Watercolor</NavLink></MagneticMenuItem></li>
               </ul>
             </li>
           </ul>

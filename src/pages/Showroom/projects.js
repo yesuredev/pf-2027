@@ -1,3 +1,5 @@
+import saeropharmThumbnail from "../../assets/images/showroom/saeropharm.jpg";
+
 const galaxy = {
   subtitle: "AI is Here",
   platform: "Web(mobile)",
@@ -49,11 +51,12 @@ export default [
   },
   {
     slug: "saeropharm",
+    thumbnail: saeropharmThumbnail,
     label: "Saero pharm",
     title: "ildong",
     subtitle: "Saeropharm",
     caption: "Saeropharm.com maintenance",
     year: "2026",
-    node: "20480-99710",
+    figmaUrl: "https://www.figma.com/design/XI8ZFzeOBUMBDBM2YecEEf/ildong?node-id=73-5955&sublayer-id=I73-5955%3B73-5929&t=Vh6sX3V5CY1vUC0C-1",
   },
 ];

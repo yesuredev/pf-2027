@@ -14,14 +14,14 @@ export default [
     ...galaxy,
     slug: "fold7",
     title: "Galaxy Z Fold7",
-    node: "20361-98819",
+    figmaUrl: "https://www.figma.com/design/mLPwzjaY0fciv7wJqodGqt/Galaxy-Z-Fold7?node-id=0-1&t=aZOTRB3JihlysBQU-1",
   },
   {
     ...galaxy,
     slug: "s25-edge",
     title: "Galaxy S25 edge",
     contribution: "60%",
-    node: "20361-98987",
+    figmaUrl: "https://www.figma.com/design/MVMhTi67UhpOt3GBkXjEyJ/Galaxy-S25-edge?node-id=0-1&t=U8sB3kB9tZZBfmiI-1",
   },
   {
     ...galaxy,
@@ -29,7 +29,7 @@ export default [
     title: "Galaxy Ring",
     contribution: "80%",
     date: "2024",
-    node: "20374-3226",
+    figmaUrl: "https://www.figma.com/design/mzjl9T4Oe8YqjD9Vld51Ks/Galaxy-Ring?node-id=0-1&t=9NvsbkBlyKdTZVbm-1",
   },
   {
     ...ahnlab,

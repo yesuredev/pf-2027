@@ -36,7 +36,7 @@ function Project({ project, onFocus }) {
           <div className={styles.image}>
             <img src={new URL(`../../assets/images/showroom/${slug}.png`, import.meta.url).href}
               loading="lazy" alt={project.label || title} />
-            <Button className={styles.figmaButton} href={`https://www.figma.com/design/MhdjKP05wgVmWAHIaJA4hU/SEXY-YAMA?node-id=${node}`}
+            <Button className={styles.figmaButton} href={project.figmaUrl ?? `https://www.figma.com/design/MhdjKP05wgVmWAHIaJA4hU/SEXY-YAMA?node-id=${node}`}
               target="_blank" rel="noopener noreferrer" aria-label={`${project.label || title} – Open in Figma`}>
               <span className={styles.figmaLabel}>
                 Open in <img src={figma} alt="Figma" /><img src={arrow} alt="" />

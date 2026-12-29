@@ -10,6 +10,7 @@ import styles from "./Showroom.module.scss";
 function Project({ project, onFocus }) {
   const {
     slug, title, subtitle, caption, node, date = "2025", year = date,
+    videoName = slug, playbackRate = 1,
     contribution = "50%", platform = "Web",
     role = "UI Structure · Responsive · Publishing · Front-end",
   } = project;
@@ -21,7 +22,10 @@ function Project({ project, onFocus }) {
           <h2>{title}<br />{subtitle}</h2>
           <div className={styles.preview}>
             <video
-              src={new URL(`../../assets/videos/showroom/${slug}.mp4`, import.meta.url).href}
+              src={new URL(`../../assets/videos/showroom/${videoName}.mp4`, import.meta.url).href}
+              onLoadedMetadata={({ currentTarget }) => {
+                currentTarget.playbackRate = playbackRate;
+              }}
               preload="none"
               muted
               loop

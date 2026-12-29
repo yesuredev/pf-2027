@@ -51,6 +51,8 @@ export default [
   },
   {
     slug: "saeropharm",
+    videoName: "saeropharm-square",
+    playbackRate: 2,
     thumbnail: saeropharmThumbnail,
     label: "Saero pharm",
     title: "ildong",

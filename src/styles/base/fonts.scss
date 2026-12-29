@@ -8,7 +8,8 @@
   }
 }
 
-@each $name, $weight in (Hairline: 100, Light: 300, Regular: 400, Semibold: 600, Extrabold: 800) {
+// Map bold requests, including browser heading defaults, to the static 600 face.
+@each $name, $weight in (Hairline: 100, Light: 300, Regular: 400, Semibold: 600 900) {
   $italic: "#{$name}Italic";
   @if $name == Regular {
     $italic: "Italic";

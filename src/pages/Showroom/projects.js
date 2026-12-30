@@ -1,3 +1,4 @@
+import eppThumbnail from "../../assets/images/showroom/epp-v2.jpg";
 import saeropharmThumbnail from "../../assets/images/showroom/saeropharm.jpg";
 
 const galaxy = {
@@ -36,6 +37,7 @@ export default [
   {
     ...ahnlab,
     slug: "epp",
+    thumbnail: eppThumbnail,
     label: "Ahnlab EPP | CPP",
     subtitle: "Endpoint PLUS",
     caption: "Ahnlab EPP/CPP maintenance",
@@ -44,10 +46,12 @@ export default [
   {
     ...ahnlab,
     slug: "ahnlab",
+    videoName: "ahnlab-scroll-v3",
+    playbackRate: 2,
     label: "Ahnlab.com",
     subtitle: ".com",
     caption: "Ahnlab.com renewal /maintenance",
-    node: "20374-3291",
+    figmaUrl: "https://www.figma.com/design/qWSNXCMp47SBIlRcMAOWxq/Ahnlab.com?node-id=0-1&t=Z5xoGwNsOAQPPiHG-1",
   },
   {
     slug: "saeropharm",

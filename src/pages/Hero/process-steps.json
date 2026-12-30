@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Discovery",
+    "description": "We learn your business, your audience and what success looks like, before a single pixel.",
+    "indent": 0
+  },
+  {
+    "title": "Strategy",
+    "description": "Positioning, structure and the few messages the site has to land.",
+    "indent": 20
+  },
+  {
+    "title": "Design",
+    "description": "Layouts, type and motion, shown on real content from the first round.",
+    "indent": 100
+  },
+  {
+    "title": "Development",
+    "description": "A fast, accessible build you can edit yourself, with no lock-in.",
+    "indent": 260
+  },
+  {
+    "title": "Launch",
+    "description": "Testing on every screen, analytics in place and a calm release day.",
+    "indent": 540
+  },
+  {
+    "title": "Growth",
+    "description": "We watch the numbers and keep improving what matters.",
+    "indent": 810
+  }
+]

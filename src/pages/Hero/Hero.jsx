@@ -6,6 +6,7 @@ import filmDust from "../../assets/videos/hero/hero-film-dust.mp4";
 import heroBackground from "../../assets/images/hero/hero-sec01-bg.png";
 import styles from "./Hero.module.scss";
 import projects from "./featured-works.json";
+import steps from "./process-steps.json";
 
 function imageUrl(filename) {
   return new URL(`../../assets/images/hero/${filename}`, import.meta.url).href;
@@ -27,6 +28,68 @@ function observeScroll(readPosition, render) {
     window.removeEventListener("scroll", syncPosition);
     window.removeEventListener("resize", syncPosition);
   };
+}
+
+function ProcessSteps() {
+  const sectionRef = useRef(null);
+  const [active, setActive] = useState(0);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const stage = section.firstElementChild;
+    const rows = section.querySelectorAll("li");
+    const last = steps.length - 1;
+    let previous = -1;
+
+    function readPosition() {
+      const { top, height } = section.getBoundingClientRect();
+      const travel = Math.max(1, height - stage.offsetHeight);
+      return Math.min(1, Math.max(0, -top / travel)) * last;
+    }
+
+    return observeScroll(readPosition, (position) => {
+      if (position === previous) return;
+      if (Math.round(position) !== Math.round(previous)) {
+        setActive(Math.round(position));
+      }
+      previous = position;
+      section.style.setProperty("--progress", String(position / last));
+
+      // 각 단계가 바로 앞 단계의 자리로 이동하고, 지나간 단계는 왼쪽에 정렬된다.
+      rows.forEach((row, index) => {
+        const distance = Math.max(0, index - position);
+        const from = Math.floor(distance);
+        const start = steps[from].indent;
+        const end = steps[Math.min(from + 1, last)].indent;
+        row.style.setProperty("--indent", String(start + (end - start) * (distance - from)));
+      });
+    });
+  }, []);
+
+  return (
+    <section className={styles.steps} ref={sectionRef}>
+      <div className={styles.stepsStage}>
+        <div className={styles.stepsLayout}>
+          <div className={styles.stepsInfo}>
+            <div className={styles.stepsTrack} aria-hidden="true" />
+            <h2>How it works</h2>
+            <div className={styles.stepsCopy}>
+              {steps.map(({ title, description }, index) => (
+                <p key={title} aria-hidden={index !== active}>{description}</p>
+              ))}
+            </div>
+          </div>
+          <ol>
+            {steps.map(({ title }, index) => (
+              <li key={title} aria-current={index === active ? "step" : undefined}>
+                <span>{title}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default function Hero() {
@@ -606,6 +669,8 @@ export default function Hero() {
         </div>
       </section>
       {/* Section 04 */}
+
+      <ProcessSteps />
 
       {/* Section 05 */}
       <section className={styles.projects}>

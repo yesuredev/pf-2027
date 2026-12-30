@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import useMovingDot from "../../hooks/useMovingDot.js";
 import Cases from "./Cases.jsx";
+// import HowtiworksBak from "./howtiworks-bak.jsx";
 import filmDust from "../../assets/videos/hero/hero-film-dust.mp4";
 import heroBackground from "../../assets/images/hero/hero-sec01-bg.png";
 import styles from "./Hero.module.scss";
@@ -72,10 +73,16 @@ function ProcessSteps() {
         <div className={styles.stepsLayout}>
           <div className={styles.stepsInfo}>
             <div className={styles.stepsTrack} aria-hidden="true" />
-            <h2>How it works</h2>
+            <h2>
+              <span data-dot-target="" className={styles.marker} aria-hidden="true" />
+              How it works
+            </h2>
             <div className={styles.stepsCopy}>
-              {steps.map(({ title, description }, index) => (
-                <p key={title} aria-hidden={index !== active}>{description}</p>
+              {steps.map(({ title, description, descriptionKo }, index) => (
+                <p key={title} aria-hidden={index !== active}>
+                  {description}
+                  <span lang="ko">{descriptionKo}</span>
+                </p>
               ))}
             </div>
           </div>
@@ -629,48 +636,9 @@ export default function Hero() {
       {/* Section 03 */}
 
       {/* Section 04 */}
-      <section className={styles.process}>
-        <div className={styles.processStage}>
-          <h2>
-            <span data-dot-target="" className={styles.marker} aria-hidden="true" />
-            How it works
-          </h2>
-          <ol>
-            <li>
-              <h4>Send Brief</h4>
-              <span aria-hidden="true">✍️</span>
-              <p>
-                Send us a complete brief along with documents & requirements to
-                estimate the project & get started.
-              </p>
-            </li>
-            <li>
-              <h4>Stay in touch</h4>
-              <p>
-                Review preliminary results and leave your feedback for us to
-                continue or make corrections.
-              </p>
-            </li>
-            <li>
-              <h4>Approve</h4>
-              <p>
-                Approve the draft version of the services you like and want us
-                to deliver.
-              </p>
-            </li>
-            <li>
-              <h4>Get results</h4>
-              <p>
-                Receive the perfect quality of your services on time & leave us
-                a review if you like.
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
-      {/* Section 04 */}
-
+      {/* <HowtiworksBak /> */}
       <ProcessSteps />
+      {/* Section 04 */}
 
       {/* Section 05 */}
       <section className={styles.projects}>

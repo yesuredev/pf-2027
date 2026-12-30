@@ -2,31 +2,37 @@
   {
     "title": "Discovery",
     "description": "We learn your business, your audience and what success looks like, before a single pixel.",
+    "descriptionKo": "단 하나의 픽셀을 그리기 전부터 비즈니스와 사용자, 그리고 성공의 기준을 파악합니다.",
     "indent": 0
   },
   {
     "title": "Strategy",
     "description": "Positioning, structure and the few messages the site has to land.",
+    "descriptionKo": "브랜드의 포지셔닝과 사이트 구조를 설계하고, 반드시 전달해야 할 핵심 메시지를 정의합니다.",
     "indent": 20
   },
   {
     "title": "Design",
     "description": "Layouts, type and motion, shown on real content from the first round.",
+    "descriptionKo": "첫 시안부터 실제 콘텐츠를 기반으로 레이아웃, 타이포그래피, 모션을 구체화합니다.",
     "indent": 100
   },
   {
     "title": "Development",
     "description": "A fast, accessible build you can edit yourself, with no lock-in.",
+    "descriptionKo": "빠르고 접근성이 뛰어나며, 특정 기술이나 업체에 종속되지 않고 직접 수정할 수 있는 웹사이트를 구현합니다.",
     "indent": 260
   },
   {
     "title": "Launch",
     "description": "Testing on every screen, analytics in place and a calm release day.",
+    "descriptionKo": "다양한 화면 환경에서 테스트하고 분석 도구를 구축하여 안정적인 출시를 준비합니다.",
     "indent": 540
   },
   {
     "title": "Growth",
     "description": "We watch the numbers and keep improving what matters.",
+    "descriptionKo": "데이터를 모니터링하고 중요한 부분을 지속적으로 개선합니다.",
     "indent": 810
   }
 ]

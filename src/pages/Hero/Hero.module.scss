@@ -135,7 +135,6 @@
 }
 
 .rolesStage h2,
-.processStage h2,
 .projects h2 {
   position: relative;
   width: fit-content;
@@ -217,91 +216,6 @@
   }
 }
 
-.process {
-  --u: min(0.0625vw, 100svh / 900, 1px);
-  --inset: calc(202 * var(--u));
-  background: var(--color-bg-showroom-base);
-  color: var(--color-text-base);
-  font-family: "SUIT", sans-serif;
-}
-
-.processStage {
-  width: calc(1600 * var(--u));
-  height: 100svh;
-  margin-inline: auto;
-  padding-top: calc(50svh - 220 * var(--u));
-  overflow: clip;
-
-  ol {
-    display: flex;
-    gap: calc(42 * var(--u));
-    padding: calc(67 * var(--u)) var(--inset) calc(50 * var(--u));
-    overflow-x: auto;
-    list-style: none;
-  }
-
-  li {
-    position: relative;
-    flex: none;
-    width: calc(380 * var(--u));
-    min-height: calc(210 * var(--u));
-    padding: calc(46 * var(--u)) calc(52 * var(--u));
-    border-radius: calc(30 * var(--u));
-    background: var(--color-bg-showroom-card);
-    color: var(--color-text-showroom-card-title);
-    box-shadow: calc(3 * var(--u)) calc(4 * var(--u)) calc(30 * var(--u))
-      color-mix(in srgb, currentColor 5%, transparent);
-  }
-
-  h4 {
-    font-size: calc(24 * var(--u));
-    line-height: 1.25;
-    font-weight: 600;
-  }
-
-  li > span {
-    position: absolute;
-    top: calc(41 * var(--u));
-    right: calc(41 * var(--u));
-    font-size: calc(50 * var(--u));
-    line-height: 1;
-  }
-
-  p {
-    margin-top: calc(15 * var(--u));
-    font: 600 calc(14 * var(--u)) / calc(23 * var(--u)) var(--font-family-base);
-    color: var(--color-text-base-middle);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  .process {
-    height: 200svh;
-    view-timeline: --process block;
-  }
-
-  .processStage {
-    position: sticky;
-    top: 0;
-
-    ol {
-      width: max-content;
-      overflow: visible;
-      animation-name: scrollSteps;
-      animation-duration: auto;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: --process;
-      animation-range: contain 0% contain 100%;
-    }
-  }
-}
-
-@keyframes scrollSteps {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(1600 * var(--u) - 100%)); }
-}
-
 .steps {
   --u: min(0.0625vw, 100svh / 900, 1px);
   --indent-unit: var(--u);
@@ -365,8 +279,14 @@
   width: calc(600 * var(--u));
 
   h2 {
+    position: relative;
     margin-block: calc(56 * var(--u)) calc(16 * var(--u));
     font: 600 max(20px, 32 * var(--u)) / 1.1875 var(--font-family-base);
+
+    .marker {
+      width: 0.5em;
+      left: -0.625em;
+    }
   }
 }
 
@@ -389,6 +309,13 @@
   display: grid;
   font: 400 max(14px, 16 * var(--u)) / 1.375 var(--font-family-base);
 
+  [lang="ko"] {
+    display: block;
+    margin-top: var(--space-8);
+    font: 400 14px / 17px "SUIT", sans-serif;
+    word-break: keep-all;
+  }
+
   p {
     grid-area: 1 / 1;
     transition: opacity 180ms ease, translate 180ms ease;
@@ -401,7 +328,9 @@
   }
 }
 
-@media (width >= 768px) and (height < 450px) {
+@media (768px <= width < 1024px) {
+  .stepsLayout { --indent-unit: calc(0.65 * var(--u)); }
+
   .stepsInfo {
     top: 0;
 
@@ -409,7 +338,7 @@
   }
 }
 
-@media (width < 768px) {
+@media (width < 480px), (width < 768px) and (height >= 520px) {
   .stepsLayout {
     container-type: inline-size;
     width: 100%;
@@ -418,7 +347,7 @@
     ol {
       --indent-unit: min(0.054cqi, 0.02svh);
       padding: 0;
-      font-size: min(12cqi, 7svh, 52px);
+      font-size: min(12cqi, 6svh, 52px);
       line-height: 1.35;
     }
   }
@@ -429,6 +358,34 @@
     margin-bottom: min(5svh, 40px);
 
     h2 { margin-block: var(--space-16) var(--space-8); }
+  }
+}
+
+@media (width >= 480px) and (height < 520px) {
+  .stepsLayout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-24);
+    width: min(100%, 1080px);
+    padding: 50px var(--space-24) 0 84px;
+    container-type: inline-size;
+
+    ol {
+      --indent-unit: min(0.02cqi, 0.03svh);
+      grid-area: 1 / 1;
+      padding: 0;
+      font-size: min(5.8cqi, 10svh);
+    }
+  }
+
+  .stepsInfo {
+    position: static;
+    grid-area: 1 / 2;
+    width: auto;
+    margin: 0;
+
+    h2 { margin-block: var(--space-8) var(--space-4); }
   }
 }
 

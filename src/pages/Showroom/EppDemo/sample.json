@@ -1,0 +1,26 @@
+{
+  "hourly": [24, 29, 23, 18, 31, 53, 41, 36, 58, 85, 68, 45, 51, 42, 66, 101, 82, 64, 45, 55, 72, 56, 39, 52],
+  "statuses": [
+    { "name": "Blocked", "weight": 63 },
+    { "name": "Quarantined", "weight": 26 },
+    { "name": "In review", "weight": 11 }
+  ],
+  "asec": {
+    "url": "https://asec.ahnlab.com/ko/33911/",
+    "period": "Apr 25 – May 1, 2022",
+    "threats": [
+      { "name": "Infostealer", "weight": 70.3 },
+      { "name": "RAT", "weight": 18.8 },
+      { "name": "Ransomware", "weight": 7.9 },
+      { "name": "Downloader", "weight": 2.5 },
+      { "name": "Coin miner", "weight": 0.5 }
+    ]
+  },
+  "groups": [
+    { "name": "Engineering", "code": "ENG", "weight": 34 },
+    { "name": "Operations", "code": "OPS", "weight": 26 },
+    { "name": "Marketing", "code": "MKT", "weight": 19 },
+    { "name": "Finance", "code": "FIN", "weight": 13 },
+    { "name": "Sales", "code": "SLS", "weight": 8 }
+  ]
+}

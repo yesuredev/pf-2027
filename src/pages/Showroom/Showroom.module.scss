@@ -364,3 +364,24 @@
     .role { margin: 0; }
   }
 }
+
+.overview h3:has(.demoButton) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.demoButton {
+  --cta-font: 600 max(12px, 0.58em)/1.15 var(--font-family-base);
+  --cta-color: var(--color-text-base-reverse);
+  --cta-padding: 0.5em 1em;
+  --color-cta-fill: var(--color-bg-prmy-lime);
+  --color-cta-label: var(--color-text-showroom-card-title);
+  --color-cta-border: transparent;
+  letter-spacing: normal;
+
+  a {
+    background: var(--color-bg-base-reverse);
+    border-color: transparent;
+  }
+}

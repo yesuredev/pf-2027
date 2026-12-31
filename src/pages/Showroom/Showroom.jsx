@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useHref } from "react-router-dom";
 import useShowroomRail from "./useShowroomRail";
 import Button from "../../components/common/Button";
 import ScrollIndicator from "../../components/interactions/ScrollIndicator";
@@ -8,6 +9,7 @@ import projects from "./projects";
 import styles from "./Showroom.module.scss";
 
 function Project({ project, onFocus }) {
+  const demoHref = useHref("/showroom/epp");
   const {
     slug, title, subtitle, caption, node, date = "2025", year = date,
     videoName = slug, playbackRate = 1,
@@ -50,7 +52,15 @@ function Project({ project, onFocus }) {
         </div>
       </div>
       <div className={styles.overview}>
-        <h3>Overview</h3>
+        <h3>
+          Overview
+          {slug === "epp" && (
+            <Button className={styles.demoButton} href={demoHref} target="_blank"
+              rel="noopener noreferrer" aria-label="Live Demo (opens in a new tab)">
+              Live Demo <span aria-hidden="true">↗</span>
+            </Button>
+          )}
+        </h3>
         <dl><dt>Date</dt><dd>{date}</dd></dl>
         <dl><dt>Contribution</dt><dd>{contribution}</dd></dl>
         <dl><dt>Platform</dt><dd>{platform}</dd></dl>

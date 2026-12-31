@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import useMagnetic from "../../hooks/useMagnetic.js";
 import styles from "./GetInTouch.module.scss";
 
@@ -13,8 +14,8 @@ export default function GetInTouch() {
 
   return (
     <section className={styles.contact} {...areaProps}>
-      <a
-        href="mailto:sheer@kakao.com"
+      <Link
+        to="/get-in-touch"
         data-cursor-text="Email Me"
         className={styles.bubble}
         ref={targetRef}
@@ -22,7 +23,7 @@ export default function GetInTouch() {
         onPointerLeave={setFillOrigin}
       >
         <h2 ref={innerRef}>Get in touch</h2>
-      </a>
+      </Link>
     </section>
   );
 }

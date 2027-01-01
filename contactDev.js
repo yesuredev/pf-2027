@@ -1,3 +1,4 @@
+import { Buffer } from "node:buffer";
 import { readFile } from "node:fs/promises";
 import { parseEnv } from "node:util";
 import { sendContact } from "./functions/contact.js";
@@ -29,7 +30,7 @@ export default function contactDev() {
             from: "Portfolio <onboarding@resend.dev>",
             reserve: () => true,
           });
-          res.writeHead(status).end();
+          res.writeHead(status, { "Content-Type": "application/json" }).end(JSON.stringify({ sent: status === 200 }));
         } catch (error) {
           res.writeHead(error instanceof SyntaxError ? 400 : 503).end();
         }

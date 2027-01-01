@@ -1,14 +1,19 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Button from "../../components/common/Button.jsx";
 import styles from "./Contact.module.scss";
 
-const recipient = "sheer@kakao.com";
-const services = [
-  ["Web Design", "UI/UX", "Web Animation", "Application Design"],
-  ["Site from scratch", "HTML/CSS coding", "Front-end Development"],
-  ["Other"],
-];
-const budgets = ["5-10", "10-50", "50-100", "100-500", "500-1K", "1K+"];
+import { services, budgets, maxFiles, maxBytes, maxName, maxProject, accept, validFilename } from "../../../functions/contactConfig.js";
+
+const endpoint = import.meta.env.DEV ? "/api/contact" : "https://asia-northeast3-pf-2027.cloudfunctions.net/contact";
+
+async function encodeFile(file) {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 32768) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
+  }
+  return { filename: file.name, content: btoa(binary) };
+}
 
 function Option({ children, ...props }) {
   return (
@@ -24,7 +29,7 @@ function validate(form) {
   const { userName, email, budget } = form.elements;
   const errors = {};
   if (!userName.value.trim()) errors.userName = "Please fill your name";
-  if (!email.validity.valid) errors.email = "Please enter a valid email";
+  if (!email.validity.valid || !email.value.split("@")[1]?.includes(".")) errors.email = "Please enter a valid email";
   if (!budget.value) errors.budget = "Please select a budget";
   return errors;
 }
@@ -35,6 +40,7 @@ function Field({ name, type = "text", placeholder, error }) {
       <input
         name={name}
         type={type}
+        maxLength={type === "email" ? 254 : maxName}
         autoComplete={type === "email" ? "email" : "name"}
         required
         placeholder={placeholder}
@@ -51,7 +57,18 @@ export default function Contact() {
   const [errors, setErrors] = useState(null);
   const [files, setFiles] = useState([]);
   const [notice, setNotice] = useState("");
-  const canShare = files.length > 0 && navigator.share && navigator.canShare?.({ files });
+  const [sending, setSending] = useState(false);
+  const fileError = files.length > maxFiles || files.reduce((sum, f) => sum + f.size, 0) > maxBytes
+    ? "Remove files to stay within 5 files and 10 MB total."
+    : files.some(f => !validFilename(f.name) || !f.size)
+      ? "Remove empty or unsupported files. Use PDF, JPG, PNG or WebP."
+      : "";
+  const requestId = useRef(null);
+
+  function changed() {
+    requestId.current = null;
+    setNotice("");
+  }
 
   async function submit(event) {
     event.preventDefault();
@@ -64,40 +81,50 @@ export default function Contact() {
       return;
     }
 
+    if (sending || fileError) return;
     const data = new FormData(form);
-    const name = data.get("userName").trim();
-    const title = `Project request from ${name}`;
-    const text = [
-      `Name: ${name}`,
-      `Email: ${data.get("email")}`,
-      `I need: ${data.getAll("service").join(", ") || "—"}`,
-      `Budget (USD): ${data.get("budget")}`,
-      "",
-      data.get("project").trim(),
-    ].join("\r\n");
-
-    // mailto는 파일을 전달하지 못하므로 지원 기기에서는 공유 시트를 사용한다.
-    if (canShare) {
-      try {
-        await navigator.share({ title, text: `To: ${recipient}\r\n${text}`, files });
-        return;
-      } catch (error) {
-        if (error.name === "AbortError") return;
-      }
+    setSending(true);
+    setNotice("");
+    try {
+      requestId.current ??= crypto.randomUUID();
+      const payload = {
+        requestId: requestId.current,
+        name: data.get("userName").trim(),
+        email: data.get("email").trim(),
+        services: data.getAll("service"),
+        budget: data.get("budget"),
+        project: data.get("project").trim(),
+        files: await Promise.all(files.map(encodeFile)),
+      };
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(35000),
+      });
+      if (response.status === 429) return setNotice("Please wait a minute and try again.");
+      if (response.status === 400) return setNotice("Please check your details and attachment formats.");
+      if (response.status !== 200 || response.headers.get("content-type")?.includes("text/html")) throw new Error();
+      form.reset();
+      setFiles([]);
+      setErrors(null);
+      requestId.current = null;
+      setNotice("Thank you! Your request has been sent.");
+    } catch {
+      setNotice("Couldn’t confirm delivery. Try again or email sheer@kakao.com.");
+    } finally {
+      setSending(false);
     }
-
-    setNotice(`Finish sending in your email app${files.length ? " and attach your files there" : ""}. If it didn’t open, email ${recipient}.`);
-    window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text)}`;
   }
 
   return (
     <main className={styles.contact} data-page="contact">
       <form noValidate onSubmit={submit} onChange={(event) => {
         if (errors) setErrors(validate(event.currentTarget));
-        setNotice("");
+        changed();
       }}>
         <h1>Get in touch</h1>
-        <fieldset>
+        <fieldset disabled={sending}>
           <legend>I need</legend>
           <div className={styles.services}>
             {services.map((row) => (
@@ -107,19 +134,19 @@ export default function Contact() {
             ))}
           </div>
         </fieldset>
-        <fieldset>
+        <fieldset disabled={sending}>
           <legend>Info</legend>
           <div className={styles.info}>
             <Field name="userName" placeholder="Your name" error={errors?.userName} />
             <Field name="email" type="email" placeholder="Your email" error={errors?.email} />
-            <textarea name="project" rows={1} placeholder="About your project" aria-label="About your project" />
+            <textarea maxLength={maxProject} name="project" rows={1} placeholder="About your project" aria-label="About your project" />
           </div>
           <div className={styles.attachments}>
             <label className={styles.attach}>
-              <input type="file" multiple onChange={(event) => {
+              <input type="file" accept={accept} multiple onChange={(event) => {
                 const selected = Array.from(event.target.files);
-                setFiles((current) => [...current, ...selected]);
                 event.target.value = "";
+                setFiles([...files, ...selected]);
               }} />
               Add attachment
             </label>
@@ -127,17 +154,15 @@ export default function Contact() {
               <button type="button" key={index} aria-label={`Remove ${file.name}`}
                 onClick={() => {
                   setFiles(files.filter((item) => item !== file));
-                  setNotice("");
+                  changed();
                 }}>
                 {file.name} ×
               </button>
             ))}
-            {files.length > 0 && (
-              <p>{canShare ? `Choose your email app and send to ${recipient}.` : "Attach the selected files manually in your email app."}</p>
-            )}
+            {files.length > 0 && <p role="status">{fileError || "PDF, JPG, PNG or WebP · 5 files, 10 MB total"}</p>}
           </div>
         </fieldset>
-        <fieldset>
+        <fieldset disabled={sending}>
           <legend>Budget (USD)</legend>
           <div className={styles.budgets}>
             {budgets.map((budget) => (
@@ -150,7 +175,7 @@ export default function Contact() {
           {errors?.budget && <p className={styles.error} id="budget-error">{errors.budget}</p>}
         </fieldset>
         <div className={styles.submit}>
-          <Button type="submit" magnetic={false} className={styles.send}>Send request</Button>
+          <Button disabled={sending || !!fileError} type="submit" magnetic={false} className={styles.send}>{sending ? "Sending…" : "Send request"}</Button>
           {notice && <p role="status">{notice}</p>}
         </div>
       </form>

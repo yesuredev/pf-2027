@@ -33,7 +33,7 @@ export const contact = onRequest({
   if (req.rawBody.length > 15 * 1024 * 1024) return res.sendStatus(413);
   try {
     const status = await sendContact(req.body, { apiKey: key.value(), from: sender.value(), reserve });
-    res.sendStatus(status);
+    res.status(status).json({ sent: status === 200 });
   } catch {
     res.sendStatus(503);
   }

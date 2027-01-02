@@ -2,7 +2,7 @@
   "functions": {
     "source": "functions",
     "codebase": "contact",
-    "runtime": "nodejs22",
+    "runtime": "nodejs24",
     "ignore": ["node_modules", ".yarn", ".env*", ".secret*", "*.log", "**/*.test.js"]
   }
 }

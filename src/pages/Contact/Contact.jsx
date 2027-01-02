@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import useMagnetic from "../../hooks/useMagnetic.js";
 import Button from "../../components/common/Button.jsx";
 import styles from "./Contact.module.scss";
 
@@ -15,13 +16,23 @@ async function encodeFile(file) {
   return { filename: file.name, content: btoa(binary) };
 }
 
+function MagneticControl({ as: Control = "label", children, ...props }) {
+  const { targetRef, areaProps } = useMagnetic();
+
+  return (
+    <span className={styles.magneticArea} {...areaProps}>
+      <Control {...props} ref={targetRef}>{children}</Control>
+    </span>
+  );
+}
+
 function Option({ children, ...props }) {
   return (
-    <label className={styles.option}>
+    <MagneticControl className={styles.option}>
       <input {...props} value={children} />
       <span>{children}</span>
       <span className={styles.fill} aria-hidden="true">{children}</span>
-    </label>
+    </MagneticControl>
   );
 }
 
@@ -142,22 +153,22 @@ export default function Contact() {
             <textarea maxLength={maxProject} name="project" rows={1} placeholder="About your project" aria-label="About your project" />
           </div>
           <div className={styles.attachments}>
-            <label className={styles.attach}>
+            <MagneticControl className={styles.attach}>
               <input type="file" accept={accept} multiple onChange={(event) => {
                 const selected = Array.from(event.target.files);
                 event.target.value = "";
                 setFiles([...files, ...selected]);
               }} />
               Add attachment
-            </label>
+            </MagneticControl>
             {files.map((file, index) => (
-              <button type="button" key={index} aria-label={`Remove ${file.name}`}
+              <MagneticControl as="button" type="button" key={index} aria-label={`Remove ${file.name}`}
                 onClick={() => {
                   setFiles(files.filter((item) => item !== file));
                   changed();
                 }}>
                 {file.name} ×
-              </button>
+              </MagneticControl>
             ))}
             {files.length > 0 && <p role="status">{fileError || "PDF, JPG, PNG or WebP · 5 files, 10 MB total"}</p>}
           </div>
@@ -175,7 +186,7 @@ export default function Contact() {
           {errors?.budget && <p className={styles.error} id="budget-error">{errors.budget}</p>}
         </fieldset>
         <div className={styles.submit}>
-          <Button disabled={sending || !!fileError} type="submit" magnetic={false} className={styles.send}>{sending ? "Sending…" : "Send request"}</Button>
+          <Button disabled={sending || !!fileError} type="submit" className={styles.send}>{sending ? "Sending…" : "Send request"}</Button>
           {notice && <p role="status">{notice}</p>}
         </div>
       </form>

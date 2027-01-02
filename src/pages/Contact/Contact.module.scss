@@ -57,6 +57,13 @@
   width: 100%;
 }
 
+.magneticArea {
+  display: inline-flex;
+  min-width: 0;
+  padding: 4px;
+  margin: -4px;
+}
+
 .option,
 .attach {
   position: relative;
@@ -210,8 +217,9 @@
     --color-cta-fill: var(--contact-fill);
     --color-cta-label: var(--contact-label);
 
-    background: var(--color-bg-prmy-lime);
     vertical-align: top;
+
+    > button { background: var(--color-bg-prmy-lime); }
   }
 
   p { margin-top: var(--space-16); }
@@ -253,4 +261,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fill, .submit .send span { transition: none; }
+
+  .magneticArea > *, .submit .send :is(button, span) { translate: none !important; }
 }
